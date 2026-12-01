@@ -1,0 +1,73 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as WorkCardStories from "./WorkCard.stories";
+import { WorkCard } from "./WorkCard";
+import cover from "../assets/hero-original.jpeg";
+
+<Meta of={WorkCardStories} />
+
+# Картка консультації
+
+Клікабельна картка однієї консультації: обкладинка, назва, короткий опис, вартість і тривалість. Уся картка це одне посилання на сторінку консультації. Кути прямі (`rounded-card`), обкладинка має пропорцію `aspect-cover`.
+
+<Canvas of={WorkCardStories.Playground} />
+
+<Controls of={WorkCardStories.Playground} />
+
+## Параметри
+
+| Параметр | Значення | За замовчуванням |
+|---|---|---|
+| `title` | назва консультації | обов'язковий |
+| `description` | короткий опис | обов'язковий |
+| `price` | вартість готовим текстом | обов'язковий |
+| `duration` | тривалість готовим текстом | обов'язковий |
+| `cover` | статичний імпорт картинки з `src/assets` | обов'язковий |
+| `href` | адреса сторінки консультації | обов'язковий |
+| `coverAlt` | опис обкладинки | порожній (картинка декоративна) |
+
+## Стани
+
+- **Default**: фон `canvas`, межа `line`.
+- **Hover**: фон `surface`, межа `ink-muted`.
+- **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, лише з клавіатури (Tab). Контраст контуру до фону не менше 3:1.
+
+<div className="grid max-w-3xl grid-cols-2 gap-6 bg-canvas p-6">
+  <WorkCard title="Нумерологічний розбір" description="Персональний аналіз дати народження." price="1 500 грн" duration="90 хвилин" href="#" cover={cover} />
+  <WorkCard title="Прогноз на рік" description="Ключові теми й вдалі періоди." price="1 200 грн" duration="60 хвилин" href="#" cover={cover} />
+</div>
+
+### На темному фоні (`data-theme="dark"`)
+
+<div data-theme="dark" className="grid max-w-3xl grid-cols-2 gap-6 bg-canvas p-6">
+  <WorkCard title="Нумерологічний розбір" description="Персональний аналіз дати народження." price="1 500 грн" duration="90 хвилин" href="#" cover={cover} />
+  <WorkCard title="Прогноз на рік" description="Ключові теми й вдалі періоди." price="1 200 грн" duration="60 хвилин" href="#" cover={cover} />
+</div>
+
+## Токени
+
+- Кольори: `canvas`, `surface`, `line`, `ink`, `ink-muted`, `accent`.
+- Текст: `text-heading` з `font-display`; `text-body`; `text-label` з `uppercase`; `text-caption`.
+- Форма й пропорція: `rounded-card`, `aspect-cover`.
+- Відступи: `p-6`, `gap-2`, `gap-3`, `gap-6`, `pt-4`.
+
+## Коли використовувати
+
+- У списку консультацій і на головній, де треба швидко порівняти кілька пропозицій.
+- Не вкладай у картку інші посилання чи кнопки: уся вона вже посилання.
+- Усі картки в одному ряду мають обкладинки з однаковою пропорцією.
+
+## Як брати в код
+
+```tsx
+import { WorkCard } from "@/components/WorkCard";
+import cover from "@/assets/hero-original.jpeg";
+
+<WorkCard
+  title="Нумерологічний розбір"
+  description="Персональний аналіз дати народження."
+  price="1 500 грн"
+  duration="90 хвилин"
+  href="/consultations/analysis"
+  cover={cover}
+/>
+```

@@ -108,12 +108,12 @@ export function TokenSheet() {
 
       <section className="flex flex-col gap-4">
         <h2 className="text-heading font-display">Пропорції</h2>
-        <div className="grid grid-cols-2 gap-4">
-          {(["hero", "portrait"] as const).map((a) => (
+        <div className="grid grid-cols-3 gap-4">
+          {(["hero", "portrait", "cover"] as const).map((a) => (
             <div key={a} className="flex flex-col gap-2">
               <div
                 className={`border border-ink-muted bg-surface ${
-                  a === "hero" ? "aspect-hero" : "aspect-portrait"
+                  { hero: "aspect-hero", portrait: "aspect-portrait", cover: "aspect-cover" }[a]
                 }`}
               />
               <span className="text-body">aspect-{a}</span>

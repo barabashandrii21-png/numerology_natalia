@@ -24,7 +24,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - Розміри тексту (сім стилів): `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`, `text-button`, `text-label`. Висота рядка, трекінг і вага (400) входять у клас `text-*` і задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`). Шрифт і регістр клас не задає: `display` і `heading` потребують `font-display`; `display`, `button` і `label` потребують `uppercase`.
 - Шрифти: `font-display` (Forum, для `display` і `heading`), `font-body` (Jost, решта тексту).
-- Пропорції картинок: `aspect-hero` (3:2), `aspect-portrait` (4:5).
+- Пропорції картинок: `aspect-hero` (3:2), `aspect-portrait` (4:5), `aspect-cover` (3:2, обкладинка картки).
 - Токени лише для сторінок, не для компонентів: `max-w-page` (ширина контенту), `py-section` (відстань між секціями). Поле сторінки й мобільні значення задаються на рівні сторінок.
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
 

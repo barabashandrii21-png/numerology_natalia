@@ -58,6 +58,7 @@
 | `space` | 8, 12, 16, 24, 32 |
 | `ratio-hero` | 3:2 |
 | `ratio-portrait` | 4:5 **(П)** |
+| `ratio-cover` | 3:2 (обкладинка картки) |
 
 ### Розкладка
 
@@ -79,7 +80,7 @@
 | Текст | `caption`, `body`, `lead`, `heading`, `display`, `button`, `label` | `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`, `text-button`, `text-label` |
 | Шрифти | `display` (Forum), `body` (Jost) | `font-display`, `font-body` |
 | Радіуси | `control`, `card` (обидва 0) | `rounded-control`, `rounded-card` |
-| Пропорції | `hero` 3/2, `portrait` 4/5 | `aspect-hero`, `aspect-portrait` |
+| Пропорції | `hero` 3/2, `portrait` 4/5, `cover` 3/2 | `aspect-hero`, `aspect-portrait`, `aspect-cover` |
 | Лише для сторінок | `container-page` 1280, `section` 120 | `max-w-page`, `py-section` |
 | Відступи | 8, 12, 16, 24, 32 | числа 2, 3, 4, 6, 8: `p-2`, `p-3`, `p-4`, `p-6`, `p-8` |
 
@@ -90,6 +91,8 @@
 - Кнопка: `src/components/Button.tsx`, історія й docs поруч (`Components/Button`). Варіанти `primary` і `secondary`, розміри `md` і `lg`, вимкнена через `aria-disabled` з поясненням `disabledReason`.
 
 - Поле форми: `src/components/FormField.tsx`, історія й docs поруч (`Components/FormField`). Текстове поле з підписом над ним (`label`/`htmlFor` через `useId`). Стани: default, hover, focus, заповнене, помилка (`error` з текстом: межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`) і `disabled`.
+
+- Картка консультації: `src/components/WorkCard.tsx`, історія й docs поруч (`Components/WorkCard`). Клікабельна картка (посилання): обкладинка `aspect-cover` зі статичного імпорту з `src/assets`, назва, опис, вартість, тривалість. Стани: default, hover (`surface`), focus (контур `accent`). Є приклад на темному фоні.
 
 Решту заповнимо далі.
 
