@@ -36,16 +36,16 @@ function Marker({ active }: { active: boolean }) {
   const show = "opacity-100";
   const hide = "opacity-0";
   return (
-    <span aria-hidden="true" className="relative inline-block h-3 w-3 shrink-0 text-accent">
+    <span aria-hidden="true" className="relative inline-block h-4 w-4 shrink-0 text-accent">
       <svg
         viewBox="0 0 24 24"
-        className={`absolute inset-0 h-3 w-3 fill-current group-hover:opacity-0 group-focus-visible:opacity-0 ${active ? hide : show}`}
+        className={`absolute inset-0 h-4 w-4 fill-current group-hover:opacity-0 group-focus-visible:opacity-0 ${active ? hide : show}`}
       >
-        <circle cx="12" cy="12" r="4" />
+        <circle cx="12" cy="12" r="3" />
       </svg>
       <svg
         viewBox="0 0 24 24"
-        className={`absolute inset-0 h-3 w-3 fill-current group-hover:opacity-100 group-focus-visible:opacity-100 ${active ? show : hide}`}
+        className={`absolute inset-0 h-4 w-4 fill-current group-hover:opacity-100 group-focus-visible:opacity-100 ${active ? show : hide}`}
       >
         <path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" />
       </svg>
