@@ -73,6 +73,7 @@
   */
   --container-page: 1280px;
   --spacing-section: 120px;
+  --spacing-gutter: 80px; /* px-gutter: поле сторінки на десктопі (мобільне 24px = px-6) */
 }
 
 /* Шрифти беруть змінні з next/font (див. fonts.ts), тому inline */
