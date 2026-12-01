@@ -124,6 +124,15 @@ export function TokenSheet() {
       </section>
 
       <section className="flex flex-col gap-4">
+        <h2 className="text-heading font-display">Розміри</h2>
+        <div className="flex flex-col gap-2">
+          <div className="aspect-portrait w-avatar border border-ink-muted bg-surface" />
+          <span className="text-body">w-avatar</span>
+          <Value name="--spacing-avatar" />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
         <h2 className="text-heading font-display">Відступи</h2>
         {spaces.map(([name, cls]) => (
           <div key={name} className="flex items-center gap-4">

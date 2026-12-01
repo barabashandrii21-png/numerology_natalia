@@ -1,0 +1,65 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ReviewCardStories from "./ReviewCard.stories";
+import { ReviewCard } from "./ReviewCard";
+import photo from "../assets/hero-original.jpeg";
+
+<Meta of={ReviewCardStories} />
+
+# Картка відгуку
+
+Відгук замовника: текст, імʼя, роль і, за бажанням, фото та посилання на джерело. Фото й посилання необовʼязкові: без них картка просто показує текст, імʼя й роль. Дані беруться з `src/content/reviews.ts`.
+
+<Canvas of={ReviewCardStories.Playground} />
+
+<Controls of={ReviewCardStories.Playground} />
+
+## Параметри
+
+| Параметр | Значення | За замовчуванням |
+|---|---|---|
+| `name` | імʼя автора | обовʼязковий |
+| `role` | роль або контекст | обовʼязковий |
+| `text` | текст відгуку | обовʼязковий |
+| `photo` | статичний імпорт з `src/assets` | немає фото |
+| `photoAlt` | опис фото | «Фото: імʼя» |
+| `href` | посилання на джерело | немає посилання |
+
+## Стани
+
+Сама картка не інтерактивна. Стани має лише посилання «Джерело відгуку»:
+
+- **Default**: текст і підкреслення `ink-muted`.
+- **Hover**: текст і підкреслення `ink`.
+- **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, лише з клавіатури (Tab).
+- **Disabled**: не застосовується. Немає `href`, немає й посилання.
+
+Посилання відкривається в новій вкладці (`target="_blank"`, `rel="noopener noreferrer"`); екранні читачі чують «відкриється в новій вкладці».
+
+<div className="sb-unstyled grid max-w-3xl grid-cols-2 gap-6 bg-canvas p-6">
+  <ReviewCard name="Імʼя Прізвище" role="Роль, місто" text="Текст-приклад відгуку з фото й посиланням." photo={photo} href="https://example.com" />
+  <ReviewCard name="Імʼя Прізвище" role="Роль, місто" text="Текст-приклад відгуку без фото й без посилання." />
+</div>
+
+### На темному фоні (`data-theme="dark"`)
+
+<div data-theme="dark" className="sb-unstyled grid max-w-3xl grid-cols-2 gap-6 bg-canvas p-6">
+  <ReviewCard name="Імʼя Прізвище" role="Роль, місто" text="Текст-приклад відгуку з фото й посиланням." photo={photo} href="https://example.com" />
+  <ReviewCard name="Імʼя Прізвище" role="Роль, місто" text="Текст-приклад відгуку без фото й без посилання." />
+</div>
+
+## Токени
+
+- Кольори: `canvas`, `line`, `ink`, `ink-muted`, `accent`.
+- Текст: `text-lead` (відгук), `text-heading` з `font-display` (імʼя), `text-caption` (роль, посилання).
+- Форма й пропорція: `rounded-card`, фото `aspect-portrait` (4/5; квадратної пропорції в токенах немає) і ширина `w-avatar` (64 px).
+- Відступи: `p-6`, `gap-2`, `gap-4`, `gap-6`, `pt-4`.
+
+## Як брати в код
+
+```tsx
+import { ReviewCard } from "@/components/ReviewCard";
+
+<ReviewCard name="Імʼя Прізвище" role="Роль, місто" text="Текст відгуку." />
+```
+
+Для секції цілком використовуй `Reviews`, яка читає масив з `src/content/reviews.ts`.

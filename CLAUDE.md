@@ -56,6 +56,7 @@
 - Радіуси: `rounded-control` (кнопки, поля) і `rounded-card` (картки), обидва 0.
 - Пропорції картинок: `aspect-hero` 3/2, `aspect-portrait` 4/5, `aspect-cover` 3/2 (обкладинка картки).
 - Токени лише для сторінок (не для компонентів): `max-w-page` (ширина контенту 1280), `py-section` (відстань між секціями 120, мобільний 96), `px-gutter` (поле сторінки 80, мобільний 24 це `px-6`).
+- Розмір фото автора відгуку: `w-avatar` (64, `--spacing-avatar`) з `aspect-portrait`. Квадратної пропорції немає.
 - Висота кнопки й ширини блоків hero (620, 460, 737) це розміри окремих компонентів, не токени.
 
 ## Компоненти
@@ -67,6 +68,9 @@
 - **WorkCard** (`WorkCard.tsx`, `Components/WorkCard`). Картка консультації, увесь блок посилання: обкладинка `aspect-cover` зі статичного імпорту, назва, опис, вартість, тривалість. Стани: default, hover (`surface`), focus (контур `accent`).
 - **Navigation** (`Navigation.tsx`, `Components/Navigation`). Пункти-якорі з `text-label`, активний пункт: підкреслення й `aria-current="page"`. Від `lg` у рядок; нижче `lg` згортається в `Button` (`secondary`) з `aria-expanded`/`aria-controls`, меню поверх контенту, Escape закриває й повертає фокус на кнопку.
 - **Hero** (`Hero.tsx`, без історії). Перший екран у темній темі (`data-theme="dark"`), зібраний із `Navigation` і двох `Button` з `href` (`#booking`, `#method`). Від `lg` фото фоном, текст поверх; нижче `lg` фото зверху (`md`: `aspect-hero`, мобільний: `aspect-portrait`), текст під ним.
+
+- **ReviewCard** (`ReviewCard.tsx`, `Components/ReviewCard`). Відгук замовника: `blockquote` з текстом, імʼя (`font-display text-heading`), роль (`text-caption`). Необовʼязкові `photo` (статичний імпорт, `w-avatar aspect-portrait`, `photoAlt` за замовчуванням «Фото: імʼя») і `href` (посилання «Джерело відгуку» в новій вкладці, `rel="noopener noreferrer"`, hover і focus; без `href` посилання немає). Сама картка не інтерактивна.
+- **Reviews** (`Reviews.tsx`, без історії). Секція `#reviews`: заголовок «Відгуки», сітка `ReviewCard` (1/2/3 колонки), під нею `Button` «Написати мені» з `href="#contacts"`. Дані лише з `src/content/reviews.ts` (масив `reviews`: `name`, `role`, `text`, необовʼязкові `photo`, `href`); поки що там заглушки, справжні відгуки міняються тільки в цьому файлі.
 
 На темному фоні кожен компонент має приклад у docs.
 

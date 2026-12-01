@@ -71,6 +71,7 @@
     Мобільні значення для сторінок: поле page-gutter 80px на десктопі,
     24px на мобільному; відстань між секціями 120px, на мобільному 96px.
   */
+  --spacing-avatar: 64px; /* size-avatar / w-avatar: фото автора в ReviewCard */
   --container-page: 1280px;
   --spacing-section: 120px;
   --spacing-gutter: 80px; /* px-gutter: поле сторінки на десктопі (мобільне 24px = px-6) */
