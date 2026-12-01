@@ -88,7 +88,7 @@
 
 ## Компоненти
 
-- Кнопка: `src/components/Button.tsx`, історія й docs поруч (`Components/Button`). Варіанти `primary` (hover: фон і межа `accent`, текст `canvas`, контраст 5,3:1 світла / 5,9:1 темна) і `secondary`, розміри `md` і `lg`, вимкнена через `aria-disabled` з поясненням `disabledReason`.
+- Кнопка: `src/components/Button.tsx`, історія й docs поруч (`Components/Button`). Варіанти `primary` (hover: інверсія, фон `canvas`, межа й текст `ink`, контраст 13,9:1 в обох темах) і `secondary`, розміри `md` і `lg`, вимкнена через `aria-disabled` з поясненням `disabledReason`.
 
 - Поле форми: `src/components/FormField.tsx`, історія й docs поруч (`Components/FormField`). Текстове поле з підписом над ним (`label`/`htmlFor` через `useId`). Стани: default, hover, focus, заповнене, помилка (`error` з текстом: межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`) і `disabled`.
 
