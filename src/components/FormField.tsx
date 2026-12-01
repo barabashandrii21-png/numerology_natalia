@@ -60,7 +60,7 @@ export function FormField({
           <svg
             aria-hidden="true"
             viewBox="0 0 16 16"
-            className="mt-1 size-4 shrink-0"
+            className="size-4 shrink-0"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
