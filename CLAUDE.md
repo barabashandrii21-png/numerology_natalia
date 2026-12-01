@@ -94,6 +94,8 @@
 
 - Картка консультації: `src/components/WorkCard.tsx`, історія й docs поруч (`Components/WorkCard`). Клікабельна картка (посилання): обкладинка `aspect-cover` зі статичного імпорту з `src/assets`, назва, опис, вартість, тривалість. Стани: default, hover (`surface`), focus (контур `accent`). Є приклад на темному фоні.
 
+- Навігація: `src/components/Navigation.tsx`, історія й docs поруч (`Components/Navigation`). Пункти-якорі з `text-label`, активний пункт: підкреслення й `aria-current="page"`. Нижче `md` згортається в `Button` (`secondary`) з `aria-expanded`/`aria-controls`, меню поверх контенту, закривається Escape з поверненням фокусу на кнопку. Є приклад на темному фоні.
+
 Решту заповнимо далі.
 
 ## Правила

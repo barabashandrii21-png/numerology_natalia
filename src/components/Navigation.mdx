@@ -1,0 +1,76 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as NavigationStories from "./Navigation.stories";
+import { Navigation } from "./Navigation";
+
+<Meta of={NavigationStories} />
+
+# Навігація
+
+Меню сайту: пункти-якорі до розділів сторінки («Про мене», «Консультації», «Метод», «Відгуки», «Контакти»). Текст пунктів великими літерами (`text-label` з `uppercase`). На екрані `md` і ширше пункти стоять у рядок, нижче `md` меню згортається в кнопку «Меню» (компонент `Button`, варіант `secondary`).
+
+<Canvas of={NavigationStories.Playground} />
+
+<Controls of={NavigationStories.Playground} />
+
+Щоб побачити вузьку версію, увімкни Viewport у тулбарі Storybook і вибери мобільний розмір.
+
+## Параметри
+
+| Параметр | Значення | За замовчуванням |
+|---|---|---|
+| `items` | масив `{ label, href }` | п'ять пунктів сайту |
+| `activeHref` | `href` активного пункту | немає |
+| `label` | підпис `<nav>` для екранних читачів | «Головне меню» |
+
+## Варіанти і стани
+
+- **Default**: текст `ink`, під пунктом прозора риска.
+- **Hover**: текст `ink-muted` і риска `ink-muted` під пунктом.
+- **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, показується з клавіатури (Tab).
+- **Активний**: риска `ink` під пунктом (ознака не лише кольором) і `aria-current="page"`.
+
+### Вузький екран (нижче `md`)
+
+- Меню згорнуте в кнопку з `aria-expanded` і `aria-controls`, що вказує на список пунктів.
+- Відкрите меню лежить поверх контенту (`absolute`), сторінку вниз не зсуває. Фон `canvas`, межа `ink-muted`.
+- Закривається клавішею Escape (фокус повертається на кнопку), повторним натисканням кнопки або вибором пункту.
+
+### На темному фоні (`data-theme="dark"`)
+
+У hero меню темне: ті самі класи дають світлі пункти на темному фоні.
+
+<div data-theme="dark" className="bg-canvas p-6">
+  <Navigation activeHref="#method" />
+</div>
+
+### На світлому фоні
+
+<div className="bg-canvas p-6">
+  <Navigation activeHref="#reviews" />
+</div>
+
+## Токени
+
+- Кольори: `ink`, `ink-muted`, `canvas`, `accent`.
+- Текст: `text-label` + `uppercase`, `font-body`.
+- Кнопка згортання: компонент `Button` (`secondary`).
+- Відступи: `p-4`, `py-2`, `gap-2`, `gap-8`, `mt-2`.
+
+## Коли використовувати
+
+- Одна навігація в шапці сайту, один раз на сторінку.
+- Активним став пункт розділу, який зараз на екрані; решта без `aria-current`.
+- Не клади в меню більше п'яти-шести пунктів: на вузькому екрані вони йдуть стовпчиком.
+
+## Як брати в код
+
+```tsx
+import { Navigation } from "@/components/Navigation";
+
+<Navigation activeHref="#about" />
+
+<Navigation
+  items={[{ label: "Контакти", href: "#contacts" }]}
+  activeHref="#contacts"
+/>
+```
