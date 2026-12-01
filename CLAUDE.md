@@ -1,10 +1,13 @@
 @AGENTS.md
 
-## Стек
+## Проєкт і стек
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
+Сайт нумеролога Наталі Барабаш («Матриця Долі»). Дизайн-система живе в токенах `@theme` і в готових компонентах; Storybook показує їх окремо від сайту.
+
+- Next.js (App Router), TypeScript, Tailwind CSS v4
+- Токени: `src/app/globals.css` (блок `@theme` і темна тема), шрифти: `src/app/fonts.ts`
+- Компоненти: `src/components/`, картинки: `src/assets/`
+- Storybook (Vite) збирається в `public/storybook` разом із сайтом: `npm run build`
 
 ## Робота з Git
 
@@ -12,97 +15,74 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт, тому перед пушем питай мене.
 
-## Токени
+## Кольори
 
-Позначка **(П)**: запропоновано, підтвердити з макетом. Назви за роллю, не за кольором. Прозорості в токенах немає. Темний hero це тема тих самих ролей з іншими значеннями.
+Стандартна палітра Tailwind скинута: існують лише сім ролей нижче. Назви за роллю, не за кольором. Прозорості в токенах немає.
 
-### Кольори (роль → значення)
-
-| Роль | Світла тема (сайт) | Темна тема (hero) |
-|---|---|---|
-| `canvas` | #F6F3EE | #1E2530 |
-| `surface` | #EAE5DD | #2A3140 **(П)** |
-| `line` | #BFC9D3 | #7F8590 |
-| `accent` | #4F6780 | #8FA3B8 |
-| `ink` | #1E2530 | #F6F3EE |
-| `ink-muted` | #4A5361 | #C0BFBE |
-| `danger` | #A63A2E **(П)** | #E8897D **(П)** |
-
-- Кнопка основна: фон `ink`, текст `canvas`, hover фон `ink-muted`. Контурна кнопка: рамка й текст `ink`.
-- Межа поля форми: `ink-muted` (контраст не менше 3:1).
-- `accent` і `danger` не ставити на #DAD0C5 (кольору поки немає в ролях).
-- Градієнт накладки на фото hero (від #1E2530 до прозорого, 0→45,5% ширини) це стиль hero, не токен.
-
-### Текст
-
-Шрифти: Forum (`display`, `heading`), Jost (решта). Вага всюди 400.
-
-| Токен | Розмір | Висота рядка | Трекінг | Регістр |
+| Токен | Світла тема | Темна тема | Для чого | Приклади класів |
 |---|---|---|---|---|
-| `caption` | 14 | 1,4 **(П)** | 0 | звичайний |
-| `body` | 16 | 1,6 | 0 | звичайний |
-| `lead` | 18 | 1,8 | 0,02em | звичайний |
-| `heading` (Forum) | 24 | 1,25 **(П)** | 0,02em | звичайний |
-| `display` (Forum) | 66, clamp 40→66 | 1,12 | 0 | великі |
-| `button` | 15 | 1,4 **(П)** | 0,1em | великі |
-| `label` | 16 | 1,4 **(П)** | 0,1em | великі |
+| `canvas` | #F6F3EE | #1E2530 | фон сторінки й секцій | `bg-canvas`, `from-canvas` |
+| `surface` | #EAE5DD | #2A3140 | поля, hover картки, вимкнена кнопка | `bg-surface` |
+| `line` | #BFC9D3 | #7F8590 | декоративні лінії, межі карток, вимкнені межі | `border-line` |
+| `accent` | #4F6780 | #8FA3B8 | контур фокусу | `outline-accent`, `text-accent` |
+| `ink` | #1E2530 | #F6F3EE | основний текст, основна кнопка | `text-ink`, `bg-ink`, `border-ink` |
+| `ink-muted` | #4A5361 | #C0BFBE | другорядний текст, межа поля й контурної кнопки | `text-ink-muted`, `border-ink-muted` |
+| `danger` | #A63A2E | #E8897D | помилка: межа, текст, іконка | `text-danger`, `border-danger` |
 
-`label` це меню, мітка над заголовком і формати. Розміри h2/h3 поки не задані (чекаємо макет).
+- Темна тема: атрибут `data-theme="dark"` на секції перевизначає ті самі сім змінних, тож `bg-canvas` і `text-ink` усередині самі беруть темні значення. Окремих темних класів немає.
+- Межа поля форми й контурної кнопки: `ink-muted` (контраст не менше 3:1), не `line`.
+- `accent` і `danger` не ставити на #DAD0C5 (кольору поки немає в ролях).
+- Градієнт накладки на фото hero (`from-canvas` до прозорого) це стиль hero, не токен.
 
-### Форма, відступи, пропорції
+## Типографіка
 
-| Токен | Значення |
-|---|---|
-| `radius-control` | 0 |
-| `radius-card` | 0 |
-| `space` | 8, 12, 16, 24, 32 |
-| `ratio-hero` | 3:2 |
-| `ratio-portrait` | 4:5 **(П)** |
-| `ratio-cover` | 3:2 (обкладинка картки) |
+Шрифти: Forum (`font-display`, для `display` і `heading`), Jost (`font-body`, решта). Підсети latin і cyrillic. Вага всюди 400.
 
-### Розкладка
+| Токен | Розмір | Висота рядка | Трекінг | Клас | Додатково |
+|---|---|---|---|---|---|
+| `caption` | 14 | 1,4 | 0 | `text-caption` | |
+| `body` | 16 | 1,6 | 0 | `text-body` | |
+| `lead` | 18 | 1,8 | 0,02em | `text-lead` | |
+| `heading` | 24 | 1,25 | 0,02em | `text-heading` | `font-display` |
+| `display` | clamp 40→66 | 1,12 | 0 | `text-display` | `font-display uppercase` |
+| `button` | 15 | 1,4 | 0,1em | `text-button` | `uppercase` |
+| `label` | 16 | 1,4 | 0,1em | `text-label` | `uppercase` |
 
-| Токен | Значення |
-|---|---|
-| `page-gutter` | 80 / 24 (мобільний) |
-| `content-width` | 1280 |
-| `section-gap` | 120 / 96 (мобільний) **(П)** |
+Висота рядка, трекінг і вага вже входять у клас `text-*`. Шрифт і регістр він не задає: для `display` і `heading` додавай `font-display`, для `display`, `button`, `label` додавай `uppercase`. `label` це меню, мітка над заголовком, підписи полів і формати. Розміри h2/h3 поки не задані (чекаємо макет).
 
-Висота кнопки 56 і ширини блоків hero (620, 460, 737) це розміри окремих компонентів, не токени.
+## Відступи, радіуси й пропорції
 
-### Назви токенів і класи Tailwind
-
-Токени оголошені в `@theme` у `src/app/globals.css`, шрифти в `src/app/fonts.ts`. Темна тема: атрибут `data-theme="dark"` на секції перевизначає ті самі сім `--color-*`, тож `bg-canvas` і `text-ink` самі беруть темні значення.
-
-| Група | Токени | Класи |
-|---|---|---|
-| Кольори | `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger` | `bg-canvas`, `text-ink`, `border-ink-muted`, `text-accent`, … |
-| Текст | `caption`, `body`, `lead`, `heading`, `display`, `button`, `label` | `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`, `text-button`, `text-label` |
-| Шрифти | `display` (Forum), `body` (Jost) | `font-display`, `font-body` |
-| Радіуси | `control`, `card` (обидва 0) | `rounded-control`, `rounded-card` |
-| Пропорції | `hero` 3/2, `portrait` 4/5, `cover` 3/2 | `aspect-hero`, `aspect-portrait`, `aspect-cover` |
-| Лише для сторінок | `container-page` 1280, `section` 120 | `max-w-page`, `py-section` |
-| Відступи | 8, 12, 16, 24, 32 | числа 2, 3, 4, 6, 8: `p-2`, `p-3`, `p-4`, `p-6`, `p-8` |
-
-Висота рядка, трекінг і вага вже входять у клас `text-*`. Шрифт і регістр він не задає: для `display` і `heading` додавай `font-display`, для `display`, `button`, `label` додавай `uppercase`. Поле сторінки 80 / 24 і відстань між секціями 120 / 96 (мобільні) задаються на рівні сторінок.
+- Відступи: лише п'ять кроків 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8: `p-2`, `p-3`, `p-4`, `p-6`, `p-8`, `gap-*`, `m-*`. Окремих токенів відступів немає.
+- Радіуси: `rounded-control` (кнопки, поля) і `rounded-card` (картки), обидва 0.
+- Пропорції картинок: `aspect-hero` 3/2, `aspect-portrait` 4/5, `aspect-cover` 3/2 (обкладинка картки).
+- Токени лише для сторінок (не для компонентів): `max-w-page` (ширина контенту 1280), `py-section` (відстань між секціями 120, мобільний 96), `px-gutter` (поле сторінки 80, мобільний 24 це `px-6`).
+- Висота кнопки й ширини блоків hero (620, 460, 737) це розміри окремих компонентів, не токени.
 
 ## Компоненти
 
-- Кнопка: `src/components/Button.tsx`, історія й docs поруч (`Components/Button`). Варіанти `primary` (hover: інверсія, фон `canvas`, межа й текст `ink`, контраст 13,9:1 в обох темах) і `secondary`, розміри `md` і `lg`, вимкнена через `aria-disabled` з поясненням `disabledReason`.
+Усе в `src/components/`; кожен має `*.stories.tsx` (одна історія Playground з Controls) і `*.mdx` (docs) поруч.
 
-- Поле форми: `src/components/FormField.tsx`, історія й docs поруч (`Components/FormField`). Текстове поле з підписом над ним (`label`/`htmlFor` через `useId`). Стани: default, hover, focus, заповнене, помилка (`error` з текстом: межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`) і `disabled`.
+- **Button** (`Button.tsx`, `Components/Button`). Варіанти `primary` (залита `ink`) і `secondary` (контурна, межа `ink-muted`), розміри `md` і `lg`. Стани: hover primary це інверсія (фон `canvas`, межа й текст `ink`), hover secondary фон `surface`; focus контур `accent`; disabled через `aria-disabled` (кнопка лишається у фокусі, клік ігнорується) з поясненням `disabledReason` під нею. Зараз це `<button>`: пропса `href` немає, тож перехід робиться через `onClick`.
+- **FormField** (`FormField.tsx`, `Components/FormField`). Текстове поле з підписом над ним (`label`/`htmlFor` через `useId`). Стани: default, hover (межа `ink`), focus, заповнене, помилка (`error`: межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`; текст помилки це `div`, не `p`) і `disabled`.
+- **WorkCard** (`WorkCard.tsx`, `Components/WorkCard`). Картка консультації, увесь блок посилання: обкладинка `aspect-cover` зі статичного імпорту, назва, опис, вартість, тривалість. Стани: default, hover (`surface`), focus (контур `accent`).
+- **Navigation** (`Navigation.tsx`, `Components/Navigation`). Пункти-якорі з `text-label`, активний пункт: підкреслення й `aria-current="page"`. Від `lg` у рядок; нижче `lg` згортається в `Button` (`secondary`) з `aria-expanded`/`aria-controls`, меню поверх контенту, Escape закриває й повертає фокус на кнопку.
+- **Hero** (`Hero.tsx`, без історії). Перший екран у темній темі (`data-theme="dark"`), зібраний із `Navigation` і двох `Button`. Від `lg` фото фоном, текст поверх; нижче `lg` фото зверху (`md`: `aspect-hero`, мобільний: `aspect-portrait`), текст під ним.
 
-- Картка консультації: `src/components/WorkCard.tsx`, історія й docs поруч (`Components/WorkCard`). Клікабельна картка (посилання): обкладинка `aspect-cover` зі статичного імпорту з `src/assets`, назва, опис, вартість, тривалість. Стани: default, hover (`surface`), focus (контур `accent`). Є приклад на темному фоні.
-
-- Навігація: `src/components/Navigation.tsx`, історія й docs поруч (`Components/Navigation`). Пункти-якорі з `text-label`, активний пункт: підкреслення й `aria-current="page"`. Нижче `md` згортається в `Button` (`secondary`) з `aria-expanded`/`aria-controls`, меню поверх контенту, закривається Escape з поверненням фокусу на кнопку. Є приклад на темному фоні.
-
-Решту заповнимо далі.
+На темному фоні кожен компонент має приклад у docs.
 
 ## Правила
 
-- Відступи: лише п'ять кроків (8, 12, 16, 24, 32 px), тобто `p-2`, `p-3`, `p-4`, `p-6`, `p-8` і похідні (`gap-*`, `m-*`). Інших чисел не вживати.
-- Лише класи, що є в `@theme`. Ніяких `text-white`, `bg-white`, `bg-black` і довільних кольорів (`bg-[#fff]`, `text-[#123]`).
-- Межа поля форми й контурної кнопки береться з `ink-muted`, не з `line`.
+- Кольори, розміри тексту, радіуси й пропорції лише з токенів `@theme`. Класів, яких там немає, не використовувати: `text-white`, `bg-white`, `bg-black`, `text-sm`, `bg-blue-600` тощо. Tailwind про невідомий клас не попереджає, він просто не працює.
+- Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Токени розкладки (`max-w-page`, `py-section`, `px-gutter`) лише на сторінках.
+- Довільні значення в квадратних дужках заборонені: `p-[13px]`, `h-[150px]`, `text-[#123]`, `bg-[#fff]`.
+- Нових кольорів не додавати. Бракує кольору чи токена: скажи мені, не вигадуй.
+- Межа поля форми й контурної кнопки: `ink-muted`, не `line`.
+- Спершу готові компоненти (`Button`, `FormField`, `WorkCard`, `Navigation`), нові лише якщо потрібного немає.
+- Кожен інтерактивний елемент має стани default, hover, focus, disabled; поле форми ще й помилку. Усі стилізуються токенами в самому компоненті.
+- Вимкнена кнопка: `aria-disabled` з поясненням (`disabledReason`), не атрибут `disabled`.
+- Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/..."`), не з `public/`.
+- Стилі docs Storybook перебивають колір `p`, `h*` і `a`: у компонентах не покладайся на ці теги для кольору (тому помилка поля й опис картки це `div`).
+- Після змін у компоненті в тому ж кроці оновлюй його історію (`argTypes`, `args`) і docs у Storybook. Змінився `@theme`: онови сторінку Foundations → Tokens.
 
 ## Посилання
 
