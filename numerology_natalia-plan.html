@@ -6,55 +6,65 @@
 <title>План сайту нумеролога</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@400&subset=cyrillic,latin&display=swap" rel="stylesheet">
 <style>
-/* Темна робоча сторінка: одна колонка, секції з помаранчевими номерами, картки на однаковій сітці */
+/* Оформлення за дизайн-системою (CLAUDE.md): темна тема, Forum + Jost, вага 400, прямі кути */
 :root{
-  --bg:#201f1d;
-  --card:#292826;
-  --line:#3b3936;
-  --text:#f4f2ee;
-  --muted:#aaa59d;
-  --accent:#e8924f;
-  --quote:#3a2a20;
-  --ok:#7fd49a;
-  --okbg:#22312a;
-  --font:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --canvas:#1E2530;
+  --surface:#2A3140;
+  --line:#7F8590;
+  --accent:#8FA3B8;
+  --ink:#F6F3EE;
+  --ink-muted:#C0BFBE;
+  --font-display:'Forum',Georgia,serif;
+  --font-body:'Jost',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font)}
-body{line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font-body);font-weight:400}
+body{line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
 main{max-width:1040px;margin:0 auto;padding:56px 24px 96px}
-h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.byline{margin:14px 0 0;color:var(--muted);font-size:18px}
+h1,h2,h3{font-family:var(--font-display);font-weight:400}
+h1{margin:0;font-size:clamp(40px,6vw,66px);line-height:1.12;letter-spacing:0;text-transform:uppercase;text-wrap:balance}
+.byline{margin:14px 0 0;color:var(--ink-muted);font-size:18px}
 section{margin-top:64px}
-h2{margin:0 0 22px;font-size:clamp(24px,3.4vw,30px);font-weight:700;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2{margin:0 0 22px;font-size:clamp(24px,3.4vw,30px);line-height:1.25;letter-spacing:.02em;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
 h2 .n{color:var(--accent)}
-.quote{background:var(--quote);border-left:4px solid var(--accent);padding:28px 32px}
-.quote p{margin:0;font-size:clamp(19px,2.6vw,23px);font-weight:600;line-height:1.5}
-.quote .sub{margin-top:16px;font-size:16px;font-weight:400;color:var(--muted);line-height:1.6}
+.lbl,.row b,.ans b,.tbl th{font-family:var(--font-body);font-weight:400;font-size:16px;line-height:1.4;letter-spacing:.1em;text-transform:uppercase}
+.quote{background:var(--surface);border-left:4px solid var(--accent);padding:28px 32px}
+.quote p{margin:0;font-size:clamp(19px,2.6vw,23px);font-weight:400;line-height:1.5}
+.quote .sub{margin-top:16px;font-size:16px;color:var(--ink-muted);line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
-.card h3{margin:0 0 8px;font-size:19px;font-weight:600}
-.card p{margin:0;color:var(--muted);font-size:17px}
-.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:24px 26px}
+.card h3{margin:0 0 8px;font-size:24px;line-height:1.25;letter-spacing:.02em}
+.card p{margin:0;color:var(--ink-muted);font-size:17px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:0;overflow:hidden}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;padding:24px 26px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.num{width:36px;height:36px;border-radius:50%;background:#34322f;color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
-.row h3{margin:0 0 6px;font-size:19px;font-weight:600}
-.row p{margin:0;color:var(--muted)}
-.row b{color:var(--text);font-weight:600}
+.num{width:36px;height:36px;border:1px solid var(--line);border-radius:0;background:var(--canvas);color:var(--ink-muted);display:flex;align-items:center;justify-content:center;font-size:15px}
+.row h3{margin:0 0 6px;font-size:24px;line-height:1.25;letter-spacing:.02em}
+.row p{margin:0;color:var(--ink-muted)}
+.row b{color:var(--ink)}
 .row .flag{display:block;margin-top:8px;font-size:15px;color:var(--accent)}
-.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:22px 26px;margin-top:14px}
 .q:first-of-type{margin-top:0}
-.q h3{margin:0;font-size:19px;font-weight:600;line-height:1.4}
-.q h3 .qn{color:var(--muted);font-weight:600;margin-right:6px}
-.ans{margin:16px 0 0;padding:16px 20px;background:var(--okbg);border-radius:10px}
-.ans b{color:var(--ok);font-weight:600}
-.ans.none{background:transparent;padding:0;font-style:italic;color:var(--muted)}
+.q h3{margin:0;font-size:24px;line-height:1.25;letter-spacing:.02em}
+.q h3 .qn{color:var(--ink-muted);margin-right:6px}
+.ans{margin:16px 0 0;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:0;color:var(--ink)}
+.ans b{display:block;margin-bottom:8px;color:var(--ink)}
+.ans.none{background:transparent;padding:0;font-style:italic;color:var(--ink-muted)}
 .open{margin:12px 0 0;font-size:15px;color:var(--accent)}
-.intro{margin:0 0 22px;color:var(--muted)}
+.intro{margin:0 0 22px;color:var(--ink-muted)}
+.sw{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:first-child th,.tbl tr:first-child td{border-top:0}
+.tbl td{color:var(--ink-muted)}
+.tbl td:nth-child(2),.tbl td:nth-child(3){white-space:nowrap}
+.tbl td:first-child{color:var(--ink)}
+.vd p{margin:16px 0 0;color:var(--ink-muted)}
+.vd h3{margin:32px 0 0;font-size:24px;line-height:1.25;letter-spacing:.02em}
 @media (max-width:700px){
   main{padding:36px 16px 72px}
   .grid{grid-template-columns:1fr}
@@ -182,7 +192,7 @@ h2 .n{color:var(--accent)}
 
 <section aria-labelledby="s4">
   <h2 id="s4"><span class="n">4.</span> Питання до Наталі</h2>
-  <p class="intro">Відповіді Наталі вписано. Помаранчева позначка нижче питання показує, чого ще бракує.</p>
+  <p class="intro">Відповіді Наталі вписано. Позначка акцентним кольором нижче питання показує, чого ще бракує.</p>
 
   <div class="q">
     <h3><span class="qn">1.</span>З якими 3–5 запитами до неї найчастіше приходять і хто ці люди?</h3>
@@ -229,6 +239,30 @@ h2 .n{color:var(--accent)}
     <div class="ans"><b>Відповідь Наталі:</b> матриця не може приймати рішення за клієнта. Не відповідає на запити на кшталт «коли я вийду заміж», «що мені далі робити», «звільнятися з роботи чи ні», «їхати за кордон чи не їхати», «скільки в мене буде дітей». Карту здоров'я описує так: на психологічному рівні, які енергії можуть впливати на фізичний стан і самопочуття. На сайті показуємо Instagram, Threads, TikTok. Юридичні тексти потрібні.</div>
     <p class="open">Ще відкрито: хто пише юридичні тексти й посилання на соцмережі.</p>
   </div>
+</section>
+
+<section class="vd" aria-labelledby="s5">
+  <h2 id="s5"><span class="n">5.</span> Візуальний напрямок</h2>
+  <p class="intro">Фактаж з дизайн-системи проєкту (CLAUDE.md). Ролі названо за призначенням, нових кольорів немає.</p>
+
+  <div class="tblwrap">
+    <table class="tbl">
+      <tr><th>Роль</th><th>Світла тема</th><th>Темна тема</th><th>Для чого</th></tr>
+      <tr><td>canvas</td><td><span class="sw" style="background:#F6F3EE"></span>#F6F3EE</td><td><span class="sw" style="background:#1E2530"></span>#1E2530</td><td>фон сторінки й секцій</td></tr>
+      <tr><td>surface</td><td><span class="sw" style="background:#EAE5DD"></span>#EAE5DD</td><td><span class="sw" style="background:#2A3140"></span>#2A3140</td><td>поля, hover картки, вимкнена кнопка</td></tr>
+      <tr><td>line</td><td><span class="sw" style="background:#BFC9D3"></span>#BFC9D3</td><td><span class="sw" style="background:#7F8590"></span>#7F8590</td><td>декоративні лінії, межі карток</td></tr>
+      <tr><td>accent</td><td><span class="sw" style="background:#4F6780"></span>#4F6780</td><td><span class="sw" style="background:#8FA3B8"></span>#8FA3B8</td><td>контур фокусу</td></tr>
+      <tr><td>ink</td><td><span class="sw" style="background:#1E2530"></span>#1E2530</td><td><span class="sw" style="background:#F6F3EE"></span>#F6F3EE</td><td>основний текст, основна кнопка</td></tr>
+      <tr><td>ink-muted</td><td><span class="sw" style="background:#4A5361"></span>#4A5361</td><td><span class="sw" style="background:#C0BFBE"></span>#C0BFBE</td><td>другорядний текст, межа поля й контурної кнопки</td></tr>
+      <tr><td>danger</td><td><span class="sw" style="background:#A63A2E"></span>#A63A2E</td><td><span class="sw" style="background:#E8897D"></span>#E8897D</td><td>помилка</td></tr>
+    </table>
+  </div>
+
+  <h3>Шрифти й форма</h3>
+  <p>Forum для великих і середніх заголовків, Jost для решти тексту, підсети latin і cyrillic, вага скрізь 400. Кути прямі: радіус кнопок, полів і карток дорівнює нулю.</p>
+
+  <h3>Настрій</h3>
+  <p>Спокійно, конкретно, без зайвих слів. Стримана холодна палітра на теплому світлому тлі, перший екран у темній темі. Заголовки говорять один раз і по суті, а решта простору лишається порожнім.</p>
 </section>
 </main>
 </body>
