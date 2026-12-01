@@ -69,13 +69,31 @@
 
 Висота кнопки 56 і ширини блоків hero (620, 460, 737) це розміри окремих компонентів, не токени.
 
+### Назви токенів і класи Tailwind
+
+Токени оголошені в `@theme` у `src/app/globals.css`, шрифти в `src/app/fonts.ts`. Темна тема: атрибут `data-theme="dark"` на секції перевизначає ті самі сім `--color-*`, тож `bg-canvas` і `text-ink` самі беруть темні значення.
+
+| Група | Токени | Класи |
+|---|---|---|
+| Кольори | `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger` | `bg-canvas`, `text-ink`, `border-ink-muted`, `text-accent`, … |
+| Текст | `caption`, `body`, `lead`, `heading`, `display`, `button`, `label` | `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`, `text-button`, `text-label` |
+| Шрифти | `display` (Forum), `body` (Jost) | `font-display`, `font-body` |
+| Радіуси | `control`, `card` (обидва 0) | `rounded-control`, `rounded-card` |
+| Пропорції | `hero` 3/2, `portrait` 4/5 | `aspect-hero`, `aspect-portrait` |
+| Лише для сторінок | `container-page` 1280, `section` 120 | `max-w-page`, `py-section` |
+| Відступи | 8, 12, 16, 24, 32 | числа 2, 3, 4, 6, 8: `p-2`, `p-3`, `p-4`, `p-6`, `p-8` |
+
+Висота рядка, трекінг і вага вже входять у клас `text-*`. Шрифт і регістр він не задає: для `display` і `heading` додавай `font-display`, для `display`, `button`, `label` додавай `uppercase`. Поле сторінки 80 / 24 і відстань між секціями 120 / 96 (мобільні) задаються на рівні сторінок.
+
 ## Компоненти
 
 Заповнимо далі.
 
 ## Правила
 
-Заповнимо далі.
+- Відступи: лише п'ять кроків (8, 12, 16, 24, 32 px), тобто `p-2`, `p-3`, `p-4`, `p-6`, `p-8` і похідні (`gap-*`, `m-*`). Інших чисел не вживати.
+- Лише класи, що є в `@theme`. Ніяких `text-white`, `bg-white`, `bg-black` і довільних кольорів (`bg-[#fff]`, `text-[#123]`).
+- Межа поля форми й контурної кнопки береться з `ink-muted`, не з `line`.
 
 ## Посилання
 

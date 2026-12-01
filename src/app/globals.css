@@ -1,3 +1,102 @@
 @import "tailwindcss";
 
-/* Design tokens will be defined here (@theme) in the next step. */
+/*
+  Дизайн-токени. Назви за роллю, не за кольором.
+  Відступи не оголошуємо: лише кроки 8, 12, 16, 24, 32 px
+  (у Tailwind числа 2, 3, 4, 6, 8, наприклад p-4).
+*/
+@theme static {
+  /* Кольори: стандартну палітру Tailwind скидаємо */
+  --color-*: initial;
+  --color-canvas: #f6f3ee;
+  --color-surface: #eae5dd;
+  --color-line: #bfc9d3;
+  --color-accent: #4f6780;
+  --color-ink: #1e2530;
+  --color-ink-muted: #4a5361;
+  --color-danger: #a63a2e;
+
+  /* Текст: стандартні розміри скидаємо. Вага всюди 400 */
+  --text-*: initial;
+
+  --text-caption: 14px;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0;
+  --text-caption--font-weight: 400;
+
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0;
+  --text-body--font-weight: 400;
+
+  --text-lead: 18px;
+  --text-lead--line-height: 1.8;
+  --text-lead--letter-spacing: 0.02em;
+  --text-lead--font-weight: 400;
+
+  --text-heading: 24px;
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: 0.02em;
+  --text-heading--font-weight: 400;
+
+  --text-display: clamp(40px, 5.2vw, 66px);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: 0;
+  --text-display--font-weight: 400;
+
+  --text-button: 15px;
+  --text-button--line-height: 1.4;
+  --text-button--letter-spacing: 0.1em;
+  --text-button--font-weight: 400;
+
+  --text-label: 16px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.1em;
+  --text-label--font-weight: 400;
+
+  /* Радіуси: кути прямі, але токени оголошені */
+  --radius-*: initial;
+  --radius-control: 0px; /* кнопки й поля */
+  --radius-card: 0px; /* картки */
+
+  /* Пропорції картинок (стандартні не скидаємо) */
+  --aspect-hero: 3/2;
+  --aspect-portrait: 4/5;
+
+  /*
+    Лише для сторінок, не для компонентів:
+    --container-page → max-w-page (ширина контенту)
+    --spacing-section → py-section (відстань між секціями)
+    Мобільні значення для сторінок: поле page-gutter 80px на десктопі,
+    24px на мобільному; відстань між секціями 120px, на мобільному 96px.
+  */
+  --container-page: 1280px;
+  --spacing-section: 120px;
+}
+
+/* Шрифти беруть змінні з next/font (див. fonts.ts), тому inline */
+@theme inline {
+  --font-display: var(--font-forum), serif;
+  --font-body: var(--font-jost), sans-serif;
+}
+
+/* Темна тема для hero: ті самі ролі з темними значеннями */
+[data-theme="dark"] {
+  --color-canvas: #1e2530;
+  --color-surface: #2a3140;
+  --color-line: #7f8590;
+  --color-accent: #8fa3b8;
+  --color-ink: #f6f3ee;
+  --color-ink-muted: #c0bfbe;
+  --color-danger: #e8897d;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { forum, jost } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="uk">
+    <html lang="uk" className={`${forum.variable} ${jost.variable}`}>
       <body>{children}</body>
     </html>
   );
