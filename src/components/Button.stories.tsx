@@ -8,12 +8,18 @@ const meta = {
     variant: { control: "select", options: ["primary", "secondary"] },
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
+    onClick: { control: false },
+    href: {
+      control: "text",
+      description: "Адреса: якщо є й кнопка не вимкнена, це посилання <a>",
+    },
   },
   args: {
     children: "Написати мені",
     variant: "primary",
     size: "md",
     disabled: false,
+    href: "",
     disabledReason: "Спершу заповніть форму.",
   },
 } satisfies Meta<typeof Button>;
@@ -21,5 +27,5 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Єдина історія: варіант, розмір і disabled перемикаються в Controls. */
+/** Єдина історія: варіант, розмір, href і disabled перемикаються в Controls. */
 export const Playground: Story = {};

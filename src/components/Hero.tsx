@@ -1,16 +1,9 @@
-"use client";
-
 import Image from "next/image";
 import heroImage from "@/assets/hero-original.jpeg";
 import { Button } from "./Button";
 import { Navigation } from "./Navigation";
 
 const formats = ["Прогноз на рік", "Матриця особистості", "Дитяча матриця"];
-
-/** Перехід до якоря секції (сторінок ще немає, тож без 404). */
-const goTo = (hash: string) => () => {
-  window.location.hash = hash;
-};
 
 /**
  * Перший екран. Темна тема: ті самі токени з темними значеннями.
@@ -85,7 +78,7 @@ export function Hero() {
               <Button
                 size="lg"
                 className="w-full md:w-auto"
-                onClick={goTo("#booking")}
+                href="#booking"
               >
                 Записатися на консультацію
               </Button>
@@ -93,7 +86,7 @@ export function Hero() {
                 variant="secondary"
                 size="lg"
                 className="w-full md:w-auto"
-                onClick={goTo("#method")}
+                href="#method"
               >
                 Про метод
               </Button>

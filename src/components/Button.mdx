@@ -6,7 +6,7 @@ import { Button } from "./Button";
 
 # Кнопка
 
-Кнопка для головної дії на сторінці: записатися, надіслати форму, відкрити розбір. Має два варіанти (основна й другорядна) і два розміри. Текст завжди великими літерами (`text-button` з `uppercase`), кути прямі (`rounded-control`).
+Кнопка для головної дії на сторінці: записатися, надіслати форму, відкрити розбір. З `href` це посилання, без нього справжня кнопка. Має два варіанти (основна й другорядна) і два розміри. Текст завжди великими літерами (`text-button` з `uppercase`), кути прямі (`rounded-control`).
 
 <Canvas of={ButtonStories.Playground} />
 
@@ -18,10 +18,18 @@ import { Button } from "./Button";
 |---|---|---|
 | `variant` | `primary`, `secondary` | `primary` |
 | `size` | `md`, `lg` | `md` |
+| `href` | адреса переходу: з нею кнопка стає посиланням `<a>` (`next/link` для `/…` і `#…`) | немає (`<button>`) |
 | `disabled` | `true`, `false` | `false` |
 | `disabledReason` | текст пояснення під вимкненою кнопкою | немає |
-| `type` | `button`, `submit`, `reset` | `button` |
-| решта | усе, що приймає `<button>`: `onClick`, `aria-*`, `className` | |
+| `type` | `button`, `submit`, `reset` (лише для `<button>`) | `button` |
+| решта | усе, що приймає `<button>` чи `<a>`: `onClick`, `aria-*`, `className` | |
+
+## Кнопка чи посилання
+
+- З `href` і без `disabled` рендериться `<a>` з тими самими класами, розмірами й станами (hover, focus). Внутрішні адреси `/…` і `#…` ідуть через `next/link`, зовнішні (`https:`, `mailto:`, `tel:`) через звичайний `<a>`.
+- Без `href` рендериться `<button>`.
+- Вимкнена кнопка з `href` теж `<button>` з `aria-disabled`: вимкнене посилання не є посиланням, переходу немає, пояснення `disabledReason` працює як зазвичай.
+- Для переходу використовуй `href`, для дії (надіслати, відкрити меню) `onClick`.
 
 ## Варіанти
 
@@ -42,19 +50,23 @@ import { Button } from "./Button";
 - **Focus**: контур `accent` завтовшки 2 px з відступом 2 px. Показується лише з клавіатури (Tab). Контраст контуру до фону 5,3:1 на світлому й 5,9:1 на темному.
 - **Disabled**: кнопка робиться через `aria-disabled`, а не атрибут `disabled`, тому лишається у фокусі, і користувач екранного читача може дізнатися, чому вона недоступна. Фон `surface`, текст `ink-muted`, межа `line`, курсор «заборонено». Натискання ігноруються. Пояснення `disabledReason` показується під кнопкою (`text-caption`, `text-ink-muted`) і зв'язане з нею через `aria-describedby`.
 
-<div className="flex flex-wrap items-start gap-6 bg-canvas p-6">
+<div className="sb-unstyled flex flex-wrap items-start gap-6 bg-canvas p-6">
   <Button>Основна</Button>
   <Button variant="secondary">Другорядна</Button>
   <Button size="lg">Велика</Button>
+  <Button href="#booking">Посилання</Button>
+  <Button variant="secondary" href="#method">Посилання</Button>
   <Button disabled disabledReason="Спершу заповніть форму.">Вимкнена</Button>
 </div>
 
 ### На темному фоні (`data-theme="dark"`)
 
-<div data-theme="dark" className="flex flex-wrap items-start gap-6 bg-canvas p-6">
+<div data-theme="dark" className="sb-unstyled flex flex-wrap items-start gap-6 bg-canvas p-6">
   <Button>Основна</Button>
   <Button variant="secondary">Другорядна</Button>
   <Button size="lg">Велика</Button>
+  <Button href="#booking">Посилання</Button>
+  <Button variant="secondary" href="#method">Посилання</Button>
   <Button disabled disabledReason="Спершу заповніть форму.">Вимкнена</Button>
 </div>
 
@@ -80,6 +92,10 @@ import { Button } from "@/components/Button";
 <Button>Написати мені</Button>
 
 <Button variant="secondary" size="lg">Дізнатися більше</Button>
+
+<Button href="#booking">Записатися</Button>
+
+<Button variant="secondary" href="/consultations">Консультації</Button>
 
 <Button disabled disabledReason="Спершу заповніть форму.">
   Надіслати

@@ -62,11 +62,11 @@
 
 Усе в `src/components/`; кожен має `*.stories.tsx` (одна історія Playground з Controls) і `*.mdx` (docs) поруч.
 
-- **Button** (`Button.tsx`, `Components/Button`). Варіанти `primary` (залита `ink`) і `secondary` (контурна, межа `ink-muted`), розміри `md` і `lg`. Стани: hover primary це інверсія (фон `canvas`, межа й текст `ink`), hover secondary фон `surface`; focus контур `accent`; disabled через `aria-disabled` (кнопка лишається у фокусі, клік ігнорується) з поясненням `disabledReason` під нею. Зараз це `<button>`: пропса `href` немає, тож перехід робиться через `onClick`.
+- **Button** (`Button.tsx`, `Components/Button`). Варіанти `primary` (залита `ink`) і `secondary` (контурна, межа `ink-muted`), розміри `md` і `lg`. Стани: hover primary це інверсія (фон `canvas`, межа й текст `ink`), hover secondary фон `surface`; focus контур `accent`; disabled через `aria-disabled` (кнопка лишається у фокусі, клік ігнорується) з поясненням `disabledReason` під нею. З `href` (і не вимкнена) це `<a>` (`next/link` для `/…` і `#…`) з тими самими класами й станами, без `href` `<button>`; вимкнена кнопка з `href` теж `<button>` з `aria-disabled`. Для переходу `href`, для дії `onClick`.
 - **FormField** (`FormField.tsx`, `Components/FormField`). Текстове поле з підписом над ним (`label`/`htmlFor` через `useId`). Стани: default, hover (межа `ink`), focus, заповнене, помилка (`error`: межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`; текст помилки це `div`, не `p`) і `disabled`.
 - **WorkCard** (`WorkCard.tsx`, `Components/WorkCard`). Картка консультації, увесь блок посилання: обкладинка `aspect-cover` зі статичного імпорту, назва, опис, вартість, тривалість. Стани: default, hover (`surface`), focus (контур `accent`).
 - **Navigation** (`Navigation.tsx`, `Components/Navigation`). Пункти-якорі з `text-label`, активний пункт: підкреслення й `aria-current="page"`. Від `lg` у рядок; нижче `lg` згортається в `Button` (`secondary`) з `aria-expanded`/`aria-controls`, меню поверх контенту, Escape закриває й повертає фокус на кнопку.
-- **Hero** (`Hero.tsx`, без історії). Перший екран у темній темі (`data-theme="dark"`), зібраний із `Navigation` і двох `Button`. Від `lg` фото фоном, текст поверх; нижче `lg` фото зверху (`md`: `aspect-hero`, мобільний: `aspect-portrait`), текст під ним.
+- **Hero** (`Hero.tsx`, без історії). Перший екран у темній темі (`data-theme="dark"`), зібраний із `Navigation` і двох `Button` з `href` (`#booking`, `#method`). Від `lg` фото фоном, текст поверх; нижче `lg` фото зверху (`md`: `aspect-hero`, мобільний: `aspect-portrait`), текст під ним.
 
 На темному фоні кожен компонент має приклад у docs.
 

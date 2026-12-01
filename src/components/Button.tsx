@@ -1,11 +1,25 @@
 import { useId } from "react";
-import type { ButtonHTMLAttributes, MouseEvent } from "react";
+import Link from "next/link";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  MouseEvent,
+  MouseEventHandler,
+} from "react";
 
 export type ButtonVariant = "primary" | "secondary";
 export type ButtonSize = "md" | "lg";
 
 export interface ButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> {
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled" | "onClick"> {
+  /**
+   * Адреса переходу. Якщо є й кнопка не вимкнена, рендериться посилання `<a>`
+   * (`next/link` для внутрішніх адрес `/…` і `#…`), інакше `<button>`.
+   * Вимкнена кнопка завжди `<button>`: вимкнене посилання не є посиланням.
+   */
+  href?: string;
+  /** Обробник натискання. */
+  onClick?: MouseEventHandler<HTMLElement>;
   /** Вигляд кнопки: `primary` (залита) або `secondary` (контурна). */
   variant?: ButtonVariant;
   /** Розмір: `md` звичайний, `lg` великий. */
@@ -20,7 +34,7 @@ export interface ButtonProps
 }
 
 const base =
-  "inline-flex items-center justify-center border text-center font-body text-button uppercase rounded-control " +
+  "inline-flex items-center justify-center border text-center no-underline font-body text-button uppercase rounded-control " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent " +
   "aria-disabled:cursor-not-allowed";
 
@@ -45,6 +59,7 @@ export function Button({
   disabled = false,
   disabledReason,
   type = "button",
+  href,
   className,
   onClick,
   children,
@@ -53,7 +68,7 @@ export function Button({
   const reasonId = useId();
   const hasReason = disabled && Boolean(disabledReason);
 
-  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
     if (disabled) {
       event.preventDefault();
       return;
@@ -61,20 +76,46 @@ export function Button({
     onClick?.(event);
   };
 
+  const classes = [base, variants[variant], sizes[size], className]
+    .filter(Boolean)
+    .join(" ");
+  const asLink = Boolean(href) && !disabled;
+  const internal = href?.startsWith("/") || href?.startsWith("#");
+
   return (
     <span className="inline-flex flex-col items-start gap-2">
-      <button
-        {...rest}
-        type={type}
-        aria-disabled={disabled || undefined}
-        aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
-        onClick={handleClick}
-        className={[base, variants[variant], sizes[size], className]
-          .filter(Boolean)
-          .join(" ")}
-      >
-        {children}
-      </button>
+      {asLink ? (
+        internal ? (
+          <Link
+            {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+            href={href as string}
+            onClick={onClick}
+            className={classes}
+          >
+            {children}
+          </Link>
+        ) : (
+          <a
+            {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+            href={href}
+            onClick={onClick}
+            className={classes}
+          >
+            {children}
+          </a>
+        )
+      ) : (
+        <button
+          {...rest}
+          type={type}
+          aria-disabled={disabled || undefined}
+          aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
+          onClick={handleClick}
+          className={classes}
+        >
+          {children}
+        </button>
+      )}
       {hasReason && (
         <span id={reasonId} className="text-caption text-ink-muted">
           {disabledReason}

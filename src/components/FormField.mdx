@@ -39,7 +39,7 @@ import { FormField } from "./FormField";
 
 Межа поля `ink-muted` до `surface`: на світлій темі 6,2:1, на темній 7,1:1. Межа й текст помилки `danger` до `surface`: на світлій 5,1:1, на темній 5,2:1. Контур фокусу `accent` до `surface`: 4,7:1 на світлій і 5,0:1 на темній (до `canvas` ще вище). Усе не менше 3:1; текст помилки не менше 4,5:1.
 
-<div className="flex flex-col gap-6 bg-canvas p-6">
+<div className="sb-unstyled flex flex-col gap-6 bg-canvas p-6">
   <FormField label="Ім'я" placeholder="Як до вас звертатися" />
   <FormField label="Прізвище" defaultValue="Барабаш" />
   <FormField label="Пошта" defaultValue="natalia@" error="Додайте після @ адресу, наприклад natalia@example.com." />
@@ -48,7 +48,7 @@ import { FormField } from "./FormField";
 
 ### На темному фоні (`data-theme="dark"`)
 
-<div data-theme="dark" className="flex flex-col gap-6 bg-canvas p-6">
+<div data-theme="dark" className="sb-unstyled flex flex-col gap-6 bg-canvas p-6">
   <FormField label="Ім'я" placeholder="Як до вас звертатися" />
   <FormField label="Прізвище" defaultValue="Барабаш" />
   <FormField label="Пошта" defaultValue="natalia@" error="Додайте після @ адресу, наприклад natalia@example.com." />
