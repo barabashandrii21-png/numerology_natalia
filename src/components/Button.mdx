@@ -1,0 +1,87 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "./Button.stories";
+import { Button } from "./Button";
+
+<Meta of={ButtonStories} />
+
+# Кнопка
+
+Кнопка для головної дії на сторінці: записатися, надіслати форму, відкрити розбір. Має два варіанти (основна й другорядна) і два розміри. Текст завжди великими літерами (`text-button` з `uppercase`), кути прямі (`rounded-control`).
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />
+
+## Параметри
+
+| Параметр | Значення | За замовчуванням |
+|---|---|---|
+| `variant` | `primary`, `secondary` | `primary` |
+| `size` | `md`, `lg` | `md` |
+| `disabled` | `true`, `false` | `false` |
+| `disabledReason` | текст пояснення під вимкненою кнопкою | немає |
+| `type` | `button`, `submit`, `reset` | `button` |
+| решта | усе, що приймає `<button>`: `onClick`, `aria-*`, `className` | |
+
+## Варіанти
+
+- **Основна (`primary`)**: фон `ink`, текст `canvas`. Контраст тексту 13,9:1. При наведенні фон `ink-muted`, контраст 7,0:1.
+- **Другорядна (`secondary`)**: без заливки, межа `ink-muted` (7,0:1 до фону), текст `ink`, контраст 13,9:1. При наведенні фон `surface`, контраст 12,3:1.
+
+У темній темі ті самі класи дають світлу кнопку: контраст основної 13,9:1, при наведенні 8,4:1; другорядної 13,9:1, при наведенні 11,8:1.
+
+## Розміри
+
+- **`md`**: відступи `py-3` і `px-6`, висота близько 47 px.
+- **`lg`**: відступи `py-4` і `px-8`, висота близько 55 px.
+
+## Стани
+
+- **Default**: як описано у варіантах.
+- **Hover**: зміна фону. Для вимкненої кнопки не спрацьовує.
+- **Focus**: контур `accent` завтовшки 2 px з відступом 2 px. Показується лише з клавіатури (Tab). Контраст контуру до фону 5,3:1 на світлому й 5,9:1 на темному.
+- **Disabled**: кнопка робиться через `aria-disabled`, а не атрибут `disabled`, тому лишається у фокусі, і користувач екранного читача може дізнатися, чому вона недоступна. Фон `surface`, текст `ink-muted`, межа `line`, курсор «заборонено». Натискання ігноруються. Пояснення `disabledReason` показується під кнопкою (`text-caption`, `text-ink-muted`) і зв'язане з нею через `aria-describedby`.
+
+<div className="flex flex-wrap items-start gap-6 bg-canvas p-6">
+  <Button>Основна</Button>
+  <Button variant="secondary">Другорядна</Button>
+  <Button size="lg">Велика</Button>
+  <Button disabled disabledReason="Спершу заповніть форму.">Вимкнена</Button>
+</div>
+
+### На темному фоні (`data-theme="dark"`)
+
+<div data-theme="dark" className="flex flex-wrap items-start gap-6 bg-canvas p-6">
+  <Button>Основна</Button>
+  <Button variant="secondary">Другорядна</Button>
+  <Button size="lg">Велика</Button>
+  <Button disabled disabledReason="Спершу заповніть форму.">Вимкнена</Button>
+</div>
+
+## Токени
+
+- Кольори: `ink`, `ink-muted`, `canvas`, `surface`, `line`, `accent`.
+- Текст: `text-button` + `uppercase`, `font-body`; пояснення: `text-caption`.
+- Форма: `rounded-control`.
+- Відступи: `p-3`, `p-4`, `p-6`, `p-8`, `gap-2`.
+
+## Коли використовувати
+
+- Основна: одна головна дія в блоці (запис, надсилання форми).
+- Другорядна: додаткова дія поруч з основною («Дізнатися більше»).
+- Вимкнену кнопку завжди супроводжуй поясненням через `disabledReason`.
+- Не став поруч дві основні кнопки. Для переходу на іншу сторінку без дії краще звичайне посилання.
+
+## Як брати в код
+
+```tsx
+import { Button } from "@/components/Button";
+
+<Button>Написати мені</Button>
+
+<Button variant="secondary" size="lg">Дізнатися більше</Button>
+
+<Button disabled disabledReason="Спершу заповніть форму.">
+  Надіслати
+</Button>
+```

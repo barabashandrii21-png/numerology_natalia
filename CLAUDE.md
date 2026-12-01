@@ -87,7 +87,9 @@
 
 ## Компоненти
 
-Заповнимо далі.
+- Кнопка: `src/components/Button.tsx`, історія й docs поруч (`Components/Button`). Варіанти `primary` і `secondary`, розміри `md` і `lg`, вимкнена через `aria-disabled` з поясненням `disabledReason`.
+
+Решту заповнимо далі.
 
 ## Правила
 

@@ -1,0 +1,85 @@
+import { useId } from "react";
+import type { ButtonHTMLAttributes, MouseEvent } from "react";
+
+export type ButtonVariant = "primary" | "secondary";
+export type ButtonSize = "md" | "lg";
+
+export interface ButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> {
+  /** Вигляд кнопки: `primary` (залита) або `secondary` (контурна). */
+  variant?: ButtonVariant;
+  /** Розмір: `md` звичайний, `lg` великий. */
+  size?: ButtonSize;
+  /**
+   * Вимкнена кнопка. Робиться через `aria-disabled`, а не атрибут `disabled`,
+   * тож кнопка лишається у фокусі клавіатури. Натискання не спрацьовують.
+   */
+  disabled?: boolean;
+  /** Пояснення під вимкненою кнопкою, зв'язане з нею через `aria-describedby`. */
+  disabledReason?: string;
+}
+
+const base =
+  "inline-flex items-center justify-center border text-center font-body text-button uppercase rounded-control " +
+  "outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent " +
+  "aria-disabled:cursor-not-allowed";
+
+const variants: Record<ButtonVariant, string> = {
+  primary:
+    "border-ink bg-ink text-canvas not-aria-disabled:hover:border-ink-muted not-aria-disabled:hover:bg-ink-muted " +
+    "aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-ink-muted",
+  secondary:
+    "border-ink-muted bg-transparent text-ink not-aria-disabled:hover:bg-surface " +
+    "aria-disabled:border-line aria-disabled:text-ink-muted",
+};
+
+const sizes: Record<ButtonSize, string> = {
+  md: "px-6 py-3",
+  lg: "px-8 py-4",
+};
+
+/** Кнопка дизайн-системи: основна й другорядна, два розміри. */
+export function Button({
+  variant = "primary",
+  size = "md",
+  disabled = false,
+  disabledReason,
+  type = "button",
+  className,
+  onClick,
+  children,
+  ...rest
+}: ButtonProps) {
+  const reasonId = useId();
+  const hasReason = disabled && Boolean(disabledReason);
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event);
+  };
+
+  return (
+    <span className="inline-flex flex-col items-start gap-2">
+      <button
+        {...rest}
+        type={type}
+        aria-disabled={disabled || undefined}
+        aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
+        onClick={handleClick}
+        className={[base, variants[variant], sizes[size], className]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {children}
+      </button>
+      {hasReason && (
+        <span id={reasonId} className="text-caption text-ink-muted">
+          {disabledReason}
+        </span>
+      )}
+    </span>
+  );
+}
