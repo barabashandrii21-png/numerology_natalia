@@ -1,0 +1,81 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FormFieldStories from "./FormField.stories";
+import { FormField } from "./FormField";
+
+<Meta of={FormFieldStories} />
+
+# Поле форми
+
+Текстове поле з підписом: ім'я, пошта, дата народження, повідомлення. Підпис завжди над полем (`text-label` з `uppercase`), текст у полі `text-body`, текст помилки `text-caption`. Кути прямі (`rounded-control`).
+
+<Canvas of={FormFieldStories.Playground} />
+
+<Controls of={FormFieldStories.Playground} />
+
+## Параметри
+
+| Параметр | Значення | За замовчуванням |
+|---|---|---|
+| `label` | підпис над полем (обов'язковий) | немає |
+| `error` | текст помилки; якщо заданий, поле в стані помилки | немає |
+| `disabled` | `true`, `false` | `false` |
+| `type` | `text`, `email`, `tel` тощо | `text` |
+| решта | усе, що приймає `<input>`: `placeholder`, `defaultValue`, `value`, `onChange`, `name`, `required` | |
+
+У Controls історії: `defaultValue` (заповнене), `hasError` і `errorText` (помилка), `disabled`.
+
+## Стани
+
+- **Default**: фон `surface`, межа `ink-muted`, текст `ink`, плейсхолдер `ink-muted`.
+- **Hover**: межа стає `ink`.
+- **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, видимий і для миші, і для клавіатури.
+- **Заповнене**: текст `ink` замість плейсхолдера.
+- **Помилка**: межа `danger`, під полем іконка й текст помилки кольором `danger`. Поле має `aria-invalid`, текст зв'язаний з ним через `aria-describedby`. Помилка не єдиний сигнал: є іконка й текст.
+- **Disabled**: межа `line`, текст і підпис `ink-muted`, курсор «заборонено». Помилка у вимкненому полі не показується.
+
+Підпис зв'язаний з полем через `label` і `htmlFor` (ідентифікатор від `useId`), тому натискання на підпис ставить курсор у поле.
+
+## Контраст
+
+Межа поля `ink-muted` до `surface`: на світлій темі 6,2:1, на темній 7,1:1. Межа й текст помилки `danger` до `surface`: на світлій 5,1:1, на темній 5,2:1. Контур фокусу `accent` до `surface`: 4,7:1 на світлій і 5,0:1 на темній (до `canvas` ще вище). Усе не менше 3:1; текст помилки не менше 4,5:1.
+
+<div className="flex flex-col gap-6 bg-canvas p-6">
+  <FormField label="Ім'я" placeholder="Як до вас звертатися" />
+  <FormField label="Ім'я" defaultValue="Наталя" />
+  <FormField label="Пошта" defaultValue="natalia@" error="Додайте після @ адресу, наприклад natalia@example.com." />
+  <FormField label="Телефон" placeholder="Недоступно" disabled />
+</div>
+
+### На темному фоні (`data-theme="dark"`)
+
+<div data-theme="dark" className="flex flex-col gap-6 bg-canvas p-6">
+  <FormField label="Ім'я" placeholder="Як до вас звертатися" />
+  <FormField label="Ім'я" defaultValue="Наталя" />
+  <FormField label="Пошта" defaultValue="natalia@" error="Додайте після @ адресу, наприклад natalia@example.com." />
+  <FormField label="Телефон" placeholder="Недоступно" disabled />
+</div>
+
+## Токени
+
+- Кольори: `surface`, `ink`, `ink-muted`, `line`, `accent`, `danger`.
+- Текст: `text-label` + `uppercase` (підпис), `text-body` (поле), `text-caption` (помилка), `font-body`.
+- Форма: `rounded-control`.
+- Відступи: `px-4`, `py-3`, `gap-2`, `size-4` (іконка).
+
+## Коли використовувати
+
+- Для будь-якого короткого текстового введення у формі запису чи зворотного зв'язку.
+- Текст помилки пиши по-людськи: що не так і як виправити.
+- Не прибирай підпис, навіть якщо є плейсхолдер: плейсхолдер зникає під час введення.
+
+## Як брати в код
+
+```tsx
+import { FormField } from "@/components/FormField";
+
+<FormField label="Ім'я" placeholder="Як до вас звертатися" />
+
+<FormField label="Пошта" type="email" error="Додайте адресу з @." />
+
+<FormField label="Телефон" disabled />
+```

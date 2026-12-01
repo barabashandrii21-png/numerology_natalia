@@ -89,6 +89,8 @@
 
 - Кнопка: `src/components/Button.tsx`, історія й docs поруч (`Components/Button`). Варіанти `primary` і `secondary`, розміри `md` і `lg`, вимкнена через `aria-disabled` з поясненням `disabledReason`.
 
+- Поле форми: `src/components/FormField.tsx`, історія й docs поруч (`Components/FormField`). Текстове поле з підписом над ним (`label`/`htmlFor` через `useId`). Стани: default, hover, focus, заповнене, помилка (`error` з текстом: межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`) і `disabled`.
+
 Решту заповнимо далі.
 
 ## Правила
