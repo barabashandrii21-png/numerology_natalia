@@ -107,3 +107,4 @@
 ## Посилання
 
 - План сайту: `numerology_natalia-plan.html` (у корені проєкту)
+- Storybook: https://numerology-natalia.vercel.app/storybook/
