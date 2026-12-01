@@ -26,7 +26,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-ink bg-ink text-canvas not-aria-disabled:hover:border-ink-muted not-aria-disabled:hover:bg-ink-muted " +
+    "border-ink bg-ink text-canvas not-aria-disabled:hover:border-accent not-aria-disabled:hover:bg-accent " +
     "aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-ink-muted",
   secondary:
     "border-ink-muted bg-transparent text-ink not-aria-disabled:hover:bg-surface " +
