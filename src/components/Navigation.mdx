@@ -1,4 +1,4 @@
-import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
 import * as NavigationStories from "./Navigation.stories";
 import { Navigation } from "./Navigation";
 
@@ -24,10 +24,10 @@ import { Navigation } from "./Navigation";
 
 ## Варіанти і стани
 
-- **Default**: текст `ink`, під пунктом прозора риска.
-- **Hover**: текст `ink-muted` і риска `ink-muted` під пунктом.
-- **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, показується з клавіатури (Tab).
-- **Активний**: риска `ink` під пунктом (ознака не лише кольором) і `aria-current="page"`.
+- **Default**: текст `ink`, перед ним маленька крапка `accent`.
+- **Hover**: крапка перед пунктом перетворюється на чотирипроменеву зірочку `accent`. Підкреслення немає.
+- **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, показується з клавіатури (Tab); зірочка теж з'являється.
+- **Активний**: зірочка, риска `ink` під пунктом (ознака не лише кольором) і `aria-current="page"`.
 
 ### Вузький екран (нижче `md`)
 
@@ -39,22 +39,26 @@ import { Navigation } from "./Navigation";
 
 У hero меню темне: ті самі класи дають світлі пункти на темному фоні.
 
-<div data-theme="dark" className="bg-canvas p-6">
-  <Navigation activeHref="#method" />
-</div>
+<Unstyled>
+  <div data-theme="dark" className="bg-canvas p-6">
+    <Navigation activeHref="#method" />
+  </div>
+</Unstyled>
 
 ### На світлому фоні
 
-<div className="bg-canvas p-6">
-  <Navigation activeHref="#reviews" />
-</div>
+<Unstyled>
+  <div className="bg-canvas p-6">
+    <Navigation activeHref="#reviews" />
+  </div>
+</Unstyled>
 
 ## Токени
 
 - Кольори: `ink`, `ink-muted`, `canvas`, `accent`.
 - Текст: `text-label` + `uppercase`, `font-body`.
 - Кнопка згортання: компонент `Button` (`secondary`).
-- Відступи: `p-4`, `py-2`, `gap-2`, `gap-8`, `mt-2`.
+- Відступи: `p-4`, `py-2`, `gap-2`, `gap-8`, `mt-2`, маркер `h-3 w-3`.
 
 ## Коли використовувати
 
