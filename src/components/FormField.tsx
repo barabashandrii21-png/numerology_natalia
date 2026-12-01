@@ -53,7 +53,7 @@ export function FormField({
           .join(" ")}
       />
       {hasError && (
-        <p
+        <div
           id={errorId}
           className="flex items-start gap-2 font-body text-caption text-danger"
         >
@@ -70,7 +70,7 @@ export function FormField({
             <circle cx="8" cy="11" r="0.5" fill="currentColor" />
           </svg>
           <span>{error}</span>
-        </p>
+        </div>
       )}
     </div>
   );

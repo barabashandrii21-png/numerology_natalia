@@ -43,9 +43,11 @@ export function WorkCard({
           className="object-cover"
         />
       </div>
-      <div className="flex flex-col gap-3 p-6">
-        <h3 className="font-display text-heading">{title}</h3>
-        <p className="text-body text-ink-muted">{description}</p>
+      <div className="flex flex-col gap-3 p-6 text-ink">
+        <div role="heading" aria-level={3} className="font-display text-heading">
+          {title}
+        </div>
+        <div className="text-body text-ink-muted">{description}</div>
         <dl className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-label uppercase">
           <div className="flex flex-col gap-2">
             <dt className="text-caption normal-case text-ink-muted">Вартість</dt>
