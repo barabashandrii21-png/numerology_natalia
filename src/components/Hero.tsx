@@ -31,8 +31,7 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: "75% 50%" }}
+          className="hero-photo object-cover"
         />
         {/* Від lg: градієнт від canvas до прозорого, 0→45,5% ширини */}
         <div

@@ -102,3 +102,13 @@
     line-height: var(--text-body--line-height);
   }
 }
+
+/* Позиція фото hero: нижче md кадр портретний (4/5), Наталя з ноутбуком по центру */
+.hero-photo {
+  object-position: 65% 50%;
+}
+@media (min-width: 768px) {
+  .hero-photo {
+    object-position: 75% 50%;
+  }
+}
