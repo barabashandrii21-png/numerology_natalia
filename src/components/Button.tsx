@@ -35,7 +35,7 @@ const variants: Record<ButtonVariant, string> = {
 
 const sizes: Record<ButtonSize, string> = {
   md: "px-6 py-3",
-  lg: "px-8 py-4",
+  lg: "px-4 py-4 md:px-8",
 };
 
 /** Кнопка дизайн-системи: основна й другорядна, два розміри. */

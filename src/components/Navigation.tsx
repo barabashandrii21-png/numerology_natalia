@@ -28,7 +28,7 @@ export const defaultNavigationItems: NavigationItem[] = [
 ];
 
 const linkBase =
-  "group inline-flex items-center gap-2 border-b-2 py-2 no-underline font-body text-label uppercase text-ink " +
+  "group inline-flex items-center gap-2 whitespace-nowrap border-b-2 py-2 no-underline font-body text-label uppercase text-ink " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent";
 
 /** Маркер перед пунктом: крапка, а при hover, focus і в активному пункті зірочка. */
@@ -54,7 +54,7 @@ function Marker({ active }: { active: boolean }) {
 }
 
 /**
- * Навігація сайту. На екрані md і ширше пункти в рядок; нижче md меню
+ * Навігація сайту. Меню відкривається відносно найближчого предка з position (на сторінці це шапка), на всю його ширину. На екрані lg і ширше пункти в рядок; нижче lg меню
  * згортається в кнопку й відкривається поверх контенту.
  */
 export function Navigation({
@@ -78,8 +78,8 @@ export function Navigation({
   }, [open]);
 
   return (
-    <nav aria-label={label} className="relative">
-      <div ref={buttonWrapRef} className="md:hidden">
+    <nav aria-label={label}>
+      <div ref={buttonWrapRef} className="lg:hidden">
         <Button
           variant="secondary"
           aria-expanded={open}
@@ -95,7 +95,7 @@ export function Navigation({
           open ? "flex" : "hidden",
           "list-none",
           "absolute top-full left-0 right-0 z-10 mt-2 flex-col gap-2 border border-ink-muted bg-canvas p-4",
-          "md:static md:mt-0 md:flex md:flex-row md:gap-8 md:border-0 md:bg-transparent md:p-0",
+          "lg:static lg:mt-0 lg:flex lg:flex-row lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 xl:gap-8",
         ].join(" ")}
       >
         {items.map((item) => {

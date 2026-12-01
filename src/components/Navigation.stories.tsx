@@ -20,6 +20,13 @@ const meta = {
   args: {
     activeHref: "#about",
   },
+  decorators: [
+    (Story) => (
+      <div className="relative">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Navigation>;
 
 export default meta;
