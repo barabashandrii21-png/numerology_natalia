@@ -4,7 +4,7 @@ import { WorkCard } from "../WorkCard";
 
 /**
  * Секція «Консультації»: картки з `src/content/consultations.ts`.
- * Картка веде до форми заявки. Якір `#consultations`.
+ * Картка веде до форми заявки. Картки лягають стопкою при прокрутці. Якір `#consultations`.
  */
 export function Consultations() {
   return (
@@ -20,11 +20,20 @@ export function Consultations() {
         >
           Консультації
         </h2>
-        <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
+        {/*
+          Ефект стопки: картки прилипають (sticky) і наступна наїжджає на попередню,
+          лишаючи зверху краєчок 16 px. Кількість карток довільна: зсув рахується від індексу.
+          Основа працює без JS у всіх браузерах.
+        */}
+        <ul className="m-0 flex list-none flex-col gap-6 p-0">
           {consultations
             .filter((item) => !item.hidden)
-            .map((item) => (
-              <li key={item.title} className="grid">
+            .map((item, index) => (
+              <li
+                key={item.title}
+                className="sticky grid"
+                style={{ top: `${32 + 16 * index}px` }}
+              >
                 <WorkCard
                   title={item.title}
                   description={item.description}

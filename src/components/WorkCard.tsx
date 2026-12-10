@@ -19,7 +19,10 @@ export interface WorkCardProps {
   coverAlt?: string;
 }
 
-/** Картка консультації: клікабельна, з обкладинкою, описом, вартістю й тривалістю. */
+/**
+ * Картка консультації: клікабельна, з обкладинкою, описом, вартістю й тривалістю.
+ * Нижче lg вертикальна (фото зверху), від lg горизонтальна (текст ліворуч, фото праворуч).
+ */
 export function WorkCard({
   title,
   description,
@@ -32,18 +35,18 @@ export function WorkCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col border border-line bg-canvas text-ink rounded-card outline-offset-2 hover:border-ink-muted hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
+      className="group flex flex-col lg:flex-row-reverse border border-line bg-canvas text-ink rounded-card outline-offset-2 hover:border-ink-muted hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
     >
-      <div className="relative aspect-cover w-full overflow-hidden rounded-card">
+      <div className="relative aspect-cover w-full overflow-hidden rounded-card lg:w-1/2 lg:shrink-0">
         <Image
           src={cover}
           alt={coverAlt}
           fill
-          sizes="(min-width: 768px) 400px, 100vw"
+          sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
           className="object-cover"
         />
       </div>
-      <div className="flex flex-col gap-3 p-6 text-ink">
+      <div className="flex flex-col gap-3 p-6 text-ink lg:w-1/2 lg:justify-center lg:p-8">
         <div role="heading" aria-level={3} className="font-display text-heading">
           {title}
         </div>
