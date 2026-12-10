@@ -91,4 +91,5 @@
 ## Посилання
 
 - План сайту: `numerology_natalia-plan.html` (у корені проєкту)
+- Опис головної по секціях: `docs/homepage.md`
 - Storybook: https://numerology-natalia.vercel.app/storybook/
