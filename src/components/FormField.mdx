@@ -18,11 +18,15 @@ import { FormField } from "./FormField";
 |---|---|---|
 | `label` | підпис над полем (обов'язковий) | немає |
 | `error` | текст помилки; якщо заданий, поле в стані помилки | немає |
+| `hint` | підказка під полем; ховається, поки є помилка | немає |
+| `multiline` | `true`: багаторядкове поле (`<textarea>`) | `false` |
+| `rows` | кількість видимих рядків при `multiline` | `5` |
+| `id` | власний id поля (для посилань на нього, напр. зі зведення помилок); без нього id з `useId` | авто |
 | `disabled` | `true`, `false` | `false` |
 | `type` | `text`, `email`, `tel` тощо | `text` |
-| решта | усе, що приймає `<input>`: `placeholder`, `defaultValue`, `value`, `onChange`, `name`, `required` | |
+| решта | усе, що приймає `<input>`: `placeholder`, `defaultValue`, `value`, `onChange`, `name`, `autoComplete`, `required` | |
 
-У Controls історії: `defaultValue` (заповнене), `hasError` і `errorText` (помилка), `disabled`.
+У Controls історії: `defaultValue` (заповнене), `hasError` і `errorText` (помилка), `hint`, `multiline`, `disabled`.
 
 ## Стани
 
@@ -30,7 +34,7 @@ import { FormField } from "./FormField";
 - **Hover**: межа стає `ink`.
 - **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, видимий і для миші, і для клавіатури.
 - **Заповнене**: текст `ink` замість плейсхолдера.
-- **Помилка**: межа `danger`, під полем іконка й текст помилки кольором `danger`. Поле має `aria-invalid`, текст зв'язаний з ним через `aria-describedby`. Помилка не єдиний сигнал: є іконка й текст.
+- **Помилка**: межа `danger`, під полем іконка й текст помилки кольором `danger`. Поле має `aria-invalid`, текст зв'язаний з ним через `aria-describedby`. Помилка не єдиний сигнал: є іконка й текст, а перед текстом візуально прихований префікс «Помилка:» для екранних читачів.
 - **Disabled**: межа `line`, текст і підпис `ink-muted`, курсор «заборонено». Помилка у вимкненому полі не показується.
 
 Підпис зв'язаний з полем через `label` і `htmlFor` (ідентифікатор від `useId`), тому натискання на підпис ставить курсор у поле.
@@ -44,6 +48,7 @@ import { FormField } from "./FormField";
   <FormField label="Прізвище" defaultValue="Барабаш" />
   <FormField label="Пошта" defaultValue="natalia@" error="Додайте після @ адресу, наприклад natalia@example.com." />
   <FormField label="Телефон" placeholder="Недоступно" disabled />
+  <FormField label="Повідомлення" multiline hint="до 1000 символів" />
 </div>
 
 ### На темному фоні (`data-theme="dark"`)
@@ -53,6 +58,7 @@ import { FormField } from "./FormField";
   <FormField label="Прізвище" defaultValue="Барабаш" />
   <FormField label="Пошта" defaultValue="natalia@" error="Додайте після @ адресу, наприклад natalia@example.com." />
   <FormField label="Телефон" placeholder="Недоступно" disabled />
+  <FormField label="Повідомлення" multiline hint="до 1000 символів" />
 </div>
 
 ## Токени
@@ -78,4 +84,6 @@ import { FormField } from "@/components/FormField";
 <FormField label="Пошта" type="email" error="Додайте адресу з @." />
 
 <FormField label="Телефон" disabled />
+
+<FormField label="Повідомлення" multiline hint="до 1000 символів" autoComplete="off" />
 ```
