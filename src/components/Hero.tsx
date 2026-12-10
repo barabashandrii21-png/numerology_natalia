@@ -1,5 +1,5 @@
 import Image from "next/image";
-import heroImage from "@/assets/hero-original.jpeg";
+import heroImage from "@/assets/hero.jpg";
 import { Button } from "./Button";
 import { Navigation } from "./Navigation";
 
