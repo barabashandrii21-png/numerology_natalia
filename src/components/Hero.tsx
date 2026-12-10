@@ -78,7 +78,7 @@ export function Hero() {
               <Button
                 size="lg"
                 className="w-full md:w-auto"
-                href="#booking"
+                href="#contacts"
               >
                 Записатися на консультацію
               </Button>
