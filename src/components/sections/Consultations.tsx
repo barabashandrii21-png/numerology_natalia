@@ -1,12 +1,14 @@
 import sharedCover from "@/assets/hero.jpg";
 import { consultations } from "@/content/consultations";
 import { WorkCard } from "../WorkCard";
+import { StackList } from "./StackList";
 
 /**
  * Секція «Консультації»: картки з `src/content/consultations.ts`.
  * Картка веде до форми заявки. Картки лягають стопкою при прокрутці. Якір `#consultations`.
  */
 export function Consultations() {
+  const visible = consultations.filter((item) => !item.hidden);
   return (
     <section
       id="consultations"
@@ -21,30 +23,37 @@ export function Consultations() {
           Консультації
         </h2>
         {/*
-          Ефект стопки: картки прилипають (sticky) і наступна наїжджає на попередню,
-          лишаючи зверху краєчок 16 px. Кількість карток довільна: зсув рахується від індексу.
-          Основа працює без JS у всіх браузерах.
+          Ефект стопки: картки прилипають (sticky), наступна наїжджає на попередню, а над
+          нею лишається «закладка» з назвою (32 px). Попередні картки ще й трохи зменшуються
+          (це робить StackList).
+          Кількість карток довільна: зсув і масштаб рахуються від позиції картки.
         */}
-        <ul className="m-0 flex list-none flex-col gap-6 p-0">
-          {consultations
-            .filter((item) => !item.hidden)
-            .map((item, index) => (
-              <li
-                key={item.title}
-                className="sticky grid"
-                style={{ top: `${32 + 16 * index}px` }}
+        <StackList>
+          {visible.map((item, index) => (
+            <li
+              key={item.title}
+              className="sticky flex origin-top flex-col"
+              style={{ top: `${32 + 32 * index}px` }}
+              data-top={32 + 32 * index}
+              data-scale={1 - 0.03 * (visible.length - 1 - index)}
+            >
+              <div
+                aria-hidden="true"
+                className="h-8 max-w-full self-start truncate whitespace-nowrap border border-b-0 border-line bg-canvas px-4 text-label uppercase leading-8 text-ink-muted"
               >
-                <WorkCard
-                  title={item.title}
-                  description={item.description}
-                  price={item.price}
-                  duration={item.duration}
-                  cover={item.cover ?? sharedCover}
-                  href="#contacts"
-                />
-              </li>
-            ))}
-        </ul>
+                {item.title}
+              </div>
+              <WorkCard
+                title={item.title}
+                description={item.description}
+                price={item.price}
+                duration={item.duration}
+                cover={item.cover ?? sharedCover}
+                href="#contacts"
+              />
+            </li>
+          ))}
+        </StackList>
       </div>
     </section>
   );
