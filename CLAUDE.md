@@ -90,6 +90,14 @@
 - Секції сторінки лежать у `src/components/sections/`; це не компоненти системи, історій у Storybook вони не потребують. Історія потрібна лише новим або зміненим компонентам системи. Опис секцій: `docs/homepage.md`.
 - Після змін у компоненті в тому ж кроці оновлюй його історію (`argTypes`, `args`) і docs у Storybook. Змінився `@theme`: онови сторінку Foundations → Tokens.
 
+## Форма заявки
+
+- Секція `#contacts`: `src/components/sections/ContactForm.tsx`. Серверна функція: `src/app/actions/contact.ts`.
+- Лист іде через Resend (пакет `resend`, клієнт створюється всередині функції). Збій будь-якого роду (немає ключа, виняток, `error` від Resend) дає стан `failed` зі збереженими `values`; причина лише в `console.error` на сервері.
+- Ключ лежить у `RESEND_API_KEY`: локально в `.env.local`, на Vercel в Environment Variables (Secret, Production). У код ключ не записуємо.
+- Файли `.env*` не відкриваємо й не читаємо (вони в `.gitignore`).
+- Тексти, правила перевірки й пошта отримувача (`CONTACT_EMAIL`): `src/content/contactForm.ts`.
+
 ## Посилання
 
 - План сайту: `numerology_natalia-plan.html` (у корені проєкту)

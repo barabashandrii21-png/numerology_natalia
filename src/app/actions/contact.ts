@@ -1,6 +1,8 @@
 "use server";
 
+import { Resend } from "resend";
 import {
+  CONTACT_EMAIL,
   HONEYPOT_NAME,
   emptyContactState,
   validateContact,
@@ -15,7 +17,7 @@ function read(formData: FormData, key: string): string {
 
 /**
  * Серверна функція форми заявки. Перевіряє поля ще раз (браузеру довіряти не можна),
- * ловить ботів пасткою. ЗАГЛУШКА: листа поки не надсилає, лише повертає успіх.
+ * ловить ботів пасткою й надсилає лист через Resend. Будь-який збій дає стан `failed`.
  */
 export async function submitContact(
   _previous: ContactState,
@@ -37,6 +39,26 @@ export async function submitContact(
     return { status: "error", errors, values };
   }
 
-  // TODO: надсилання листа через Resend (наступний крок).
+  try {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) throw new Error("RESEND_API_KEY не задано");
+
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: "Портфоліо <onboarding@resend.dev>",
+      to: CONTACT_EMAIL,
+      replyTo: values.email,
+      subject: `Заявка з сайту від ${values.name}`,
+      text: `Ім'я: ${values.name}\nПошта: ${values.email}\n\nПовідомлення:\n${values.message}`,
+    });
+    if (error) throw new Error(`${error.name}: ${error.message}`);
+  } catch (err) {
+    console.error(
+      "Не вдалось надіслати заявку:",
+      err instanceof Error ? err.message : "невідома помилка",
+    );
+    return { status: "failed", errors: {}, values };
+  }
+
   return { ...emptyContactState, status: "success" };
 }
