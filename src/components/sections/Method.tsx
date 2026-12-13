@@ -1,4 +1,8 @@
-/** Секція «Метод». Якір `#method`. Поки порожня: зміст за docs/homepage.md. */
+import Image from "next/image";
+import methodImage from "@/assets/method.webp";
+import { method } from "@/content/method";
+
+/** Секція «Метод»: що таке Матриця долі. Якір `#method`. Тексти: `src/content/method.ts`. */
 export function Method() {
   return (
     <section
@@ -6,10 +10,24 @@ export function Method() {
       aria-labelledby="method-title"
       className="scroll-mt-8 bg-canvas px-6 py-section text-ink md:px-gutter"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-8">
-        <h2 id="method-title" className="font-display text-heading text-ink">
-          Метод
-        </h2>
+      <div className="mx-auto grid max-w-page grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
+        <div className="flex flex-col gap-6">
+          <h2 id="method-title" className="font-display text-heading text-ink">
+            {method.title}
+          </h2>
+          <div className="flex flex-col gap-4 text-body text-ink-muted">
+            {method.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
+          <p className="font-display text-heading text-ink">{method.highlight}</p>
+        </div>
+        <Image
+          src={methodImage}
+          alt={method.imageAlt}
+          sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+          className="aspect-hero w-full object-cover"
+        />
       </div>
     </section>
   );
