@@ -44,3 +44,7 @@ next-env.d.ts
 storybook-static
 
 public/storybook
+
+# Оригінали фото (важкі), на сайті оптимізовані копії з src/assets/about
+src/assets/Про мене/
+src/assets/Сертифікат*

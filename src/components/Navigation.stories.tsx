@@ -9,16 +9,13 @@ const meta = {
       control: "select",
       options: [
         undefined,
-        "#about",
-        "#consultations",
-        "#method",
-        "#reviews",
-        "#contacts",
+        "/about",
+        "/contacts",
       ],
     },
   },
   args: {
-    activeHref: "#about",
+    activeHref: "/about",
   },
   decorators: [
     (Story) => (

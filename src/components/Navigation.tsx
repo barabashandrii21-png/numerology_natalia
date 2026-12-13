@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { Button } from "./Button";
 
 export interface NavigationItem {
   /** Текст пункту. */
   label: string;
-  /** Адреса переходу, наприклад `#about`. */
+  /** Адреса переходу: сторінка `/about` або розділ головної `/#method`. */
   href: string;
 }
 
@@ -20,11 +21,11 @@ export interface NavigationProps {
 }
 
 export const defaultNavigationItems: NavigationItem[] = [
-  { label: "Про мене", href: "#about" },
-  { label: "Консультації", href: "#consultations" },
-  { label: "Метод", href: "#method" },
-  { label: "Відгуки", href: "#reviews" },
-  { label: "Контакти", href: "#contacts" },
+  { label: "Про мене", href: "/about" },
+  { label: "Консультації", href: "/#consultations" },
+  { label: "Метод", href: "/#method" },
+  { label: "Відгуки", href: "/#reviews" },
+  { label: "Контакти", href: "/contacts" },
 ];
 
 const linkBase =
@@ -102,7 +103,7 @@ export function Navigation({
           const active = item.href === activeHref;
           return (
             <li key={item.href}>
-              <a
+              <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
@@ -115,7 +116,7 @@ export function Navigation({
               >
                 <Marker active={active} />
                 {item.label}
-              </a>
+              </Link>
             </li>
           );
         })}

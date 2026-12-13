@@ -6,7 +6,7 @@ import { Navigation } from "./Navigation";
 
 # Навігація
 
-Меню сайту: пункти-якорі до розділів сторінки («Про мене», «Консультації», «Метод», «Відгуки», «Контакти»). Текст пунктів великими літерами (`text-label` з `uppercase`). На екрані `lg` (1024 px) і ширше пункти стоять у рядок, нижче `lg` меню згортається в кнопку «Меню» (компонент `Button`, варіант `secondary`).
+Меню сайту: пункти-посилання («Про мене» і «Контакти» ведуть на свої сторінки, «Консультації», «Метод» і «Відгуки» на розділи головної). Пункт поточної сторінки позначений як активний. Текст пунктів великими літерами (`text-label` з `uppercase`). На екрані `lg` (1024 px) і ширше пункти стоять у рядок, нижче `lg` меню згортається в кнопку «Меню» (компонент `Button`, варіант `secondary`).
 
 <Canvas of={NavigationStories.Playground} />
 
@@ -18,7 +18,7 @@ import { Navigation } from "./Navigation";
 
 | Параметр | Значення | За замовчуванням |
 |---|---|---|
-| `items` | масив `{ label, href }` | п'ять пунктів сайту |
+| `items` | масив `{ label, href }` (`/about`, `/#method` тощо) | п'ять пунктів сайту |
 | `activeHref` | `href` активного пункту | немає |
 | `label` | підпис `<nav>` для екранних читачів | «Головне меню» |
 
@@ -41,7 +41,7 @@ import { Navigation } from "./Navigation";
 
 <Unstyled>
   <div data-theme="dark" className="sb-unstyled bg-canvas p-6">
-    <Navigation activeHref="#method" />
+    <Navigation activeHref="/about" />
   </div>
 </Unstyled>
 
@@ -49,7 +49,7 @@ import { Navigation } from "./Navigation";
 
 <Unstyled>
   <div className="sb-unstyled bg-canvas p-6">
-    <Navigation activeHref="#reviews" />
+    <Navigation activeHref="/contacts" />
   </div>
 </Unstyled>
 
@@ -71,10 +71,10 @@ import { Navigation } from "./Navigation";
 ```tsx
 import { Navigation } from "@/components/Navigation";
 
-<Navigation activeHref="#about" />
+<Navigation activeHref="/about" />
 
 <Navigation
-  items={[{ label: "Контакти", href: "#contacts" }]}
-  activeHref="#contacts"
+  items={[{ label: "Контакти", href: "/contacts" }]}
+  activeHref="/contacts"
 />
 ```

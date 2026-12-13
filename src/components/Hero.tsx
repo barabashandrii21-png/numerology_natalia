@@ -1,12 +1,11 @@
 import Image from "next/image";
 import heroImage from "@/assets/hero.jpg";
 import { Button } from "./Button";
-import { Navigation } from "./Navigation";
 
 const formats = ["Прогноз на рік", "Матриця особистості", "Дитяча матриця"];
 
 /**
- * Перший екран. Темна тема: ті самі токени з темними значеннями.
+ * Перший екран (шапка спільна, `SiteHeader`, лежить поверх фото). Темна тема: ті самі токени з темними значеннями.
  * Логотип-назва, рядок форматів і градієнти це розкладка секції.
  * Від lg фото фоном, текст поверх. Нижче lg фото окремим блоком зверху
  * (md: aspect-hero, мобільний: aspect-portrait), текст під ним на canvas.
@@ -45,18 +44,6 @@ export function Hero() {
         />
       </div>
 
-      <div className="absolute inset-x-0 top-0 z-20 px-6 md:px-gutter">
-        <header className="relative mx-auto flex max-w-page items-center justify-between gap-6 py-8">
-          <a
-            href="#"
-            className="whitespace-nowrap font-display text-heading text-ink"
-          >
-            Наталя Барабаш
-          </a>
-          <Navigation />
-        </header>
-      </div>
-
       <div className="relative flex w-full flex-1 flex-col px-6 md:px-gutter">
         <div className="mx-auto flex w-full max-w-page flex-1 flex-col">
           <div className="flex flex-1 flex-col justify-center py-8">
@@ -78,7 +65,7 @@ export function Hero() {
               <Button
                 size="lg"
                 className="w-full md:w-auto"
-                href="#contacts"
+                href="/contacts"
               >
                 Записатися на консультацію
               </Button>

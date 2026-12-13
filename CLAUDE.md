@@ -66,11 +66,11 @@
 - **Button** (`Button.tsx`, `Components/Button`). Варіанти `primary` (залита `ink`) і `secondary` (контурна, межа `ink-muted`), розміри `md` і `lg`. Стани: hover primary це інверсія (фон `canvas`, межа й текст `ink`), hover secondary фон `surface`; focus контур `accent`; disabled через `aria-disabled` (кнопка лишається у фокусі, клік ігнорується) з поясненням `disabledReason` під нею. З `href` (і не вимкнена) це `<a>` (`next/link` для `/…` і `#…`) з тими самими класами й станами, без `href` `<button>`; вимкнена кнопка з `href` теж `<button>` з `aria-disabled`. Для переходу `href`, для дії `onClick`.
 - **FormField** (`FormField.tsx`, `Components/FormField`). Текстове поле з підписом над ним (`label`/`htmlFor` через `useId`). Стани: default, hover (межа `ink`), focus, заповнене, помилка (`error`: межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`, прихований префікс «Помилка:»; текст помилки це `div`, не `p`) і `disabled`. Також `multiline` (багаторядкове поле, `rows`), `hint` (підказка під полем, ховається при помилці), власний `id`, решта атрибутів `<input>`, зокрема `autoComplete`.
 - **WorkCard** (`WorkCard.tsx`, `Components/WorkCard`). Картка консультації, увесь блок посилання: обкладинка `aspect-cover` зі статичного імпорту, назва, опис, вартість, формат. Нижче `lg` вертикальна (фото зверху), від `lg` горизонтальна (текст ліворуч, фото праворуч). Стани: default, hover (`surface`), focus (контур `accent`).
-- **Navigation** (`Navigation.tsx`, `Components/Navigation`). Пункти-якорі з `text-label`, активний пункт: підкреслення й `aria-current="page"`. Від `lg` у рядок; нижче `lg` згортається в `Button` (`secondary`) з `aria-expanded`/`aria-controls`, меню поверх контенту, Escape закриває й повертає фокус на кнопку.
-- **Hero** (`Hero.tsx`, без історії). Перший екран у темній темі (`data-theme="dark"`), зібраний із `Navigation` і двох `Button` з `href` (`#booking`, `#method`). Від `lg` фото фоном, текст поверх; нижче `lg` фото зверху (`md`: `aspect-hero`, мобільний: `aspect-portrait`), текст під ним.
+- **Navigation** (`Navigation.tsx`, `Components/Navigation`). Пункти-посилання (`next/link`, сторінки `/about`, `/contacts` і розділи `/#…`) з `text-label`, активний пункт: підкреслення й `aria-current="page"`. Від `lg` у рядок; нижче `lg` згортається в `Button` (`secondary`) з `aria-expanded`/`aria-controls`, меню поверх контенту, Escape закриває й повертає фокус на кнопку.
+- **Hero** (`Hero.tsx`, без історії). Перший екран у темній темі (`data-theme="dark"`), зібраний із двох `Button` з `href` (`/contacts`, `#method`); шапка з `Navigation` спільна. Від `lg` фото фоном, текст поверх; нижче `lg` фото зверху (`md`: `aspect-hero`, мобільний: `aspect-portrait`), текст під ним.
 
 - **ReviewCard** (`ReviewCard.tsx`, `Components/ReviewCard`). Відгук замовника: `blockquote` з текстом, імʼя (`font-display text-heading`), роль (`text-caption`). Необовʼязкові `photo` (статичний імпорт, `w-avatar aspect-portrait`, `photoAlt` за замовчуванням «Фото: імʼя») і `href` (посилання «Джерело відгуку» в новій вкладці, `rel="noopener noreferrer"`, hover і focus; без `href` посилання немає). Сама картка не інтерактивна.
-- **Reviews** (`Reviews.tsx`, без історії). Секція `#reviews`: заголовок «Відгуки», сітка `ReviewCard` (1/2/3 колонки), під нею `Button` «Написати мені» з `href="#contacts"`. Дані лише з `src/content/reviews.ts` (масив `reviews`: `name`, `role`, `text`, необовʼязкові `photo`, `href`); поки що там заглушки, справжні відгуки міняються тільки в цьому файлі.
+- **Reviews** (`Reviews.tsx`, без історії). Секція `#reviews`: заголовок «Відгуки», сітка `ReviewCard` (1/2/3 колонки), під нею `Button` «Написати мені» з `href="/contacts"`. Дані лише з `src/content/reviews.ts` (масив `reviews`: `name`, `role`, `text`, необовʼязкові `photo`, `href`); поки що там заглушки, справжні відгуки міняються тільки в цьому файлі.
 
 На темному фоні кожен компонент має приклад у docs.
 
@@ -87,12 +87,13 @@
 - Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/..."`), не з `public/`.
 - Стилі docs Storybook перебивають колір `p`, `h*` і `a`: у компонентах не покладайся на ці теги для кольору (тому помилка поля й опис картки це `div`).
 - Ширини курсу → префікси Tailwind: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
+- Сторінки: `/` (головна), `/about`, `/contacts` (`src/app/*/page.tsx`). Шапка (`SiteHeader`, активний пункт за адресою) і футер (`SiteFooter`) спільні, у `layout.tsx`. Hero шапки не містить.
 - Секції сторінки лежать у `src/components/sections/`; це не компоненти системи, історій у Storybook вони не потребують. Історія потрібна лише новим або зміненим компонентам системи. Опис секцій: `docs/homepage.md`.
 - Після змін у компоненті в тому ж кроці оновлюй його історію (`argTypes`, `args`) і docs у Storybook. Змінився `@theme`: онови сторінку Foundations → Tokens.
 
 ## Форма заявки
 
-- Секція `#contacts`: `src/components/sections/ContactForm.tsx`. Серверна функція: `src/app/actions/contact.ts`.
+- Сторінка `/contacts` (секція `Contacts`) містить форму: `src/components/sections/ContactForm.tsx`. Серверна функція: `src/app/actions/contact.ts`.
 - Лист іде через Resend (пакет `resend`, клієнт створюється всередині функції). Збій будь-якого роду (немає ключа, виняток, `error` від Resend) дає стан `failed` зі збереженими `values`; причина лише в `console.error` на сервері.
 - Ключ лежить у `RESEND_API_KEY`: локально в `.env.local`, на Vercel в Environment Variables (Secret, Production). У код ключ не записуємо.
 - Файли `.env*` не відкриваємо й не читаємо (вони в `.gitignore`).

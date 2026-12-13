@@ -49,7 +49,7 @@ export function Consultations() {
                 price={item.price}
                 format={item.format}
                 cover={item.cover ?? sharedCover}
-                href="#contacts"
+                href="/contacts"
               />
             </li>
           ))}

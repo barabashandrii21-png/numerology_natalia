@@ -22,7 +22,7 @@ export function Reviews() {
           ))}
         </ul>
         <div className="flex justify-center md:justify-start">
-          <Button size="lg" href="#contacts">
+          <Button size="lg" href="/contacts">
             Написати мені
           </Button>
         </div>
