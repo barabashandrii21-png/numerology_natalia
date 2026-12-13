@@ -1,5 +1,6 @@
 import sharedCover from "@/assets/hero.jpg";
 import { consultations } from "@/content/consultations";
+import { Button } from "../Button";
 import { WorkCard } from "../WorkCard";
 import { StackList } from "./StackList";
 
@@ -24,7 +25,7 @@ export function Consultations() {
         </h2>
         {/*
           Ефект стопки: картки прилипають (sticky), наступна наїжджає на попередню, а над
-          нею лишається «закладка» з назвою (32 px). Попередні картки ще й трохи зменшуються
+          нею лишається «закладка» з назвою (32 px). Клік по закладці відкриває картку (StackList прокручує до неї). Попередні картки ще й трохи зменшуються
           (це робить StackList).
           Кількість карток довільна: зсув і масштаб рахуються від позиції картки.
         */}
@@ -37,12 +38,14 @@ export function Consultations() {
               data-top={32 + 32 * index}
               data-scale={1 - 0.03 * (visible.length - 1 - index)}
             >
-              <div
-                aria-hidden="true"
-                className="h-8 max-w-full self-start truncate whitespace-nowrap border border-b-0 border-line bg-line px-3 text-caption uppercase leading-8 text-ink md:px-4 md:text-label"
+              <button
+                type="button"
+                data-stack-tab
+                aria-label={`Показати картку: ${item.title}`}
+                className="block h-8 max-w-full cursor-pointer self-start truncate whitespace-nowrap border border-b-0 border-line bg-line px-3 text-left text-caption uppercase leading-8 text-ink outline-offset-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent md:px-4 md:text-label"
               >
                 {item.title}
-              </div>
+              </button>
               <WorkCard
                 title={item.title}
                 description={item.description}
@@ -54,6 +57,11 @@ export function Consultations() {
             </li>
           ))}
         </StackList>
+        <div className="flex">
+          <Button size="lg" href="/contacts" className="w-full md:w-auto">
+            Записатися на консультацію
+          </Button>
+        </div>
       </div>
     </section>
   );

@@ -8,8 +8,13 @@ import type { ReactNode } from "react";
  * Цей компонент лише додає зменшення: коли наступна картка наїжджає на попередню,
  * попередня плавно зменшується до свого `data-scale`. Без руху при
  * `prefers-reduced-motion`.
+ * Клік по закладці (`[data-stack-tab]`) прокручує сторінку так, щоб ця картка стала
+ * повністю видимою: усі, що були зверху, «відкочуються», наступні лишаються під нею.
  * Кожна дочірня картка має `data-top` (де вона прилипає, px) і `data-scale`.
  */
+/** Відступ між картками, px (gap-6). */
+const GAP = 24;
+
 export function StackList({ children }: { children: ReactNode }) {
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -53,8 +58,29 @@ export function StackList({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const openCard = (event: React.MouseEvent<HTMLUListElement>) => {
+    const tab = (event.target as HTMLElement).closest("[data-stack-tab]");
+    const list = listRef.current;
+    if (!tab || !list) return;
+    const items = Array.from(list.children) as HTMLElement[];
+    const index = items.findIndex((item) => item.contains(tab));
+    if (index < 0) return;
+    // Природна позиція картки (без sticky): верх списку плюс висоти попередніх і відступи між ними.
+    const listTop = list.getBoundingClientRect().top + window.scrollY;
+    const before = items
+      .slice(0, index)
+      .reduce((sum, item) => sum + item.offsetHeight + GAP, 0);
+    const top = Number(items[index].dataset.top);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: listTop + before - top, behavior: reduce ? "auto" : "smooth" });
+  };
+
   return (
-    <ul ref={listRef} className="m-0 flex list-none flex-col gap-6 p-0">
+    <ul
+      ref={listRef}
+      onClick={openCard}
+      className="m-0 flex list-none flex-col gap-6 p-0"
+    >
       {children}
     </ul>
   );

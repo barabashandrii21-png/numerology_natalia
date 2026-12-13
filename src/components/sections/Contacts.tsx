@@ -1,5 +1,6 @@
-import { CONTACT_EMAIL, formTexts } from "@/content/contactForm";
+import { formTexts } from "@/content/contactForm";
 import { ContactForm } from "./ContactForm";
+import { SocialLinks } from "./SocialLinks";
 
 /** Сторінка «Контакти»: заголовок сторінки, способи зв'язку й форма заявки. */
 export function Contacts() {
@@ -19,13 +20,8 @@ export function Contacts() {
             офлайн. Напишіть мені, і ми підберемо зручний формат.
           </p>
           <div className="flex flex-col gap-2 border-t border-line pt-6">
-            <div className="text-label uppercase text-ink-muted">Пошта</div>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="text-body text-ink underline outline-offset-2 hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              {CONTACT_EMAIL}
-            </a>
+            <div className="text-label uppercase text-ink-muted">Соцмережі</div>
+            <SocialLinks />
           </div>
         </div>
         <div className="flex max-w-xl flex-col gap-6">

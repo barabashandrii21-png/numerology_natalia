@@ -77,11 +77,18 @@ export function About() {
           <CertificateGallery certificates={about.certificates} />
         </div>
 
-        <dl className="m-0 grid grid-cols-3 gap-4 border-t border-line pt-6">
+        <dl className="m-0 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
           {about.facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-2">
-              <dt className="order-2 text-caption text-ink-muted">{fact.label}</dt>
-              <dd className="m-0 font-display text-heading text-ink">{fact.value}</dd>
+            <div
+              key={fact.label}
+              className="flex flex-col gap-3 border border-line px-6 py-8 md:px-4 lg:px-8"
+            >
+              <dd className="m-0 order-1 font-display text-display text-ink">
+                {fact.value}
+              </dd>
+              <dt className="order-2 text-label uppercase text-ink-muted">
+                {fact.label}
+              </dt>
             </div>
           ))}
         </dl>
