@@ -39,7 +39,7 @@ export function Consultations() {
             >
               <div
                 aria-hidden="true"
-                className="h-8 max-w-full self-start truncate whitespace-nowrap border border-b-0 border-line bg-line px-4 text-label uppercase leading-8 text-ink"
+                className="h-8 max-w-full self-start truncate whitespace-nowrap border border-b-0 border-line bg-line px-3 text-caption uppercase leading-8 text-ink md:px-4 md:text-label"
               >
                 {item.title}
               </div>

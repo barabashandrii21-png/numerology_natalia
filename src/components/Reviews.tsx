@@ -21,8 +21,8 @@ export function Reviews() {
             </li>
           ))}
         </ul>
-        <div>
-          <Button size="lg" className="w-full md:w-auto" href="#contacts">
+        <div className="flex justify-center md:justify-start">
+          <Button size="lg" href="#contacts">
             Написати мені
           </Button>
         </div>
