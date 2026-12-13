@@ -16,7 +16,7 @@ const meta = {
     title: { control: "text" },
     description: { control: "text" },
     price: { control: "text" },
-    duration: { control: "text" },
+    format: { control: "text" },
     href: { control: "text" },
     cover: { control: false },
   },
@@ -25,7 +25,7 @@ const meta = {
     description:
       "Персональний аналіз дати народження: сильні сторони, життєві цикли й поточний період.",
     price: "1 500 грн",
-    duration: "90 хвилин",
+    format: "Аудіоповідомлення 40+ хвилин",
     href: "#",
     cover,
   },

@@ -39,7 +39,7 @@ export function Consultations() {
             >
               <div
                 aria-hidden="true"
-                className="h-8 max-w-full self-start truncate whitespace-nowrap border border-b-0 border-line bg-canvas px-4 text-label uppercase leading-8 text-ink-muted"
+                className="h-8 max-w-full self-start truncate whitespace-nowrap border border-b-0 border-line bg-line px-4 text-label uppercase leading-8 text-ink"
               >
                 {item.title}
               </div>
@@ -47,7 +47,7 @@ export function Consultations() {
                 title={item.title}
                 description={item.description}
                 price={item.price}
-                duration={item.duration}
+                format={item.format}
                 cover={item.cover ?? sharedCover}
                 href="#contacts"
               />

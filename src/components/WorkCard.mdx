@@ -7,7 +7,7 @@ import cover from "../assets/hero-original.jpeg";
 
 # Картка консультації
 
-Клікабельна картка однієї консультації: обкладинка, назва, короткий опис, вартість і тривалість. Уся картка це одне посилання на сторінку консультації. Кути прямі (`rounded-card`), обкладинка має пропорцію `aspect-cover`.
+Клікабельна картка однієї консультації: обкладинка, назва, короткий опис, вартість і формат. Уся картка це одне посилання на сторінку консультації. Кути прямі (`rounded-card`), обкладинка має пропорцію `aspect-cover`.
 
 **Розкладка.** Нижче `lg` картка вертикальна: фото зверху, текст під ним. Від `lg` горизонтальна: текст у лівій половині, фото в правій.
 
@@ -22,7 +22,7 @@ import cover from "../assets/hero-original.jpeg";
 | `title` | назва консультації | обов'язковий |
 | `description` | короткий опис | обов'язковий |
 | `price` | вартість готовим текстом | обов'язковий |
-| `duration` | тривалість готовим текстом | обов'язковий |
+| `format` | формат готовим текстом | обов'язковий |
 | `cover` | статичний імпорт картинки з `src/assets` | обов'язковий |
 | `href` | адреса сторінки консультації | обов'язковий |
 | `coverAlt` | опис обкладинки | порожній (картинка декоративна) |
@@ -34,15 +34,15 @@ import cover from "../assets/hero-original.jpeg";
 - **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, лише з клавіатури (Tab). Контраст контуру до фону не менше 3:1.
 
 <div className="sb-unstyled grid max-w-5xl grid-cols-1 gap-6 bg-canvas p-6">
-  <WorkCard title="Нумерологічний розбір" description="Персональний аналіз дати народження." price="1 500 грн" duration="90 хвилин" href="#" cover={cover} />
-  <WorkCard title="Прогноз на рік" description="Ключові теми й вдалі періоди." price="1 200 грн" duration="60 хвилин" href="#" cover={cover} />
+  <WorkCard title="Нумерологічний розбір" description="Персональний аналіз дати народження." price="1 500 грн" format="Аудіоповідомлення 40+ хвилин" href="#" cover={cover} />
+  <WorkCard title="Прогноз на рік" description="Ключові теми й вдалі періоди." price="1 200 грн" format="Аудіоповідомлення 40+ хвилин" href="#" cover={cover} />
 </div>
 
 ### На темному фоні (`data-theme="dark"`)
 
 <div data-theme="dark" className="sb-unstyled grid max-w-5xl grid-cols-1 gap-6 bg-canvas p-6">
-  <WorkCard title="Нумерологічний розбір" description="Персональний аналіз дати народження." price="1 500 грн" duration="90 хвилин" href="#" cover={cover} />
-  <WorkCard title="Прогноз на рік" description="Ключові теми й вдалі періоди." price="1 200 грн" duration="60 хвилин" href="#" cover={cover} />
+  <WorkCard title="Нумерологічний розбір" description="Персональний аналіз дати народження." price="1 500 грн" format="Аудіоповідомлення 40+ хвилин" href="#" cover={cover} />
+  <WorkCard title="Прогноз на рік" description="Ключові теми й вдалі періоди." price="1 200 грн" format="Аудіоповідомлення 40+ хвилин" href="#" cover={cover} />
 </div>
 
 ## Токени
@@ -68,7 +68,7 @@ import cover from "@/assets/hero-original.jpeg";
   title="Нумерологічний розбір"
   description="Персональний аналіз дати народження."
   price="1 500 грн"
-  duration="90 хвилин"
+  format="Аудіоповідомлення 40+ хвилин"
   href="/consultations/analysis"
   cover={cover}
 />

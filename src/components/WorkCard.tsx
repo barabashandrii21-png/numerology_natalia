@@ -9,8 +9,8 @@ export interface WorkCardProps {
   description: string;
   /** Вартість консультації, готовий текст, наприклад «1 500 грн». */
   price: string;
-  /** Тривалість, готовий текст, наприклад «90 хвилин». */
-  duration: string;
+  /** Формат, готовий текст, наприклад «Аудіоповідомлення 40+ хвилин». */
+  format: string;
   /** Обкладинка: статичний імпорт з `src/assets`. */
   cover: StaticImageData;
   /** Адреса сторінки консультації. */
@@ -20,14 +20,14 @@ export interface WorkCardProps {
 }
 
 /**
- * Картка консультації: клікабельна, з обкладинкою, описом, вартістю й тривалістю.
+ * Картка консультації: клікабельна, з обкладинкою, описом, вартістю й форматом.
  * Нижче lg вертикальна (фото зверху), від lg горизонтальна (текст ліворуч, фото праворуч).
  */
 export function WorkCard({
   title,
   description,
   price,
-  duration,
+  format,
   cover,
   href,
   coverAlt = "",
@@ -57,8 +57,8 @@ export function WorkCard({
             <dd>{price}</dd>
           </div>
           <div className="flex flex-col gap-2">
-            <dt className="text-caption normal-case text-ink-muted">Тривалість</dt>
-            <dd>{duration}</dd>
+            <dt className="text-caption normal-case text-ink-muted">Формат</dt>
+            <dd>{format}</dd>
           </div>
         </dl>
       </div>
