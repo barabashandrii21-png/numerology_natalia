@@ -1,16 +1,14 @@
 /**
- * Соцмережі. Поки посилань немає: іконки показуються вимкненими. Коли Наталя
- * дасть адреси, впишіть їх у `href`, і іконки стануть посиланнями.
+ * Соцмережі. Мережа без `href` показується вимкненою іконкою, з `href` це посилання.
  */
 export interface SocialLink {
-  id: "instagram" | "threads" | "tiktok" | "telegram";
+  id: "instagram" | "threads" | "telegram";
   name: string;
   href?: string;
 }
 
 export const socialLinks: SocialLink[] = [
-  { id: "instagram", name: "Instagram" },
-  { id: "threads", name: "Threads" },
-  { id: "tiktok", name: "TikTok" },
-  { id: "telegram", name: "Telegram" },
+  { id: "instagram", name: "Instagram", href: "https://www.instagram.com/natalia_barabash_" },
+  { id: "threads", name: "Threads", href: "https://www.threads.com/@natalia_barabash_" },
+  { id: "telegram", name: "Telegram", href: "https://t.me/numero_barabash" },
 ];
