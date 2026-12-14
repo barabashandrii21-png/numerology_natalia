@@ -1,5 +1,5 @@
 import Image from "next/image";
-import methodImage from "@/assets/method.webp";
+import methodImage from "@/assets/method.jpg";
 import { method } from "@/content/method";
 
 /** Секція «Метод»: що таке Матриця долі. Якір `#method`. Тексти: `src/content/method.ts`. */
@@ -26,7 +26,7 @@ export function Method() {
           src={methodImage}
           alt={method.imageAlt}
           sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
-          className="aspect-hero w-full object-cover"
+          className="aspect-portrait w-full max-w-xl object-cover lg:max-w-none"
         />
       </div>
     </section>

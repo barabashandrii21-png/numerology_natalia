@@ -1,7 +1,10 @@
 import Image from "next/image";
-import { about, type AboutBlock } from "@/content/about";
+import { about, type AboutBlock, type AboutPhoto } from "@/content/about";
 import { Button } from "../Button";
 import { CertificateGallery } from "./CertificateGallery";
+
+const position = (photo: AboutPhoto) =>
+  photo.focus === "center" ? "object-center" : "object-top";
 
 const sizes = "(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 60vw";
 
@@ -22,14 +25,15 @@ function Block({ block, flip }: { block: AboutBlock; flip: boolean }) {
           src={main.src}
           alt={main.alt}
           sizes={sizes}
-          className="col-span-8 col-start-1 row-start-1 aspect-portrait w-full object-cover object-top"
+          className={`col-span-8 col-start-1 row-start-1 aspect-portrait w-full object-cover ${position(main)}`}
         />
         <Image
           src={second.src}
           alt={second.alt}
           sizes={sizes}
           className={[
-            "relative z-10 row-start-1 w-full border-8 border-canvas object-cover object-top",
+            "relative z-10 row-start-1 w-full border-8 border-canvas object-cover",
+            position(second),
             secondPortrait
               ? "col-span-5 col-start-8 aspect-portrait"
               : "col-span-6 col-start-7 aspect-hero",
