@@ -117,12 +117,45 @@
   }
 }
 
-/* Позиція фото hero: нижче md кадр портретний (4/5), Наталя з ноутбуком по центру */
+/*
+  Позиція фото hero (фото 3:2, Наталя займає ~23–74% ширини, справа вільне місце).
+  Нижче md кадр портретний (4/5): Наталя по центру кадру (однакові поля зліва й
+  справа). Фото займає 93% висоти кадру від низу (зверху ~7% вільно), тож Наталя
+  нижче й кнопка меню не лежить на голові; верхній край фото розчиняється маскою.
+  !important потрібен, бо next/image (fill) задає висоту й позицію в style.
+  md (768–1023): кадр 3/2 без запасу по ширині, позиція не потрібна.
+  Від lg фото фоном, текст поверх: фото зсунуте вправо рівно настільки, щоб ноутбук
+  починався одразу після слова «свою» (кінець першого рядка заголовка + 24 px).
+  Розрахунок: правий край заголовка = ліве поле сторінки + 7,94 ширини шрифта display;
+  ліва межа ноутбука у фото = 0,361 ширини фото (dw) зі зсувом object-position 75%.
+  Лівий край зсунутого фото згасає маскою в canvas.
+*/
 .hero-photo {
-  object-position: 65% 50%;
+  object-position: 46% 50%;
+  height: 93% !important;
+  top: auto !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%);
 }
 @media (min-width: 768px) {
   .hero-photo {
     object-position: 75% 50%;
+    height: 100% !important;
+    top: 0 !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-photo {
+    --hero-dw: max(100vw, 150vh);
+    transform: translateX(
+      calc(
+        max(80px, (100vw - 1280px) / 2) + 7.94 * var(--text-display) + 24px -
+          (0.361 * var(--hero-dw) - 0.75 * (var(--hero-dw) - 100vw))
+      )
+    );
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%);
+    mask-image: linear-gradient(to right, transparent, #000 14%);
   }
 }
