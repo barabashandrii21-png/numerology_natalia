@@ -1,6 +1,7 @@
 import { reviews } from "@/content/reviews";
 import { Button } from "./Button";
 import { ReviewCard } from "./ReviewCard";
+import { SectionHeading } from "./sections/SectionHeading";
 
 /** Секція «Відгуки»: дані беруться з `src/content/reviews.ts`. Анкор `#reviews`. */
 export function Reviews() {
@@ -11,9 +12,7 @@ export function Reviews() {
       className="scroll-mt-8 bg-canvas px-6 py-section text-ink md:px-gutter"
     >
       <div className="mx-auto flex max-w-page flex-col gap-8">
-        <h2 id="reviews-title" className="font-display text-heading text-ink">
-          Відгуки
-        </h2>
+        <SectionHeading id="reviews-title">Відгуки</SectionHeading>
         <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((review, i) => (
             <li key={`${review.name}-${i}`}>

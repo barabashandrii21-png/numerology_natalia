@@ -17,6 +17,7 @@ const texts = [
   ["body", "text-body"],
   ["lead", "text-lead"],
   ["heading", "text-heading font-display"],
+  ["title", "text-title font-display"],
   ["display", "text-display font-display uppercase"],
   ["button", "text-button uppercase"],
   ["label", "text-label uppercase"],
@@ -145,7 +146,7 @@ export function TokenSheet() {
       <section className="flex flex-col gap-4">
         <h2 className="text-heading font-display">Розкладка</h2>
         <p className="text-caption text-ink-muted">
-          Лише для сторінок: max-w-page і py-section.
+          Лише для сторінок: max-w-page і py-section (64 px, на мобільному 48 px; від md 768).
         </p>
         <Value name="--container-page" />
         <Value name="--spacing-section" />

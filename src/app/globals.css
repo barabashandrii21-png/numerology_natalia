@@ -39,6 +39,11 @@
   --text-heading--letter-spacing: 0.02em;
   --text-heading--font-weight: 400;
 
+  --text-title: clamp(32px, 3.2vw, 44px);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: 0.02em;
+  --text-title--font-weight: 400;
+
   --text-display: clamp(40px, 5.2vw, 66px);
   --text-display--line-height: 1.12;
   --text-display--letter-spacing: 0;
@@ -69,12 +74,20 @@
     --container-page → max-w-page (ширина контенту)
     --spacing-section → py-section (відстань між секціями)
     Мобільні значення для сторінок: поле page-gutter 80px на десктопі,
-    24px на мобільному; відстань між секціями 120px, на мобільному 96px.
+    24px на мобільному; відстань між секціями (py-section, це відступ зверху
+    й знизу кожної секції) 64px, на мобільному 48px (див. media нижче).
   */
   --spacing-avatar: 64px; /* size-avatar / w-avatar: фото автора в ReviewCard */
   --container-page: 1280px;
-  --spacing-section: 120px;
+  --spacing-section: 48px; /* від md: 64px, див. нижче */
   --spacing-gutter: 80px; /* px-gutter: поле сторінки на десктопі (мобільне 24px = px-6) */
+}
+
+/* py-section: 48px на мобільному, від md (768) 64px */
+@media (min-width: 768px) {
+  :root {
+    --spacing-section: 64px;
+  }
 }
 
 /* Шрифти беруть змінні з next/font (див. fonts.ts), тому inline */

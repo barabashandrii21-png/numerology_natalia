@@ -23,7 +23,7 @@ export function SiteHeader() {
       }
     >
       <header className="relative mx-auto flex max-w-page items-center justify-between gap-6 py-8">
-        <BrandLink />
+        <BrandLink hideNameOnMobile />
         <Navigation activeHref={home ? undefined : pathname} />
       </header>
     </div>

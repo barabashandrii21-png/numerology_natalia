@@ -4,9 +4,10 @@ import logo from "@/assets/logo.webp";
 /**
  * Лого-монограма й ім'я: посилання на головну. Лого це маска (прозорість
  * картинки), тож колір береться з `ink` і сам міняється в темній темі.
- * Нижче md ім'я може переноситись на два рядки, щоб вмістити й лого, й кнопку меню.
+ * `hideNameOnMobile` (шапка): нижче md лише лого (ім'я лишається для екранних читачів),
+ * від md лого й ім'я. Без нього (футер) ім'я видно завжди, нижче md лого менше.
  */
-export function BrandLink() {
+export function BrandLink({ hideNameOnMobile = false }: { hideNameOnMobile?: boolean }) {
   return (
     <Link
       href="/"
@@ -14,7 +15,7 @@ export function BrandLink() {
     >
       <span
         aria-hidden="true"
-        className="h-6 w-16 shrink-0 bg-ink md:h-8 md:w-24"
+        className={`shrink-0 bg-ink ${hideNameOnMobile ? "h-8 w-24" : "h-6 w-16 md:h-8 md:w-24"}`}
         style={{
           maskImage: `url(${logo.src})`,
           WebkitMaskImage: `url(${logo.src})`,
@@ -26,7 +27,15 @@ export function BrandLink() {
           WebkitMaskPosition: "center",
         }}
       />
-      <span className="md:whitespace-nowrap">Наталя Барабаш</span>
+      <span
+        className={
+          hideNameOnMobile
+            ? "sr-only md:not-sr-only md:whitespace-nowrap"
+            : "md:whitespace-nowrap"
+        }
+      >
+        Наталя Барабаш
+      </span>
     </Link>
   );
 }

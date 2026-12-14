@@ -2,6 +2,7 @@ import sharedCover from "@/assets/hero.jpg";
 import { consultations } from "@/content/consultations";
 import { Button } from "../Button";
 import { WorkCard } from "../WorkCard";
+import { SectionHeading } from "./SectionHeading";
 import { StackList } from "./StackList";
 
 /**
@@ -17,12 +18,7 @@ export function Consultations() {
       className="scroll-mt-8 bg-canvas px-6 py-section text-ink md:px-gutter"
     >
       <div className="mx-auto flex max-w-page flex-col gap-8">
-        <h2
-          id="consultations-title"
-          className="font-display text-heading text-ink"
-        >
-          Консультації
-        </h2>
+        <SectionHeading id="consultations-title">Консультації</SectionHeading>
         {/*
           Ефект стопки: картки прилипають (sticky), наступна наїжджає на попередню, а над
           нею лишається «закладка» з назвою (32 px). Клік по закладці відкриває картку (StackList прокручує до неї). Попередні картки ще й трохи зменшуються
