@@ -7,7 +7,7 @@ const linkClass =
 
 /**
  * Футер сайту, спільний для всіх сторінок. Id `footer`.
- * Темний, як перший екран. Адреси соцмереж у `src/content/social.ts`; юридичні тексти чекають на посилання (docs/homepage.md).
+ * Темний, як перший екран. Адреси соцмереж у `src/content/social.ts`; «Умови» і «Конфіденційність» поки заглушки без посилань (чернетки текстів у docs/legal).
  */
 export function SiteFooter() {
   return (
@@ -29,6 +29,15 @@ export function SiteFooter() {
             Контакти
           </Link>
         </nav>
+        {/* Заглушки: сторінки умов і конфіденційності ще не готові (тексти в docs/legal). */}
+        <div className="flex flex-col gap-2 text-body text-ink-muted md:flex-row md:gap-6">
+          <span aria-disabled="true" className="cursor-not-allowed">
+            Умови
+          </span>
+          <span aria-disabled="true" className="cursor-not-allowed">
+            Конфіденційність
+          </span>
+        </div>
         <SocialLinks />
       </div>
     </footer>
