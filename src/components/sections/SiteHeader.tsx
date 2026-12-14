@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Navigation } from "../Navigation";
+import { BrandLink } from "./BrandLink";
 
 /**
  * Спільна шапка всіх сторінок: ім'я зліва, меню справа. Активний пункт береться
@@ -23,12 +23,7 @@ export function SiteHeader() {
       }
     >
       <header className="relative mx-auto flex max-w-page items-center justify-between gap-6 py-8">
-        <Link
-          href="/"
-          className="whitespace-nowrap font-display text-heading text-ink no-underline outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent"
-        >
-          Наталя Барабаш
-        </Link>
+        <BrandLink />
         <Navigation activeHref={home ? undefined : pathname} />
       </header>
     </div>
