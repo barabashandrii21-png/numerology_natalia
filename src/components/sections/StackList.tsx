@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 /**
  * Список карток-стопки. Картки прилипають через `position: sticky` (працює без JS).
  * Цей компонент лише додає зменшення: коли наступна картка наїжджає на попередню,
- * попередня плавно зменшується до свого `data-scale`. Без руху при
+ * тіло попередньої плавно зменшується до її `data-scale` (змінна `--stack-scale`; закладка не масштабується й зсувається вбік на половину втраченої ширини, щоб лишатись біля краю картки). Без руху при
  * `prefers-reduced-motion`.
  * Клік по закладці (`[data-stack-tab]`) прокручує сторінку так, щоб ця картка стала
  * повністю видимою: усі, що були зверху, «відкочуються», наступні лишаються під нею.
@@ -30,7 +30,7 @@ export function StackList({ children }: { children: ReactNode }) {
       items.forEach((item, i) => {
         const next = items[i + 1];
         if (!next || motion.matches) {
-          item.style.transform = "";
+          item.style.removeProperty("--stack-scale");
           return;
         }
         const top = Number(item.dataset.top);
@@ -41,7 +41,10 @@ export function StackList({ children }: { children: ReactNode }) {
         const start = top + height;
         const end = top + 32;
         const p = Math.min(1, Math.max(0, (start - nextTop) / (start - end)));
-        item.style.transform = p > 0 ? `scale(${1 - (1 - target) * p})` : "";
+        // Масштаб передаємо змінною: зменшується лише тіло картки, закладка лишається 32 px,
+        // тож рядки закладок у стопці завжди однакові.
+        if (p > 0) item.style.setProperty("--stack-scale", String(1 - (1 - target) * p));
+        else item.style.removeProperty("--stack-scale");
       });
     };
 

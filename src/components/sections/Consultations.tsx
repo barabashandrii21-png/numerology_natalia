@@ -33,7 +33,7 @@ export function Consultations() {
           {visible.map((item, index) => (
             <li
               key={item.title}
-              className="sticky flex origin-top flex-col"
+              className="sticky flex flex-col"
               style={{ top: `${32 + 32 * index}px` }}
               data-top={32 + 32 * index}
               data-scale={1 - 0.03 * (visible.length - 1 - index)}
@@ -42,18 +42,27 @@ export function Consultations() {
                 type="button"
                 data-stack-tab
                 aria-label={`Показати картку: ${item.title}`}
-                className="block h-8 max-w-full cursor-pointer self-start truncate whitespace-nowrap border border-b-0 border-line bg-line px-3 text-left text-caption uppercase leading-8 text-ink outline-offset-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent md:px-4 md:text-label"
+                style={{
+                  marginLeft: "calc((1 - var(--stack-scale, 1)) * 50%)",
+                  maxWidth: "calc(100% - (1 - var(--stack-scale, 1)) * 50%)",
+                }}
+                className="block h-8 cursor-pointer self-start truncate whitespace-nowrap border border-b-0 border-line bg-line px-3 text-left text-caption uppercase leading-8 text-ink outline-offset-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent md:px-4 md:text-label"
               >
                 {item.title}
               </button>
-              <WorkCard
-                title={item.title}
-                description={item.description}
-                price={item.price}
-                format={item.format}
-                cover={item.cover ?? sharedCover}
-                href="/contacts"
-              />
+              <div
+                className="origin-top"
+                style={{ transform: "scale(var(--stack-scale, 1))" }}
+              >
+                <WorkCard
+                  title={item.title}
+                  description={item.description}
+                  price={item.price}
+                  format={item.format}
+                  cover={item.cover ?? sharedCover}
+                  href="/contacts"
+                />
+              </div>
             </li>
           ))}
         </StackList>
