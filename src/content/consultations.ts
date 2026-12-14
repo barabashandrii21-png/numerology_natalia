@@ -21,7 +21,7 @@ export interface Consultation {
   hidden?: boolean;
 }
 
-const format = "Аудіоповідомлення 40+ хвилин";
+const format = "Аудіоповідомлення\n40+\u00a0хвилин";
 
 /**
  * Картки для секції «Консультації». Тексти й ціни з прайсу Наталі.

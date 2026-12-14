@@ -62,7 +62,7 @@ export function Consultations() {
             </li>
           ))}
         </StackList>
-        <div className="flex">
+        <div className="grid md:flex">
           <Button size="lg" href="/contacts" className="w-full md:w-auto">
             Записатися на консультацію
           </Button>

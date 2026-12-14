@@ -9,7 +9,10 @@ export interface WorkCardProps {
   description: string;
   /** Вартість консультації, готовий текст, наприклад «1 500 грн». */
   price: string;
-  /** Формат, готовий текст, наприклад «Аудіоповідомлення 40+ хвилин». */
+  /**
+   * Формат, готовий текст. Символ `\n` переносить рядок, наприклад
+   * «Аудіоповідомлення\n40+ хвилин» (між «40+» і «хвилин» став нерозривний пробіл).
+   */
   format: string;
   /** Обкладинка: статичний імпорт з `src/assets`. */
   cover: StaticImageData;
@@ -22,6 +25,8 @@ export interface WorkCardProps {
 /**
  * Картка консультації: клікабельна, з обкладинкою, описом, вартістю й форматом.
  * Нижче lg вертикальна (фото зверху), від lg горизонтальна (текст ліворуч, фото праворуч).
+ * Внизу на всю ширину смуга `line` з вартістю й форматом: нижче md в стовпчик
+ * (горизонтальна лінія між ними), від md в рядок (вертикальна лінія).
  */
 export function WorkCard({
   title,
@@ -35,33 +40,39 @@ export function WorkCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col lg:flex-row-reverse border border-line bg-canvas text-ink rounded-card outline-offset-2 hover:border-ink-muted hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
+      className="group flex flex-col border border-line bg-canvas text-ink rounded-card outline-offset-2 hover:border-ink-muted hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
     >
-      <div className="relative aspect-cover w-full overflow-hidden rounded-card lg:w-1/2 lg:shrink-0">
-        <Image
-          src={cover}
-          alt={coverAlt}
-          fill
-          sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="flex flex-col gap-3 p-6 text-ink lg:w-1/2 lg:justify-center lg:p-8">
-        <div role="heading" aria-level={3} className="font-display text-heading">
-          {title}
+      <div className="flex flex-col lg:flex-row-reverse">
+        <div className="relative aspect-cover w-full overflow-hidden rounded-card lg:w-1/2 lg:shrink-0">
+          <Image
+            src={cover}
+            alt={coverAlt}
+            fill
+            sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
-        <div className="text-body text-ink-muted">{description}</div>
-        <dl className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-label uppercase">
-          <div className="flex flex-col gap-2">
-            <dt className="text-caption normal-case text-ink-muted">Вартість</dt>
-            <dd>{price}</dd>
+        <div className="flex flex-col gap-3 p-6 text-ink lg:w-1/2 lg:justify-center lg:p-8">
+          <div role="heading" aria-level={3} className="font-display text-heading">
+            {title}
           </div>
-          <div className="flex flex-col gap-2">
-            <dt className="text-caption normal-case text-ink-muted">Формат</dt>
-            <dd>{format}</dd>
-          </div>
-        </dl>
+          <div className="text-body text-ink-muted">{description}</div>
+        </div>
       </div>
+      <dl className="m-0 flex flex-col gap-3 bg-line px-6 py-4 text-ink md:flex-row md:items-center md:gap-6 lg:px-8">
+        <div>
+          <dt className="sr-only">Вартість</dt>
+          <dd className="m-0 font-display text-heading">{price}</dd>
+        </div>
+        <div
+          aria-hidden="true"
+          className="h-px w-full bg-ink-muted md:h-auto md:w-px md:self-stretch"
+        />
+        <div>
+          <dt className="sr-only">Формат</dt>
+          <dd className="m-0 whitespace-pre-line text-label uppercase">{format}</dd>
+        </div>
+      </dl>
     </Link>
   );
 }
