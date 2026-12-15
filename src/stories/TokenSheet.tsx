@@ -85,7 +85,7 @@ export function TokenSheet() {
             className="flex flex-col gap-2 border-b border-line pb-4"
           >
             <span className="text-caption text-ink-muted">text-{name}</span>
-            <span className={cls}>Нумерологія Наталії</span>
+            <span className={cls}>Нумерологія Наталі</span>
           </div>
         ))}
       </section>

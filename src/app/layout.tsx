@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/sections/SiteHeader";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Нумеролог Наталія", template: "%s — Наталя Барабаш" },
+  title: { default: "Нумеролог Наталя", template: "%s — Наталя Барабаш" },
   description: "Сайт нумеролога",
 };
 
