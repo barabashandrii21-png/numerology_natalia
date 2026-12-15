@@ -30,8 +30,8 @@ export function Consultations() {
             <li
               key={item.title}
               className="sticky flex flex-col"
-              style={{ top: `${32 + 32 * index}px` }}
-              data-top={32 + 32 * index}
+              style={{ top: `${32 + 40 * index}px` }}
+              data-top={32 + 40 * index}
               data-scale={1 - 0.03 * (visible.length - 1 - index)}
             >
               <button

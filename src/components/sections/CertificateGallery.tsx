@@ -7,10 +7,14 @@ import { Button } from "../Button";
 
 /**
  * Сітка сертифікатів: 2 колонки на 375, 4 від lg. Клік відкриває збільшений
- * сертифікат у діалозі (Escape й кнопка «Закрити» його закривають, фокус
+ * сертифікат у діалозі (Escape й кнопка «Закрити» (на мобільній на всю ширину внизу) його закривають, фокус
  * повертається на сертифікат).
  */
-export function CertificateGallery({ certificates }: { certificates: Certificate[] }) {
+export function CertificateGallery({
+  certificates,
+}: {
+  certificates: Certificate[];
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<Certificate | null>(null);
 
@@ -39,7 +43,9 @@ export function CertificateGallery({ certificates }: { certificates: Certificate
             </button>
             <div className="flex flex-col gap-1">
               <div className="text-caption text-ink">{certificate.title}</div>
-              <div className="text-caption text-ink-muted">{certificate.date}</div>
+              <div className="text-caption text-ink-muted">
+                {certificate.date}
+              </div>
             </div>
           </li>
         ))}
@@ -66,9 +72,17 @@ export function CertificateGallery({ certificates }: { certificates: Certificate
               <div className="text-body text-ink-muted">
                 {current.title}, {current.date}
               </div>
-              <Button variant="secondary" onClick={() => dialogRef.current?.close()}>
-                Закрити
-              </Button>
+              {/* Нижче md кнопка на всю ширину: дістає великий палець будь-якої руки */}
+              <div className="grid md:flex">
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  onClick={() => dialogRef.current?.close()}
+                  className="w-full md:w-auto"
+                >
+                  Закрити
+                </Button>
+              </div>
             </div>
           </div>
         )}

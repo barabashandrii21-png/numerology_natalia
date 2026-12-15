@@ -12,7 +12,10 @@ export function Contacts() {
     >
       <div className="mx-auto grid max-w-page grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
-          <h1 id="contacts-title" className="font-display text-display uppercase text-ink">
+          <h1
+            id="contacts-title"
+            className="font-display text-display uppercase text-ink"
+          >
             Контакти
           </h1>
           <p className="text-lead text-ink">
@@ -25,7 +28,9 @@ export function Contacts() {
           </div>
         </div>
         <div className="flex max-w-xl flex-col gap-6">
-          <h2 className="font-display text-heading text-ink">{formTexts.title}</h2>
+          <h2 className="font-display text-heading text-ink">
+            {formTexts.title}
+          </h2>
           <ContactForm />
         </div>
       </div>

@@ -7,7 +7,11 @@ import logo from "@/assets/logo.webp";
  * `hideNameOnMobile` (шапка): нижче md лише лого (ім'я лишається для екранних читачів),
  * від md лого й ім'я. Без нього (футер) ім'я видно завжди, нижче md лого менше.
  */
-export function BrandLink({ hideNameOnMobile = false }: { hideNameOnMobile?: boolean }) {
+export function BrandLink({
+  hideNameOnMobile = false,
+}: {
+  hideNameOnMobile?: boolean;
+}) {
   return (
     <Link
       href="/"

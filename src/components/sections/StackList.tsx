@@ -12,8 +12,10 @@ import type { ReactNode } from "react";
  * повністю видимою: усі, що були зверху, «відкочуються», наступні лишаються під нею.
  * Кожна дочірня картка має `data-top` (де вона прилипає, px) і `data-scale`.
  */
-/** Відступ між картками, px (gap-6). */
-const GAP = 24;
+/** Відступ між картками, px (gap-8). */
+const GAP = 32;
+/** Крок між закладками прилиплої стопки, px: висота закладки 32 + 8 видимого краю попередньої картки. */
+const STEP = 40;
 
 export function StackList({ children }: { children: ReactNode }) {
   const listRef = useRef<HTMLUListElement>(null);
@@ -37,13 +39,14 @@ export function StackList({ children }: { children: ReactNode }) {
         const target = Number(item.dataset.scale);
         const nextTop = next.getBoundingClientRect().top;
         const height = item.offsetHeight;
-        // Наступна картка торкається низу цієї → p = 0; прилипла під нею (на 32 px нижче) → p = 1.
+        // Наступна картка торкається низу цієї → p = 0; прилипла під нею (на STEP px нижче) → p = 1.
         const start = top + height;
-        const end = top + 32;
+        const end = top + STEP;
         const p = Math.min(1, Math.max(0, (start - nextTop) / (start - end)));
         // Масштаб передаємо змінною: зменшується лише тіло картки, закладка лишається 32 px,
         // тож рядки закладок у стопці завжди однакові.
-        if (p > 0) item.style.setProperty("--stack-scale", String(1 - (1 - target) * p));
+        if (p > 0)
+          item.style.setProperty("--stack-scale", String(1 - (1 - target) * p));
         else item.style.removeProperty("--stack-scale");
       });
     };
@@ -74,15 +77,20 @@ export function StackList({ children }: { children: ReactNode }) {
       .slice(0, index)
       .reduce((sum, item) => sum + item.offsetHeight + GAP, 0);
     const top = Number(items[index].dataset.top);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: listTop + before - top, behavior: reduce ? "auto" : "smooth" });
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({
+      top: listTop + before - top,
+      behavior: reduce ? "auto" : "smooth",
+    });
   };
 
   return (
     <ul
       ref={listRef}
       onClick={openCard}
-      className="m-0 flex list-none flex-col gap-6 p-0"
+      className="m-0 flex list-none flex-col gap-8 p-0"
     >
       {children}
     </ul>

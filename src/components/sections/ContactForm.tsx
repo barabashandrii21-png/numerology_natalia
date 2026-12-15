@@ -34,10 +34,11 @@ export function ContactForm() {
     if (hasErrors) summaryRef.current?.focus();
   }, [state, hasErrors]);
 
-  const focusField = (key: keyof ContactValues) => (event: React.MouseEvent) => {
-    event.preventDefault();
-    document.getElementById(FIELD_IDS[key])?.focus();
-  };
+  const focusField =
+    (key: keyof ContactValues) => (event: React.MouseEvent) => {
+      event.preventDefault();
+      document.getElementById(FIELD_IDS[key])?.focus();
+    };
 
   return (
     <div className="flex flex-col gap-6">
@@ -53,7 +54,11 @@ export function ContactForm() {
       )}
 
       {state.status !== "success" && (
-        <form action={formAction} noValidate className="relative flex flex-col gap-6">
+        <form
+          action={formAction}
+          noValidate
+          className="relative flex flex-col gap-6"
+        >
           {hasErrors && (
             <div
               ref={summaryRef}
@@ -109,7 +114,10 @@ export function ContactForm() {
           />
 
           {/* Пастка для ботів: приховано з екрана, без Tab, пропускається скрінрідерами. */}
-          <div aria-hidden="true" className="absolute size-0 overflow-hidden opacity-0">
+          <div
+            aria-hidden="true"
+            className="absolute size-0 overflow-hidden opacity-0"
+          >
             <label>
               {formTexts.honeypotLabel}
               <input

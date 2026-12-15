@@ -56,7 +56,7 @@ export function WorkCard({
           <div role="heading" aria-level={3} className="font-display text-heading">
             {title}
           </div>
-          <div className="text-body text-ink-muted">{description}</div>
+          <div className="text-body text-ink-muted lg:text-lead">{description}</div>
         </div>
       </div>
       <dl className="m-0 flex flex-col gap-3 bg-line px-6 py-4 text-ink md:flex-row md:items-center md:gap-6 lg:px-8">

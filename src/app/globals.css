@@ -159,3 +159,42 @@
     mask-image: linear-gradient(to right, transparent, #000 14%);
   }
 }
+
+/* Обмін фото в «Про мене»: нове фото в слоті з'являється з прозорості */
+@keyframes photo-swap {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.photo-swap {
+  animation: photo-swap 400ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-swap {
+    animation: none;
+  }
+}
+
+/* Зірочка під заголовком: один оберт із легким збільшенням, потім стоїть */
+@keyframes star-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.5);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+.star-spin {
+  animation: star-spin 1200ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-spin {
+    animation: none;
+  }
+}
