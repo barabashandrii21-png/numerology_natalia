@@ -104,7 +104,7 @@
 
 - Конфіг: `keystatic.config.ts` у корені, колекція `work` (поля: title+slug, format, price, year, order, tags, summary, cover, coverAlt, content (markdoc), draft, ogImage). Slug вписується вручну, перевірка `^[a-z0-9]+(-[a-z0-9]+)*$`.
 - Адмінка: `/keystatic` (`src/app/(admin)/keystatic/[[...params]]/page.tsx`), API: `src/app/(admin)/api/keystatic/[...params]/route.ts`. Layout адмінки обгортає `await connection()` у `<Suspense>`, щоб збірка не падала.
-- Режим зберігання: поки `local`; GitHub-режим підключається окремим кроком.
+- Режим зберігання: `github` (репозиторій `barabashandrii21-png/numerology_natalia`), адмінка комітить у `main`. Секрети GitHub App лежать у `.env` (локально) і на Vercel (тип Secret); `.env*` не відкривати й не комітити. Після першого збереження в живій адмінці кожну нову сесію починати з `git pull`.
 - Кейси: `src/content/work/<slug>/index.mdoc`. Картинки кейсів з Keystatic лежать у `public/images/work/<slug>/` (теку зі slug Keystatic додає сам, `{slug}` у шляху не писати); решта картинок за правилом вище (`src/assets`). Картинки кейсів WebP, картинка для шерингу JPG/PNG 1200×630.
 - Секція «Консультації» на головній (`Consultations.tsx`) бере картки з цієї ж колекції: опубліковані, за Order, веде на `/contacts`. Консультація і розбір це одне й те саме; додати чи сховати картку можна лише в адмінці (Draft). Пункту «Розбори» в меню немає. `src/content/consultations.ts` видалено.
 - Плейсхолдер-тексти й картинки для тестових кейсів: `docs/work-placeholder/`.

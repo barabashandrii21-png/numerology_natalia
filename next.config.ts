@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Keystatic при налаштуванні GitHub App відкриває адмінку на 127.0.0.1; без цього dev-сервер блокує її скрипти
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   // Кейси читаються з файлів під час збірки й повторної генерації: файли мають потрапити в серверний бандл

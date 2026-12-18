@@ -1,12 +1,16 @@
 import { collection, config, fields } from "@keystatic/core";
 
 /**
- * Адмінка Keystatic. Поки що локальний режим: файли пишуться в теку проєкту.
+ * Адмінка Keystatic. GitHub-режим: зміни коммітяться прямо в репозиторій, тож адмінка
+ * працює і на живому сайті, і локально (вхід через GitHub App; ключі в .env і на Vercel).
  * Кейси (розбори) лежать у src/content/work/<slug>/index.mdoc,
  * картинки — у public/images/work/<slug>/ (теку зі slug Keystatic додає сам).
  */
 export default config({
-  storage: { kind: "local" },
+  storage: {
+    kind: "github",
+    repo: { owner: "barabashandrii21-png", name: "numerology_natalia" },
+  },
   collections: {
     work: collection({
       label: "Work",
