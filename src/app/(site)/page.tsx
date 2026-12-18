@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/Hero";
 import { Reviews } from "@/components/Reviews";
 import { Consultations } from "@/components/sections/Consultations";
+import { AboutTeaser } from "@/components/sections/AboutTeaser";
 import { Method } from "@/components/sections/Method";
 
 export const metadata = {
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <AboutTeaser />
       <Method />
       <Consultations />
       <Reviews />
