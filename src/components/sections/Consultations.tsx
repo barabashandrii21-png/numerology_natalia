@@ -1,16 +1,21 @@
-import sharedCover from "@/assets/hero.jpg";
-import { consultations } from "@/content/consultations";
+import { getPublishedWork } from "@/lib/work";
 import { Button } from "../Button";
 import { WorkCard } from "../WorkCard";
 import { SectionHeading } from "./SectionHeading";
 import { StackList } from "./StackList";
 
 /**
- * Секція «Консультації»: картки з `src/content/consultations.ts`.
+ * Секція «Консультації»: картки з адмінки Keystatic (колекція Work, лише опубліковані,
+ * за полем «Порядок»). Додати чи сховати картку можна в адмінці (галочка Draft).
  * Картка веде до форми заявки. Картки лягають стопкою при прокрутці. Якір `#consultations`.
  */
-export function Consultations() {
-  const visible = consultations.filter((item) => !item.hidden);
+/** Формат з адмінки в один рядок → два рядки в смузі картки: «Аудіоповідомлення» / «40+ хвилин». */
+function twoLines(format: string) {
+  return format.replace(/,\s*/, "\n").replace(/ (?=[^ ]*$)/, "\u00a0");
+}
+
+export async function Consultations() {
+  const visible = await getPublishedWork();
   return (
     <section
       id="consultations"
@@ -28,7 +33,7 @@ export function Consultations() {
         <StackList>
           {visible.map((item, index) => (
             <li
-              key={item.title}
+              key={item.slug}
               className="sticky flex flex-col"
               style={{ top: `${32 + 40 * index}px` }}
               data-top={32 + 40 * index}
@@ -52,10 +57,10 @@ export function Consultations() {
               >
                 <WorkCard
                   title={item.title}
-                  description={item.description}
+                  description={item.summary}
                   price={item.price}
-                  format={item.format}
-                  cover={item.cover ?? sharedCover}
+                  format={twoLines(item.format)}
+                  cover={item.cover}
                   href="/contacts"
                 />
               </div>

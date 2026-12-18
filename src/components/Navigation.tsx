@@ -23,7 +23,6 @@ export interface NavigationProps {
 export const defaultNavigationItems: NavigationItem[] = [
   { label: "Про мене", href: "/about" },
   { label: "Консультації", href: "/#consultations" },
-  { label: "Розбори", href: "/work" },
   { label: "Метод", href: "/#method" },
   { label: "Відгуки", href: "/#reviews" },
   { label: "Контакти", href: "/contacts" },
@@ -97,7 +96,7 @@ export function Navigation({
           open ? "flex" : "hidden",
           "list-none",
           "absolute top-full left-0 right-0 z-10 mt-2 flex-col gap-2 border border-ink-muted bg-canvas p-4",
-          "lg:static lg:mt-0 lg:flex lg:flex-row lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0 xl:gap-8",
+          "lg:static lg:mt-0 lg:flex lg:flex-row lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 xl:gap-8",
         ].join(" ")}
       >
         {items.map((item) => {
