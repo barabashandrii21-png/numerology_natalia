@@ -18,6 +18,8 @@ const meta = {
     price: { control: "text" },
     format: { control: "text" },
     href: { control: "text" },
+    year: { control: "number" },
+    tags: { control: "object" },
     cover: { control: false },
   },
   args: {
@@ -27,6 +29,8 @@ const meta = {
     price: "1 500 грн",
     format: "Аудіоповідомлення\n40+\u00a0хвилин",
     href: "#",
+    year: 2027,
+    tags: ["Прогноз", "Фінанси"],
     cover,
   },
 } satisfies Meta<typeof WorkCard>;

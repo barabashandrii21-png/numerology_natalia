@@ -1,0 +1,66 @@
+import Image from "next/image";
+import Markdoc, { type Config, type Node } from "@markdoc/markdoc";
+import React, { createElement, type ReactNode } from "react";
+
+const config: Config = {
+  nodes: {
+    image: {
+      render: "WorkImage",
+      attributes: { src: { type: String }, alt: { type: String }, title: { type: String } },
+    },
+    list: {
+      ...Markdoc.nodes.list,
+      render: "WorkList",
+    },
+    heading: {
+      ...Markdoc.nodes.heading,
+      render: "WorkHeading",
+    },
+  },
+};
+
+type ImageSizes = Record<string, { width: number; height: number }>;
+
+/** Картинка тексту зі справжніми шириною й висотою (з `sizes`, їх рахує getWork). */
+function WorkImage({ src, alt, sizes }: { src: string; alt?: string; sizes: ImageSizes }) {
+  const { width, height } = sizes[src] ?? { width: 1600, height: 1067 };
+  return (
+    <span className="my-6 block">
+      <Image
+        src={src}
+        alt={alt ?? ""}
+        width={width}
+        height={height}
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        className="h-auto w-full"
+      />
+    </span>
+  );
+}
+
+/** Підзаголовки тексту: h2 → heading, h3 → label (розмір h3 у системі ще не заданий). */
+function WorkHeading({ level, children }: { level: number; children?: ReactNode }) {
+  const tag = `h${Math.min(Math.max(level, 2), 4)}`;
+  const cls =
+    level <= 2 ? "mt-8 font-display text-heading text-ink" : "mt-6 text-label uppercase text-ink";
+  return createElement(tag, { className: cls }, children);
+}
+
+function WorkList({ ordered, children }: { ordered?: boolean; children?: ReactNode }) {
+  return createElement(
+    ordered ? "ol" : "ul",
+    { className: `flex flex-col gap-2 pl-6 ${ordered ? "list-decimal" : "list-disc"}` },
+    children,
+  );
+}
+
+/** Текст розбору з адмінки (Markdoc) у вигляді React: порядок абзаців і картинок як в адмінці. */
+/** `content` це дерево тексту з Keystatic, збережене як рядок JSON (так його можна кешувати). */
+export function WorkBody({ content, sizes }: { content: string; sizes: ImageSizes }) {
+  const tree = Markdoc.transform(Markdoc.Ast.fromJSON(content) as Node, config);
+  return (
+    <div className="flex flex-col gap-4 text-body text-ink lg:text-lead">
+      {Markdoc.renderers.react(tree, React, { components: { WorkImage: (props: { src: string; alt?: string }) => <WorkImage {...props} sizes={sizes} />, WorkHeading, WorkList } })}
+    </div>
+  );
+}

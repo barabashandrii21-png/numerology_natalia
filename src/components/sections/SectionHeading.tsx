@@ -9,15 +9,18 @@ import { StarDivider } from "./StarDivider";
 export function SectionHeading({
   id,
   children,
+  as: Tag = "h2",
 }: {
   id: string;
   children: ReactNode;
+  /** `h1` для заголовка сторінки, `h2` (за замовчуванням) для розділу. */
+  as?: "h1" | "h2";
 }) {
   return (
     <div className="flex flex-col items-center gap-4 text-center">
-      <h2 id={id} className="font-display text-title text-ink">
+      <Tag id={id} className="font-display text-title text-ink">
         {children}
-      </h2>
+      </Tag>
       <StarDivider />
     </div>
   );

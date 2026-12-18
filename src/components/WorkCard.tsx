@@ -14,8 +14,12 @@ export interface WorkCardProps {
    * «Аудіоповідомлення\n40+ хвилин» (між «40+» і «хвилин» став нерозривний пробіл).
    */
   format: string;
-  /** Обкладинка: статичний імпорт з `src/assets`. */
-  cover: StaticImageData;
+  /** Обкладинка: статичний імпорт з `src/assets` або адреса зі `public/` (дані з адмінки). */
+  cover: StaticImageData | string;
+  /** Рік, необов'язково: показується в рядку над назвою. */
+  year?: number;
+  /** Теги, необов'язково: показуються в рядку над назвою через крапку. */
+  tags?: string[];
   /** Адреса сторінки консультації. */
   href: string;
   /** Опис обкладинки. Порожній, бо назва вже є в посиланні. */
@@ -34,9 +38,12 @@ export function WorkCard({
   price,
   format,
   cover,
+  year,
+  tags = [],
   href,
   coverAlt = "",
 }: WorkCardProps) {
+  const meta = [year, ...tags].filter(Boolean).join(" · ");
   return (
     <Link
       href={href}
@@ -53,6 +60,7 @@ export function WorkCard({
           />
         </div>
         <div className="flex flex-col gap-3 p-6 text-ink lg:w-1/2 lg:justify-center lg:p-8">
+          {meta ? <div className="text-caption uppercase text-ink-muted">{meta}</div> : null}
           <div role="heading" aria-level={3} className="font-display text-heading">
             {title}
           </div>
