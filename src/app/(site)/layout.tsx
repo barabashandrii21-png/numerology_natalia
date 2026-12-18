@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { forum, jost } from "./fonts";
+import { forum, jost } from "@/app/fonts";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
-import "./globals.css";
+import "@/app/globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Нумеролог Наталя", template: "%s — Наталя Барабаш" },

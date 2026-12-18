@@ -88,7 +88,7 @@
 - Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/..."`), не з `public/`.
 - Стилі docs Storybook перебивають колір `p`, `h*` і `a`: у компонентах не покладайся на ці теги для кольору (тому помилка поля й опис картки це `div`).
 - Ширини курсу → префікси Tailwind: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
-- Сторінки: `/` (головна), `/about`, `/contacts` (`src/app/*/page.tsx`). Шапка (`SiteHeader`, активний пункт за адресою) і футер (`SiteFooter`) спільні, у `layout.tsx`. Hero шапки не містить.
+- Сторінки: `/` (головна), `/about`, `/contacts` (`src/app/(site)/*/page.tsx`). Шапка (`SiteHeader`, активний пункт за адресою) і футер (`SiteFooter`) спільні, у `src/app/(site)/layout.tsx` (кореневий layout сайту). Адмінка має свій кореневий layout `src/app/(admin)/layout.tsx` без шапки, футера й стилів сайту; `(site)` і `(admin)` це route groups, в адресу не входять. `globals.css` і `fonts.ts` лишаються в `src/app/`. Hero шапки не містить.
 - Секції сторінки лежать у `src/components/sections/`; це не компоненти системи, історій у Storybook вони не потребують. Історія потрібна лише новим або зміненим компонентам системи. Опис секцій: `docs/homepage.md`.
 - Після змін у компоненті в тому ж кроці оновлюй його історію (`argTypes`, `args`) і docs у Storybook. Змінився `@theme`: онови сторінку Foundations → Tokens.
 
@@ -99,6 +99,15 @@
 - Ключ лежить у `RESEND_API_KEY`: локально в `.env.local`, на Vercel в Environment Variables (Secret, Production). У код ключ не записуємо.
 - Файли `.env*` не відкриваємо й не читаємо (вони в `.gitignore`).
 - Тексти, правила перевірки й пошта отримувача (`CONTACT_EMAIL`): `src/content/contactForm.ts`.
+
+## Keystatic (адмінка кейсів-розборів)
+
+- Конфіг: `keystatic.config.ts` у корені, колекція `work` (поля: title+slug, format, price, year, order, tags, summary, cover, coverAlt, content (markdoc), draft, ogImage). Slug вписується вручну, перевірка `^[a-z0-9]+(-[a-z0-9]+)*$`.
+- Адмінка: `/keystatic` (`src/app/(admin)/keystatic/[[...params]]/page.tsx`), API: `src/app/(admin)/api/keystatic/[...params]/route.ts`. Layout адмінки обгортає `await connection()` у `<Suspense>`, щоб збірка не падала.
+- Режим зберігання: поки `local`; GitHub-режим підключається окремим кроком.
+- Кейси: `src/content/work/<slug>/index.mdoc`. Картинки кейсів з Keystatic лежать у `public/images/work/<slug>/` (теку зі slug Keystatic додає сам, `{slug}` у шляху не писати); решта картинок за правилом вище (`src/assets`). Картинки кейсів WebP, картинка для шерингу JPG/PNG 1200×630.
+- Плейсхолдер-тексти й картинки для тестових кейсів: `docs/work-placeholder/`.
+- ESLint ігнорує `public/storybook`.
 
 ## Посилання
 
