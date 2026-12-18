@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { WorkCard } from "@/components/WorkCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { WorkBody } from "@/components/sections/WorkBody";
+import { defaultOgImage } from "@/lib/seo";
 import { getPublishedWork, getWork } from "@/lib/work";
 
 /** Сторінка кейсу читає params і файли під час збірки; блокуюча навігація тут допустима. */
@@ -27,7 +28,12 @@ export async function generateMetadata({
   return {
     title: entry.title,
     description: entry.summary,
-    openGraph: { title: entry.title, description: entry.summary },
+    openGraph: {
+      title: entry.title,
+      description: entry.summary,
+      // своя картинка з адмінки, а якщо її немає, то спільна
+      images: [{ url: entry.ogImage ?? defaultOgImage, width: 1200, height: 630 }],
+    },
   };
 }
 

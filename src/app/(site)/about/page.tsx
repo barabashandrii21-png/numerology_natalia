@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { About } from "@/components/sections/About";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Про мене",
   description: "Наталя Барабаш: як я прийшла до нумерології та як працюю з Матрицею долі.",
-};
+});
 
 export default function AboutPage() {
   return (

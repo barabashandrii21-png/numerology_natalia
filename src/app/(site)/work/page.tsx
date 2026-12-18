@@ -1,18 +1,13 @@
-import type { Metadata } from "next";
 import { WorkCard } from "@/components/WorkCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedWork } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Розбори",
   description:
     "Розбори Матриці долі від нумеролога Наталі Барабаш: прогноз на рік, період, розбір запиту.",
-  openGraph: {
-    title: "Розбори — Наталя Барабаш",
-    description:
-      "Розбори Матриці долі від нумеролога Наталі Барабаш: прогноз на рік, період, розбір запиту.",
-  },
-};
+});
 
 export default async function WorkPage() {
   const items = await getPublishedWork();
