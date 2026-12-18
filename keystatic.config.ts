@@ -17,6 +17,8 @@ export default config({
       path: "src/content/work/*/",
       slugField: "title",
       entryLayout: "content",
+      // іконка превʼю біля Save: відкриває розбір (і чернетку) на сайті з плашкою режиму превʼю
+      previewUrl: "/preview/work/{slug}",
       format: { contentField: "content" },
       columns: ["order", "draft"],
       schema: {

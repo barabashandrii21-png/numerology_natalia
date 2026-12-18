@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/Button";
 import { WorkCard } from "@/components/WorkCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { WorkBody } from "@/components/sections/WorkBody";
+import { WorkArticle } from "@/components/sections/WorkArticle";
 import { defaultOgImage } from "@/lib/seo";
 import { getPublishedWork, getWork } from "@/lib/work";
 
@@ -50,48 +48,7 @@ export default async function WorkPage({
 
   return (
     <main>
-      <article className="bg-canvas px-6 py-section text-ink md:px-gutter">
-        <div className="mx-auto flex max-w-page flex-col gap-8">
-          <header className="flex flex-col gap-4">
-            <div className="text-caption uppercase text-ink-muted">
-              {[entry.year, ...entry.tags].filter(Boolean).join(" · ")}
-            </div>
-            <h1 className="font-display text-title text-ink">{entry.title}</h1>
-            <p className="m-0 text-body text-ink-muted lg:text-lead">{entry.summary}</p>
-            <dl className="m-0 flex flex-col gap-3 bg-line px-6 py-4 md:flex-row md:items-center md:gap-6">
-              <div>
-                <dt className="sr-only">Вартість</dt>
-                <dd className="m-0 font-display text-heading">{entry.price}</dd>
-              </div>
-              <div aria-hidden="true" className="h-px w-full bg-ink-muted md:h-auto md:w-px md:self-stretch" />
-              <div>
-                <dt className="sr-only">Формат</dt>
-                <dd className="m-0 text-label uppercase">{entry.format}</dd>
-              </div>
-            </dl>
-          </header>
-          {entry.cover ? (
-            <div className="relative aspect-cover w-full overflow-hidden">
-              <Image
-                src={entry.cover}
-                alt={entry.coverAlt}
-                fill
-                priority
-                sizes="(min-width: 1280px) 1120px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          ) : null}
-          <div className="lg:w-2/3">
-            <WorkBody content={content} sizes={sizes} />
-          </div>
-          <div className="grid md:flex">
-            <Button size="lg" href="/contacts" className="w-full md:w-auto">
-              Записатися на консультацію
-            </Button>
-          </div>
-        </div>
-      </article>
+      <WorkArticle entry={entry} content={content} sizes={sizes} />
 
       {others.length > 0 ? (
         <section

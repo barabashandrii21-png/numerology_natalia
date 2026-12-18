@@ -1,0 +1,77 @@
+import Image from "next/image";
+import { Button } from "../Button";
+import { WorkBody } from "./WorkBody";
+
+export interface WorkArticleEntry {
+  title: string;
+  summary: string;
+  price: string;
+  format: string;
+  year: number | null;
+  tags: readonly string[];
+  cover: string | null;
+  coverAlt: string;
+}
+
+/**
+ * Стаття розбору: заголовок, обкладинка, текст і кнопка запису. Її малюють і публічна
+ * сторінка `/work/[slug]`, і превʼю чернетки (тоді `imageBase` веде до картинок на GitHub,
+ * бо новий коміт ще не задеплоєний).
+ */
+export function WorkArticle({
+  entry,
+  content,
+  sizes,
+  imageBase = "",
+}: {
+  entry: WorkArticleEntry;
+  content: string;
+  sizes: Record<string, { width: number; height: number }>;
+  imageBase?: string;
+}) {
+  return (
+    <article className="bg-canvas px-6 py-section text-ink md:px-gutter">
+      <div className="mx-auto flex max-w-page flex-col gap-8">
+        <header className="flex flex-col gap-4">
+          <div className="text-caption uppercase text-ink-muted">
+            {[entry.year, ...entry.tags].filter(Boolean).join(" · ")}
+          </div>
+          <h1 className="font-display text-title text-ink">{entry.title}</h1>
+          <p className="m-0 text-body text-ink-muted lg:text-lead">{entry.summary}</p>
+          <dl className="m-0 flex flex-col gap-3 bg-line px-6 py-4 md:flex-row md:items-center md:gap-6">
+            <div>
+              <dt className="sr-only">Вартість</dt>
+              <dd className="m-0 font-display text-heading">{entry.price}</dd>
+            </div>
+            <div aria-hidden="true" className="h-px w-full bg-ink-muted md:h-auto md:w-px md:self-stretch" />
+            <div>
+              <dt className="sr-only">Формат</dt>
+              <dd className="m-0 text-label uppercase">{entry.format}</dd>
+            </div>
+          </dl>
+        </header>
+        {entry.cover ? (
+          <div className="relative aspect-cover w-full overflow-hidden">
+            <Image
+              src={`${imageBase}${entry.cover}`}
+              alt={entry.coverAlt}
+              fill
+              priority
+              unoptimized={imageBase !== ""}
+              sizes="(min-width: 1280px) 1120px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
+        <div className="lg:w-2/3">
+          <WorkBody content={content} sizes={sizes} imageBase={imageBase} />
+        </div>
+        <div className="grid md:flex">
+          <Button size="lg" href="/contacts" className="w-full md:w-auto">
+            Записатися на консультацію
+          </Button>
+        </div>
+      </div>
+    </article>
+  );
+}

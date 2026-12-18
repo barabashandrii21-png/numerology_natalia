@@ -22,12 +22,23 @@ const config: Config = {
 type ImageSizes = Record<string, { width: number; height: number }>;
 
 /** Картинка тексту зі справжніми шириною й висотою (з `sizes`, їх рахує getWork). */
-function WorkImage({ src, alt, sizes }: { src: string; alt?: string; sizes: ImageSizes }) {
+function WorkImage({
+  src,
+  alt,
+  sizes,
+  imageBase,
+}: {
+  src: string;
+  alt?: string;
+  sizes: ImageSizes;
+  imageBase: string;
+}) {
   const { width, height } = sizes[src] ?? { width: 1600, height: 1067 };
   return (
     <span className="my-6 block">
       <Image
-        src={src}
+        src={`${imageBase}${src}`}
+        unoptimized={imageBase !== ""}
         alt={alt ?? ""}
         width={width}
         height={height}
@@ -56,11 +67,22 @@ function WorkList({ ordered, children }: { ordered?: boolean; children?: ReactNo
 
 /** Текст розбору з адмінки (Markdoc) у вигляді React: порядок абзаців і картинок як в адмінці. */
 /** `content` це дерево тексту з Keystatic, збережене як рядок JSON (так його можна кешувати). */
-export function WorkBody({ content, sizes }: { content: string; sizes: ImageSizes }) {
+export function WorkBody({
+  content,
+  sizes,
+  imageBase = "",
+}: {
+  content: string;
+  sizes: ImageSizes;
+  /** Для превʼю: адреса, з якої брати картинки (GitHub), бо їх ще немає на задеплоєному сайті. */
+  imageBase?: string;
+}) {
   const tree = Markdoc.transform(Markdoc.Ast.fromJSON(content) as Node, config);
   return (
     <div className="flex flex-col gap-4 text-body text-ink lg:text-lead">
-      {Markdoc.renderers.react(tree, React, { components: { WorkImage: (props: { src: string; alt?: string }) => <WorkImage {...props} sizes={sizes} />, WorkHeading, WorkList } })}
+      {Markdoc.renderers.react(tree, React, { components: { WorkImage: (props: { src: string; alt?: string }) => (
+          <WorkImage {...props} sizes={sizes} imageBase={imageBase} />
+        ), WorkHeading, WorkList } })}
     </div>
   );
 }
