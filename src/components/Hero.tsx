@@ -14,6 +14,7 @@ const formats = ["Прогноз на рік", "Матриця особисто�
 export function Hero() {
   return (
     <section
+      data-intro=""
       data-theme="dark"
       className="relative flex flex-col overflow-hidden bg-canvas text-ink lg:min-h-screen"
     >

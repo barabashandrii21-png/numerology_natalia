@@ -10,6 +10,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
  * `data-parallax` — фото трохи рухається за скролом.
  * Зі «зменшити рух» кожен елемент лише проявляється на місці (без зсувів, розкриття й ліній), паралакса немає.
  *
+ * Блок `data-intro` (hero) виходить увесь одразу, навіть те, що нижче краю екрана.
  * Що на першому екрані, виходить по черзі при кожному відкритті сторінки; решта — при скролі, один раз.
  * Показаному елементу ставиться `data-shown`: Next не знищує сторінку, з якої пішли, а ховає її,
  * тому показане не має знову ставати прозорим після повернення. До появи елемент ховає CSS (globals.css).
@@ -69,6 +70,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
       const all = Array.from(root.querySelectorAll<HTMLElement>(TARGETS));
       // Місце в документі, а не на екрані: не залежить від того, чи вже прокручено нагору.
       const onFirstScreen = (el: HTMLElement) =>
+        el.closest("[data-intro]") !== null ||
         el.getBoundingClientRect().top + window.scrollY < window.innerHeight * 0.92;
 
       // Перший екран: по черзі, фото останнім; увесь вихід до 1,5 с.

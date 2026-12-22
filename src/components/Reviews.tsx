@@ -20,8 +20,8 @@ export function Reviews() {
             </li>
           ))}
         </ul>
-        <div data-reveal="" className="flex justify-center md:justify-start">
-          <Button size="lg" href="/contacts">
+        <div data-reveal="" className="grid md:flex">
+          <Button size="lg" href="/contacts" className="w-full md:w-auto">
             Написати мені
           </Button>
         </div>

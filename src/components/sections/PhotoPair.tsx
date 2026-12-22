@@ -10,10 +10,11 @@ const position = (photo: AboutPhoto) =>
 const sizes = "(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 60vw";
 
 /**
- * Пара фото в редакційному стилі: велике й менше, що перекриває його.
- * Клік (або Enter/Space) по меншому міняє їх місцями: менше стає великим, а велике меншим.
- * Менше фото це кнопка з підписом, рамка `canvas` 4 px. Рух: короткий вихід з прозорості
- * (`photo-swap` у globals.css); це лише проявлення, тож лишається й зі «зменшити рух».
+ * Пара фото в редакційному стилі: велике й менше, що перекриває його. Кожне фото завжди
+ * на своєму боці (перше зліва, друге справа, обидва по нижньому краю). Клік (або Enter/Space)
+ * по меншому збільшує його на місці, а інше водночас зменшується. Менше лежить зверху.
+ * Обидва фото це кнопки з `aria-pressed`, рамка `canvas` 4 px. Рух 500 мс; зі «зменшити рух»
+ * розміри міняються без руху.
  */
 export function PhotoPair({
   photos,
@@ -22,33 +23,41 @@ export function PhotoPair({
   photos: [AboutPhoto, AboutPhoto];
   flip: boolean;
 }) {
-  const [swapped, setSwapped] = useState(false);
-  const main = swapped ? photos[1] : photos[0];
-  const second = swapped ? photos[0] : photos[1];
+  const [big, setBig] = useState(0);
 
   return (
-    <div data-reveal="photo" className={`grid grid-cols-12 items-end ${flip ? "lg:order-2" : ""}`}>
-      <Image
-        key={main.src.src}
-        src={main.src}
-        alt={main.alt}
-        sizes={sizes}
-        className={`photo-swap col-span-8 col-start-1 row-start-1 aspect-portrait w-full object-cover ${position(main)}`}
-      />
-      <button
-        type="button"
-        onClick={() => setSwapped((value) => !value)}
-        aria-label={`Показати велике фото: ${second.alt}`}
-        className="relative z-10 col-span-5 col-start-8 row-start-1 block cursor-pointer border-4 border-canvas bg-canvas p-0 outline-offset-2 hover:border-ink-muted focus-visible:outline-2 focus-visible:outline-accent"
-      >
-        <Image
-          key={second.src.src}
-          src={second.src}
-          alt=""
-          sizes={sizes}
-          className={`photo-swap aspect-portrait w-full object-cover ${position(second)}`}
-        />
-      </button>
+    <div
+      data-reveal="photo"
+      className={`relative w-full ${flip ? "lg:order-2" : ""}`}
+      // Висота за великим фото: 2/3 ширини з пропорцією 4/5.
+      style={{ aspectRatio: "6 / 5" }}
+    >
+      {photos.map((photo, i) => {
+        const isBig = i === big;
+        return (
+          <button
+            key={photo.src.src}
+            type="button"
+            onClick={() => setBig(i)}
+            aria-pressed={isBig}
+            aria-label={photo.alt}
+            className={[
+              "absolute bottom-0 block border-4 border-canvas bg-canvas p-0 outline-offset-2",
+              "focus-visible:outline-2 focus-visible:outline-accent",
+              "motion-safe:transition-all motion-safe:duration-500 motion-safe:ease-in-out",
+              i === 0 ? "left-0" : "right-0",
+              isBig ? "z-0 w-2/3 cursor-default" : "z-10 w-5/12 cursor-pointer hover:border-ink-muted",
+            ].join(" ")}
+          >
+            <Image
+              src={photo.src}
+              alt=""
+              sizes={sizes}
+              className={`aspect-portrait w-full object-cover ${position(photo)}`}
+            />
+          </button>
+        );
+      })}
     </div>
   );
 }
