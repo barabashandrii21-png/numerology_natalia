@@ -62,6 +62,8 @@ export async function Consultations() {
                   price={item.price}
                   format={twoLines(item.format)}
                   cover={item.cover}
+                  year={item.year}
+                  tags={[...item.tags]}
                   href="/contacts"
                 />
               </div>

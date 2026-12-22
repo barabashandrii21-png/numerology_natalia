@@ -28,6 +28,7 @@ export interface WorkCardProps {
 
 /**
  * Картка консультації: клікабельна, з обкладинкою, описом, вартістю й форматом.
+ * Текстова частина завжди в темній темі (`data-theme="dark"`), на hover трохи світліша (`surface`).
  * Нижче lg вертикальна (фото зверху), від lg горизонтальна (текст ліворуч, фото праворуч).
  * Внизу на всю ширину смуга `line` з вартістю й форматом: нижче md в стовпчик
  * (горизонтальна лінія між ними), від md в рядок (вертикальна лінія).
@@ -47,7 +48,7 @@ export function WorkCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col border border-line bg-canvas text-ink rounded-card outline-accent outline-offset-2 transition duration-200 ease-out hover:border-ink-muted hover:bg-surface focus-visible:outline-2 active:border-ink"
+      className="group flex flex-col border border-line bg-canvas text-ink rounded-card outline-accent outline-offset-2 transition duration-200 ease-out hover:border-ink-muted focus-visible:outline-2 active:border-ink"
     >
       <div className="flex flex-col lg:flex-row-reverse">
         <div className="relative aspect-cover w-full overflow-hidden rounded-card lg:w-1/2 lg:shrink-0">
@@ -59,7 +60,10 @@ export function WorkCard({
             className="object-cover transition duration-300 ease-out motion-safe:group-hover:scale-105"
           />
         </div>
-        <div className="flex flex-col gap-3 p-6 text-ink lg:w-1/2 lg:justify-center lg:p-8">
+        <div
+          data-theme="dark"
+          className="flex grow flex-col gap-3 bg-canvas p-6 text-ink transition-colors duration-200 ease-out group-hover:bg-surface lg:w-1/2 lg:justify-center lg:p-8"
+        >
           {meta ? <div className="text-caption uppercase text-ink-muted">{meta}</div> : null}
           <div role="heading" aria-level={3} className="font-display text-heading">
             {title}
