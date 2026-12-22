@@ -9,6 +9,12 @@
 - Компоненти: `src/components/`, картинки: `src/assets/`
 - Storybook (Vite) збирається в `public/storybook` разом із сайтом: `npm run build`
 
+## Анімації
+
+- Для анімацій на сайті використовуємо GSAP (`gsap`, `@gsap/react`): поява блоків при скролі, послідовна поява карток кейсів. Інших бібліотек руху (`framer-motion`, `motion`) не додаємо.
+- Плагіни реєструються лише в `src/lib/gsap.ts`; `gsap`, `ScrollTrigger`, `useGSAP` імпортуються звідти.
+- Офіційні скіли GSAP: `.agents/skills/gsap-*` (посилання в `.claude/skills/`).
+
 ## Робота з Git
 
 - Уся робота — в гілці `main`.
