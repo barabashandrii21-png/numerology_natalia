@@ -47,7 +47,7 @@ export function WorkCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col border border-line bg-canvas text-ink rounded-card outline-accent outline-offset-2 transition duration-200 ease-out hover:-translate-y-2 hover:border-ink-muted hover:bg-surface focus-visible:outline-2 active:translate-y-0 active:border-ink"
+      className="group flex flex-col border border-line bg-canvas text-ink rounded-card outline-accent outline-offset-2 transition duration-200 ease-out motion-safe:hover:-translate-y-2 hover:border-ink-muted hover:bg-surface focus-visible:outline-2 motion-safe:active:translate-y-0 active:border-ink"
     >
       <div className="flex flex-col lg:flex-row-reverse">
         <div className="relative aspect-cover w-full overflow-hidden rounded-card lg:w-1/2 lg:shrink-0">
@@ -56,7 +56,7 @@ export function WorkCard({
             alt={coverAlt}
             fill
             sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
-            className="object-cover transition duration-300 ease-out group-hover:scale-105"
+            className="object-cover transition duration-300 ease-out motion-safe:group-hover:scale-105"
           />
         </div>
         <div className="flex flex-col gap-3 p-6 text-ink lg:w-1/2 lg:justify-center lg:p-8">

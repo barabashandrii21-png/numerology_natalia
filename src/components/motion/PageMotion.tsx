@@ -8,6 +8,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
  * (`""` — звичайна поява знизу, `title` — по словах з `Words`, `line` — лінія зліва направо,
  * `photo` — розкриття згори вниз), контейнер `data-reveal-children` — кожен блок тексту всередині.
  * `data-parallax` — фото трохи рухається за скролом.
+ * Зі «зменшити рух» кожен елемент лише проявляється на місці (без зсувів, розкриття й ліній), паралакса немає.
  *
  * Що на першому екрані, виходить по черзі при кожному відкритті сторінки; решта — при скролі, один раз.
  * Показаному елементу ставиться `data-shown`: Next не знищує сторінку, з якої пішли, а ховає її,
@@ -18,6 +19,8 @@ const TARGETS =
 
 const EASE = "power3.out";
 const CLEAR = "opacity,transform,translate,rotate,scale,clipPath";
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const MOVE = "(prefers-reduced-motion: no-preference)";
 
 /** Одна поява елемента; `fromTo`, щоб кінцевий стан не залежав від того, що було до анімації. */
 function reveal(el: HTMLElement, duration: number): gsap.core.Timeline {
@@ -27,7 +30,9 @@ function reveal(el: HTMLElement, duration: number): gsap.core.Timeline {
   const end = { clearProps: CLEAR };
   const words = kind === "title" ? el.querySelectorAll("[data-word]") : [];
 
-  if (words.length > 0) {
+  if (window.matchMedia(REDUCE).matches) {
+    tl.fromTo(el, { opacity: 0 }, { opacity: 1, ...end });
+  } else if (words.length > 0) {
     tl.set(el, { opacity: 1 }).fromTo(
       words,
       { opacity: 0, yPercent: 60 },
@@ -94,19 +99,22 @@ export function PageMotion({ children }: { children: ReactNode }) {
           });
         }
 
-        root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((frame) => {
-          const image = frame.querySelector("img");
-          if (!image) return;
-          gsap.fromTo(
-            image,
-            { yPercent: -4, scale: 1.1 },
-            {
-              yPercent: 4,
-              scale: 1.1,
-              ease: "none",
-              scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
+        // Паралакс лише без «зменшити рух»; якщо налаштування ввімкнули на відкритій сторінці, він зупиняється.
+        gsap.matchMedia().add(MOVE, () => {
+          root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((frame) => {
+            const image = frame.querySelector("img");
+            if (!image) return;
+            gsap.fromTo(
+              image,
+              { yPercent: -4, scale: 1.1 },
+              {
+                yPercent: 4,
+                scale: 1.1,
+                ease: "none",
+                scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
+              },
+            );
+          });
         });
         ScrollTrigger.refresh();
       });

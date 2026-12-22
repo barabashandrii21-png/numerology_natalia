@@ -37,7 +37,7 @@ const base =
   "inline-flex items-center justify-center border text-center no-underline font-body text-button uppercase rounded-control " +
   // Колір контуру заданий завжди, тож `transition` його не анімує: фокус видно одразу.
   "outline-accent outline-offset-2 focus-visible:outline-2 " +
-  "transition duration-200 ease-out not-aria-disabled:active:scale-95 " +
+  "transition duration-200 ease-out motion-safe:not-aria-disabled:active:scale-95 " +
   "aria-disabled:cursor-not-allowed";
 
 const variants: Record<ButtonVariant, string> = {

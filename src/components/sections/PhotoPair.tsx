@@ -13,7 +13,7 @@ const sizes = "(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 60vw";
  * Пара фото в редакційному стилі: велике й менше, що перекриває його.
  * Клік (або Enter/Space) по меншому міняє їх місцями: менше стає великим, а велике меншим.
  * Менше фото це кнопка з підписом, рамка `canvas` 4 px. Рух: короткий вихід з прозорості
- * (`photo-swap` у globals.css), вимкнений при `prefers-reduced-motion`.
+ * (`photo-swap` у globals.css); це лише проявлення, тож лишається й зі «зменшити рух».
  */
 export function PhotoPair({
   photos,
