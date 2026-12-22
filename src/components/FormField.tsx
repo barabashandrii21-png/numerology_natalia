@@ -20,7 +20,8 @@ export interface FormFieldProps
 const control =
   "w-full border bg-surface px-4 py-3 font-body text-body text-ink rounded-control " +
   "placeholder:text-ink-muted " +
-  "outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent " +
+  "outline-accent outline-offset-2 focus-visible:outline-2 " +
+  "transition-colors duration-200 ease-out " +
   "disabled:cursor-not-allowed disabled:border-line disabled:text-ink-muted";
 
 const normal = "border-ink-muted not-disabled:hover:border-ink";

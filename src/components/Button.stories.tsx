@@ -27,5 +27,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Єдина історія: варіант, розмір, href і disabled перемикаються в Controls. */
+/**
+ * Єдина історія: варіант, розмір, href і disabled перемикаються в Controls.
+ * Стани справжні: наведіть, затисніть, пройдіть Tab; переходи тривають 200 мс, фокус видно одразу.
+ */
 export const Playground: Story = {};

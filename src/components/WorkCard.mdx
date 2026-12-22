@@ -34,7 +34,9 @@ import cover from "../assets/hero-original.jpeg";
 ## Стани
 
 - **Default**: фон `canvas`, межа `line`.
-- **Hover**: фон `surface`, межа `ink-muted` (смуга внизу лишається `line`).
+- **Hover**: фон `surface`, межа `ink-muted` (смуга внизу лишається `line`), картка піднімається на 8 px, обкладинка трохи збільшується (105%).
+- **Active (натискання)**: картка повертається на місце, межа `ink`.
+- **Плавність**: картка 200 мс, обкладинка 300 мс (Tailwind, без GSAP); контур фокуса зʼявляється одразу.
 - **Focus**: контур `accent` завтовшки 2 px з відступом 2 px, лише з клавіатури (Tab). Контраст контуру до фону не менше 3:1.
 
 <div className="sb-unstyled grid max-w-5xl grid-cols-1 gap-6 bg-canvas p-6">
