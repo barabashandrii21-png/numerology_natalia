@@ -79,7 +79,7 @@ export function WorkBody({
 }) {
   const tree = Markdoc.transform(Markdoc.Ast.fromJSON(content) as Node, config);
   return (
-    <div className="flex flex-col gap-4 text-body text-ink lg:text-lead">
+    <div data-reveal-children="" className="flex flex-col gap-4 text-body text-ink lg:text-lead">
       {Markdoc.renderers.react(tree, React, { components: { WorkImage: (props: { src: string; alt?: string }) => (
           <WorkImage {...props} sizes={sizes} imageBase={imageBase} />
         ), WorkHeading, WorkList } })}

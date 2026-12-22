@@ -27,7 +27,7 @@ export function PhotoPair({
   const second = swapped ? photos[0] : photos[1];
 
   return (
-    <div className={`grid grid-cols-12 items-end ${flip ? "lg:order-2" : ""}`}>
+    <div data-reveal="photo" className={`grid grid-cols-12 items-end ${flip ? "lg:order-2" : ""}`}>
       <Image
         key={main.src.src}
         src={main.src}

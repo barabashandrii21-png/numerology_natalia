@@ -1,3 +1,4 @@
+import { Words } from "@/components/motion/Words";
 import { about, type AboutBlock } from "@/content/about";
 import { Button } from "../Button";
 import { PhotoPair } from "./PhotoPair";
@@ -13,10 +14,14 @@ function Block({ block, flip }: { block: AboutBlock; flip: boolean }) {
     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-8">
       <PhotoPair photos={block.photos} flip={flip} />
       <div className="flex max-w-xl flex-col gap-4 lg:px-8">
-        <h2 className="font-display text-heading text-ink">{block.title}</h2>
+        <h2 data-reveal="title" className="font-display text-heading text-ink">
+          <Words>{block.title}</Words>
+        </h2>
         <div className="flex flex-col gap-4 text-body text-ink-muted">
           {block.paragraphs.map((text) => (
-            <p key={text}>{text}</p>
+            <p key={text} data-reveal="">
+              {text}
+            </p>
           ))}
         </div>
       </div>
@@ -35,12 +40,15 @@ export function About() {
       <div className="mx-auto flex max-w-page flex-col gap-8">
         <div className="flex max-w-3xl flex-col gap-6">
           <h1
+            data-reveal="title"
             id="about-title"
             className="font-display text-display uppercase text-ink"
           >
-            {about.title}
+            <Words>{about.title}</Words>
           </h1>
-          <p className="text-lead text-ink">{about.lead}</p>
+          <p data-reveal="" className="text-lead text-ink">
+            {about.lead}
+          </p>
         </div>
 
         <div className="flex flex-col gap-8 md:gap-8 lg:gap-8">
@@ -49,9 +57,10 @@ export function About() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-6 border-t border-line pt-6">
-          <h2 className="font-display text-heading text-ink">
-            {about.certificatesTitle}
+        <div className="flex flex-col gap-6">
+          <div data-reveal="line" aria-hidden="true" className="h-px bg-line" />
+          <h2 data-reveal="title" className="font-display text-heading text-ink">
+            <Words>{about.certificatesTitle}</Words>
           </h2>
           <CertificateGallery certificates={about.certificates} />
         </div>
@@ -60,6 +69,7 @@ export function About() {
           {about.facts.map((fact) => (
             <div
               key={fact.label}
+              data-reveal=""
               className="flex flex-col gap-3 border border-line px-6 py-8 md:px-4 lg:px-8"
             >
               <dd className="m-0 order-1 font-display text-display text-ink">
@@ -71,7 +81,7 @@ export function About() {
             </div>
           ))}
         </dl>
-        <div className="grid md:flex">
+        <div data-reveal="" className="grid md:flex">
           <Button size="lg" href="/contacts" className="w-full md:w-auto">
             {about.cta}
           </Button>

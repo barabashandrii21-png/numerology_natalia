@@ -84,34 +84,40 @@ export function ContactForm() {
             </div>
           )}
 
-          <FormField
-            id={FIELD_IDS.name}
-            name="name"
-            label={formTexts.labels.name}
-            autoComplete="name"
-            defaultValue={state.values.name}
-            error={state.errors.name}
-          />
-          <FormField
-            id={FIELD_IDS.email}
-            name="email"
-            type="email"
-            label={formTexts.labels.email}
-            autoComplete="email"
-            defaultValue={state.values.email}
-            error={state.errors.email}
-          />
-          <FormField
-            id={FIELD_IDS.message}
-            name="message"
-            multiline
-            rows={6}
-            label={formTexts.labels.message}
-            autoComplete="off"
-            hint={formTexts.messageHint}
-            defaultValue={state.values.message}
-            error={state.errors.message}
-          />
+          <div data-reveal="">
+            <FormField
+              id={FIELD_IDS.name}
+              name="name"
+              label={formTexts.labels.name}
+              autoComplete="name"
+              defaultValue={state.values.name}
+              error={state.errors.name}
+            />
+          </div>
+          <div data-reveal="">
+            <FormField
+              id={FIELD_IDS.email}
+              name="email"
+              type="email"
+              label={formTexts.labels.email}
+              autoComplete="email"
+              defaultValue={state.values.email}
+              error={state.errors.email}
+            />
+          </div>
+          <div data-reveal="">
+            <FormField
+              id={FIELD_IDS.message}
+              name="message"
+              multiline
+              rows={6}
+              label={formTexts.labels.message}
+              autoComplete="off"
+              hint={formTexts.messageHint}
+              defaultValue={state.values.message}
+              error={state.errors.message}
+            />
+          </div>
 
           {/* Пастка для ботів: приховано з екрана, без Tab, пропускається скрінрідерами. */}
           <div
@@ -130,7 +136,7 @@ export function ContactForm() {
             </label>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div data-reveal="" className="flex flex-col gap-3">
             <Button
               type="submit"
               size="lg"

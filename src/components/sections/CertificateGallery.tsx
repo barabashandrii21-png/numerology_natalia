@@ -27,7 +27,7 @@ export function CertificateGallery({
     <>
       <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-4 lg:gap-6">
         {certificates.map((certificate) => (
-          <li key={certificate.title} className="flex flex-col gap-3">
+          <li key={certificate.title} data-reveal="" className="flex flex-col gap-3">
             <button
               type="button"
               onClick={() => open(certificate)}

@@ -34,6 +34,7 @@ export async function Consultations() {
           {visible.map((item, index) => (
             <li
               key={item.slug}
+              data-reveal=""
               className="sticky flex flex-col"
               style={{ top: `${32 + 40 * index}px` }}
               data-top={32 + 40 * index}
@@ -67,7 +68,7 @@ export async function Consultations() {
             </li>
           ))}
         </StackList>
-        <div className="grid md:flex">
+        <div data-reveal="" className="grid md:flex">
           <Button size="lg" href="/contacts" className="w-full md:w-auto">
             Записатися на консультацію
           </Button>

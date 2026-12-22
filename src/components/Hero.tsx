@@ -1,3 +1,4 @@
+import { Words } from "@/components/motion/Words";
 import Image from "next/image";
 import heroImage from "@/assets/hero.jpg";
 import { Button } from "./Button";
@@ -16,7 +17,10 @@ export function Hero() {
       data-theme="dark"
       className="relative flex flex-col overflow-hidden bg-canvas text-ink lg:min-h-screen"
     >
-      <div className="relative aspect-portrait md:aspect-hero lg:absolute lg:inset-0 lg:aspect-auto">
+      <div
+        data-reveal="photo"
+        className="relative aspect-portrait md:aspect-hero lg:absolute lg:inset-0 lg:aspect-auto"
+      >
         <Image
           src={heroImage}
           alt="Наталя Барабаш за ноутбуком у плетеному кріслі"
@@ -47,21 +51,24 @@ export function Hero() {
       <div className="relative flex w-full flex-1 flex-col px-6 md:px-gutter">
         <div className="mx-auto flex w-full max-w-page flex-1 flex-col">
           <div className="flex flex-1 flex-col justify-center py-8">
-            <p className="text-label uppercase text-ink-muted">
+            <p data-reveal="" className="text-label uppercase text-ink-muted">
               Нумеролог • Матриця Долі
             </p>
             <h1
+              data-reveal="title"
               className="mt-6 font-display text-display uppercase text-ink"
               style={{ maxWidth: 620 }}
             >
-              Розкрийте свою{" "}
-              <span className="whitespace-nowrap">Матрицю Долі</span>
+              <Words>Розкрийте свою</Words>{" "}
+              <span className="whitespace-nowrap">
+                <Words>Матрицю Долі</Words>
+              </span>
             </h1>
-            <p className="mt-6 text-lead text-ink" style={{ maxWidth: 460 }}>
+            <p data-reveal="" className="mt-6 text-lead text-ink" style={{ maxWidth: 460 }}>
               Персональний розбір Вашого шляху, талантів і стосунків: спокійно,
               конкретно, без зайвих слів.
             </p>
-            <div className="mt-8 flex flex-col gap-6 md:flex-row">
+            <div data-reveal="" className="mt-8 flex flex-col gap-6 md:flex-row">
               <Button
                 size="lg"
                 className="w-full md:w-auto"
@@ -80,12 +87,11 @@ export function Hero() {
             </div>
           </div>
 
-          <ol
-            className="mb-8 flex list-none flex-col gap-3 border-t border-line pt-6 text-label uppercase text-ink lg:flex-row lg:gap-8"
-            style={{ maxWidth: 737 }}
-          >
+          <div className="mb-8 flex flex-col gap-6" style={{ maxWidth: 737 }}>
+            <div data-reveal="line" aria-hidden="true" className="h-px bg-line" />
+            <ol className="flex list-none flex-col gap-3 text-label uppercase text-ink lg:flex-row lg:gap-8">
             {formats.map((format, i) => (
-              <li key={format} className="flex gap-3 whitespace-nowrap">
+              <li key={format} data-reveal="" className="flex gap-3 whitespace-nowrap">
                 <span className="text-ink-muted">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -93,6 +99,7 @@ export function Hero() {
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </div>
     </section>

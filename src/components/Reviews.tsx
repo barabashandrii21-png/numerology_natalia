@@ -15,12 +15,12 @@ export function Reviews() {
         <SectionHeading id="reviews-title">Відгуки</SectionHeading>
         <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((review, i) => (
-            <li key={`${review.name}-${i}`}>
+            <li key={`${review.name}-${i}`} data-reveal="">
               <ReviewCard {...review} />
             </li>
           ))}
         </ul>
-        <div className="flex justify-center md:justify-start">
+        <div data-reveal="" className="flex justify-center md:justify-start">
           <Button size="lg" href="/contacts">
             Написати мені
           </Button>

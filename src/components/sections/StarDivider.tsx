@@ -49,7 +49,7 @@ export function StarDivider() {
       aria-hidden="true"
       className="flex w-full max-w-xs items-center gap-3 text-ink"
     >
-      <span className="h-px flex-1 bg-line" />
+      <span data-reveal="line" className="h-px flex-1 bg-line" />
       <svg
         key={spins}
         viewBox="0 0 24 24"
@@ -57,7 +57,7 @@ export function StarDivider() {
       >
         <path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" />
       </svg>
-      <span className="h-px flex-1 bg-line" />
+      <span data-reveal="line" className="h-px flex-1 bg-line" />
     </div>
   );
 }

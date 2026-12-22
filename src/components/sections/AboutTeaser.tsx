@@ -19,19 +19,23 @@ export function AboutTeaser() {
       <div className="mx-auto flex max-w-page flex-col gap-8">
         <SectionHeading id="about-teaser-title">{about.title}</SectionHeading>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
-            className="aspect-portrait w-full max-w-xl object-cover object-top lg:max-w-none"
-          />
+          <div data-reveal="photo" data-parallax="" className="w-full max-w-xl overflow-hidden lg:max-w-none">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+              className="aspect-portrait w-full object-cover object-top"
+            />
+          </div>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4 text-body text-ink-muted">
               {about.teaser.paragraphs.map((text) => (
-                <p key={text}>{text}</p>
+                <p key={text} data-reveal="">
+                  {text}
+                </p>
               ))}
             </div>
-            <div className="grid md:flex">
+            <div data-reveal="" className="grid md:flex">
               <Button variant="secondary" size="lg" href="/about" className="w-full md:w-auto">
                 {about.teaser.cta}
               </Button>

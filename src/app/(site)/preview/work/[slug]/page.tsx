@@ -1,3 +1,4 @@
+import { PageMotion } from "@/components/motion/PageMotion";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PreviewBanner } from "@/components/sections/PreviewBanner";
@@ -23,8 +24,10 @@ export default async function WorkPreviewPage({
 
   return (
     <main>
-      <PreviewBanner slug={slug} draft={work.entry.draft} />
-      <WorkArticle entry={work.entry} content={work.content} sizes={{}} imageBase={previewImageBase} />
+      <PageMotion>
+        <PreviewBanner slug={slug} draft={work.entry.draft} />
+        <WorkArticle entry={work.entry} content={work.content} sizes={{}} imageBase={previewImageBase} />
+      </PageMotion>
     </main>
   );
 }

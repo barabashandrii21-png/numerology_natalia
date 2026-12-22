@@ -198,3 +198,22 @@
     animation: none;
   }
 }
+
+/* Поява елементів (`PageMotion`): до появи прозорі, щоб перший екран не блимав. Показане (`data-shown`) не ховається ніколи. */
+@media (scripting: enabled) {
+  [data-reveal]:not([data-shown]),
+  [data-reveal-children] > article > :not(ul, ol):not([data-shown]),
+  [data-reveal-children] > article li:not([data-shown]) {
+    opacity: 0;
+  }
+  /* Якщо скрипти так і не завантажились, вміст все одно зʼявиться */
+  html:not([data-motion]) [data-reveal],
+  html:not([data-motion]) [data-reveal-children] * {
+    animation: reveal-fallback 0s 6s forwards;
+  }
+}
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+  }
+}

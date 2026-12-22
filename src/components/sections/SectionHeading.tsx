@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Words } from "@/components/motion/Words";
 import { StarDivider } from "./StarDivider";
 
 /**
@@ -12,14 +12,14 @@ export function SectionHeading({
   as: Tag = "h2",
 }: {
   id: string;
-  children: ReactNode;
+  children: string;
   /** `h1` для заголовка сторінки, `h2` (за замовчуванням) для розділу. */
   as?: "h1" | "h2";
 }) {
   return (
     <div className="flex flex-col items-center gap-4 text-center">
-      <Tag id={id} className="font-display text-title text-ink">
-        {children}
+      <Tag id={id} data-reveal="title" className="font-display text-title text-ink">
+        <Words>{children}</Words>
       </Tag>
       <StarDivider />
     </div>

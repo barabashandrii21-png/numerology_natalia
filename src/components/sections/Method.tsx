@@ -17,19 +17,23 @@ export function Method() {
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4 text-body text-ink-muted">
               {method.paragraphs.map((text) => (
-                <p key={text}>{text}</p>
+                <p key={text} data-reveal="">
+                  {text}
+                </p>
               ))}
             </div>
-            <p className="font-display text-heading text-ink">
+            <p data-reveal="" className="font-display text-heading text-ink">
               {method.highlight}
             </p>
           </div>
-          <Image
-            src={methodImage}
-            alt={method.imageAlt}
-            sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
-            className="aspect-portrait w-full max-w-xl object-cover lg:max-w-none"
-          />
+          <div data-reveal="photo" data-parallax="" className="w-full max-w-xl overflow-hidden lg:max-w-none">
+            <Image
+              src={methodImage}
+              alt={method.imageAlt}
+              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+              className="aspect-portrait w-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>
