@@ -15,6 +15,7 @@
 - Плагіни реєструються лише в `src/lib/gsap.ts`; `gsap`, `ScrollTrigger`, `useGSAP` імпортуються звідти.
 - Поява елементів: `src/components/motion/PageMotion.tsx` (єдина клієнтська обгортка, кожна сторінка загортає в неї вміст `main`, самі сторінки серверні). Елементи позначаються `data-reveal` (`""`, `title`, `line`, `photo`), заголовки по словах через `Words`; `data-reveal-children` для тексту розбору, `data-parallax` для фото.
 - Після переходу на іншу сторінку й повернення всі блоки мають бути видно: показаному ставиться `data-shown`, до появи елемент ховає CSS у `globals.css`.
+- Перехід між сторінками: crossfade 200 мс через `<ViewTransition>` (`PageTransition` навколо `main` у кожній сторінці), без GSAP; шапка має `view-transition-name: site-header` і не рухається. Адмінка переходу не має.
 - Офіційні скіли GSAP: `.agents/skills/gsap-*` (посилання в `.claude/skills/`).
 
 ## Робота з Git

@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/PageTransition";
 import { PageMotion } from "@/components/motion/PageMotion";
 import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/Hero";
@@ -17,14 +18,16 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main>
-      <PageMotion>
-        <Hero />
-        <AboutTeaser />
-        <Method />
-        <Consultations />
-        <Reviews />
-      </PageMotion>
-    </main>
+    <PageTransition>
+      <main>
+        <PageMotion>
+          <Hero />
+          <AboutTeaser />
+          <Method />
+          <Consultations />
+          <Reviews />
+        </PageMotion>
+      </main>
+    </PageTransition>
   );
 }

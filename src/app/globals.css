@@ -217,3 +217,18 @@
     opacity: 1;
   }
 }
+
+/* Перехід між сторінками (`PageTransition`): простий crossfade 200 мс. */
+::view-transition-old(.page-fade),
+::view-transition-new(.page-fade),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation-duration: 200ms;
+}
+/* Шапка лежить над вмістом і не їде, навіть якщо сторінку, з якої йдемо, було прокручено. */
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}

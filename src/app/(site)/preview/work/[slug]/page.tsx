@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/PageTransition";
 import { PageMotion } from "@/components/motion/PageMotion";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -23,11 +24,13 @@ export default async function WorkPreviewPage({
   if (!work) notFound();
 
   return (
-    <main>
-      <PageMotion>
-        <PreviewBanner slug={slug} draft={work.entry.draft} />
-        <WorkArticle entry={work.entry} content={work.content} sizes={{}} imageBase={previewImageBase} />
-      </PageMotion>
-    </main>
+    <PageTransition>
+      <main>
+        <PageMotion>
+          <PreviewBanner slug={slug} draft={work.entry.draft} />
+          <WorkArticle entry={work.entry} content={work.content} sizes={{}} imageBase={previewImageBase} />
+        </PageMotion>
+      </main>
+    </PageTransition>
   );
 }

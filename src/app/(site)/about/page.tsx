@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/PageTransition";
 import { PageMotion } from "@/components/motion/PageMotion";
 import { pageMetadata } from "@/lib/seo";
 import { About } from "@/components/sections/About";
@@ -9,10 +10,12 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <main>
-      <PageMotion>
-        <About />
-      </PageMotion>
-    </main>
+    <PageTransition>
+      <main>
+        <PageMotion>
+          <About />
+        </PageMotion>
+      </main>
+    </PageTransition>
   );
 }

@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/PageTransition";
 import { PageMotion } from "@/components/motion/PageMotion";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -48,38 +49,40 @@ export default async function WorkPage({
   const others = (await getPublishedWork()).filter((item) => item.slug !== slug);
 
   return (
-    <main>
-      <PageMotion>
-        <WorkArticle entry={entry} content={content} sizes={sizes} />
+    <PageTransition>
+      <main>
+        <PageMotion>
+          <WorkArticle entry={entry} content={content} sizes={sizes} />
 
-        {others.length > 0 ? (
-          <section
-            aria-labelledby="other-work-title"
-            className="bg-canvas px-6 pb-section text-ink md:px-gutter"
-          >
-            <div className="mx-auto flex max-w-page flex-col gap-8">
-              <SectionHeading id="other-work-title">Інші розбори</SectionHeading>
-              <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0">
-                {others.map((item) => (
-                  <li key={item.slug} data-reveal="">
-                    <WorkCard
-                      title={item.title}
-                      description={item.summary}
-                      price={item.price}
-                      format={item.format}
-                      year={item.year}
-                      tags={[...item.tags]}
-                      cover={item.cover}
-                      coverAlt={item.coverAlt}
-                      href={`/work/${item.slug}`}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        ) : null}
-      </PageMotion>
-    </main>
+          {others.length > 0 ? (
+            <section
+              aria-labelledby="other-work-title"
+              className="bg-canvas px-6 pb-section text-ink md:px-gutter"
+            >
+              <div className="mx-auto flex max-w-page flex-col gap-8">
+                <SectionHeading id="other-work-title">Інші розбори</SectionHeading>
+                <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0">
+                  {others.map((item) => (
+                    <li key={item.slug} data-reveal="">
+                      <WorkCard
+                        title={item.title}
+                        description={item.summary}
+                        price={item.price}
+                        format={item.format}
+                        year={item.year}
+                        tags={[...item.tags]}
+                        cover={item.cover}
+                        coverAlt={item.coverAlt}
+                        href={`/work/${item.slug}`}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ) : null}
+        </PageMotion>
+      </main>
+    </PageTransition>
   );
 }

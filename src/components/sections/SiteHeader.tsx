@@ -15,6 +15,7 @@ export function SiteHeader() {
 
   return (
     <div
+      style={{ viewTransitionName: "site-header" }}
       {...(home ? { "data-theme": "dark" } : {})}
       className={
         home
