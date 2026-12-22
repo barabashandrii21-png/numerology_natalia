@@ -81,7 +81,7 @@ export function About() {
             </div>
           ))}
         </dl>
-        <div data-reveal="" className="grid md:flex">
+        <div data-reveal="" className="grid md:flex md:max-lg:justify-center">
           <Button size="lg" href="/contacts" className="w-full md:w-auto">
             {about.cta}
           </Button>
