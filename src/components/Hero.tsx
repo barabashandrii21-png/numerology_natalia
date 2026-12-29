@@ -60,14 +60,20 @@ export function Hero() {
               className="mt-6 font-display text-display uppercase text-ink"
               style={{ maxWidth: 620 }}
             >
-              <Words>Розкрийте свою</Words>{" "}
-              <span className="whitespace-nowrap">
-                <Words>Матрицю Долі</Words>
+              <span className="md:block">
+                <Words>Ваша дата</Words>
+              </span>{" "}
+              {/* Нерозривний пробіл: тире не починає новий рядок */}
+              <span className="md:block">
+                <Words>{"народження\u00a0—"}</Words>
+              </span>{" "}
+              <span className="md:block">
+                <Words>більше, ніж цифри</Words>
               </span>
             </h1>
             <p data-reveal="" className="mt-6 text-lead text-ink" style={{ maxWidth: 460 }}>
-              Персональний розбір Вашого шляху, талантів і стосунків: спокійно,
-              конкретно, без зайвих слів.
+              Допоможу прочитати у ній Ваші таланти, уроки та можливості. Просто
+              й зрозуміло.
             </p>
             <div data-reveal="" className="mt-8 flex flex-col gap-6 md:flex-row">
               <Button

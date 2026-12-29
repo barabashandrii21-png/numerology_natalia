@@ -7,13 +7,13 @@ export interface WorkCardProps {
   title: string;
   /** Короткий опис, 1–3 речення. */
   description: string;
-  /** Вартість консультації, готовий текст, наприклад «1 500 грн». */
-  price: string;
+  /** Вартість консультації, наприклад «1 500 грн». Без `price` і `format` смуги внизу немає. */
+  price?: string;
   /**
    * Формат, готовий текст. Символ `\n` переносить рядок, наприклад
    * «Аудіоповідомлення\n40+ хвилин» (між «40+» і «хвилин» став нерозривний пробіл).
    */
-  format: string;
+  format?: string;
   /** Обкладинка: статичний імпорт з `src/assets` або адреса зі `public/` (дані з адмінки). */
   cover: StaticImageData | string;
   /** Рік, необов'язково: показується в рядку над назвою. */
@@ -71,20 +71,28 @@ export function WorkCard({
           <div className="text-body text-ink-muted lg:text-lead">{description}</div>
         </div>
       </div>
-      <dl className="m-0 flex flex-col gap-3 bg-line px-6 py-4 text-ink md:flex-row md:items-center md:gap-6 lg:px-8">
-        <div>
-          <dt className="sr-only">Вартість</dt>
-          <dd className="m-0 font-display text-heading">{price}</dd>
-        </div>
-        <div
-          aria-hidden="true"
-          className="h-px w-full bg-ink-muted md:h-auto md:w-px md:self-stretch"
-        />
-        <div>
-          <dt className="sr-only">Формат</dt>
-          <dd className="m-0 whitespace-pre-line text-label uppercase">{format}</dd>
-        </div>
-      </dl>
+      {price || format ? (
+        <dl className="m-0 flex flex-col gap-3 bg-line px-6 py-4 text-ink md:flex-row md:items-center md:gap-6 lg:px-8">
+          {price ? (
+            <div>
+              <dt className="sr-only">Вартість</dt>
+              <dd className="m-0 font-display text-heading">{price}</dd>
+            </div>
+          ) : null}
+          {price && format ? (
+            <div
+              aria-hidden="true"
+              className="h-px w-full bg-ink-muted md:h-auto md:w-px md:self-stretch"
+            />
+          ) : null}
+          {format ? (
+            <div>
+              <dt className="sr-only">Формат</dt>
+              <dd className="m-0 whitespace-pre-line text-label uppercase">{format}</dd>
+            </div>
+          ) : null}
+        </dl>
+      ) : null}
     </Link>
   );
 }

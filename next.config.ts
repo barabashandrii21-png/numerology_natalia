@@ -13,7 +13,10 @@ const nextConfig: NextConfig = {
   },
   // Storybook лежить у public/storybook; /storybook і /storybook/ ведуть на index.html
   async redirects() {
-    return [{ source: "/storybook", destination: "/storybook/index.html", permanent: false }];
+    return [
+      { source: "/storybook", destination: "/storybook/index.html", permanent: false },
+      { source: "/contact", destination: "/contacts", permanent: false },
+    ];
   },
   turbopack: {
     rules: {

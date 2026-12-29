@@ -6,13 +6,15 @@ import { WorkCard } from "@/components/WorkCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { WorkArticle } from "@/components/sections/WorkArticle";
 import { defaultOgImage } from "@/lib/seo";
-import { getPublishedWork, getWork } from "@/lib/work";
+import { getPublishedCases, getWork } from "@/lib/work";
 
 /** Сторінка кейсу читає params і файли під час збірки; блокуюча навігація тут допустима. */
 export const instant = false;
 
 export async function generateStaticParams() {
-  const items = await getPublishedWork();
+  const items = await getPublishedCases();
+  // З cacheComponents порожній список ламає збірку, тож без кейсів віддаємо адресу-заглушку (404).
+  if (items.length === 0) return [{ slug: "__none__" }];
   return items.map((item) => ({ slug: item.slug }));
 }
 
@@ -46,7 +48,7 @@ export default async function WorkPage({
   const work = await getWork(slug);
   if (!work) notFound();
   const { entry, content, sizes } = work;
-  const others = (await getPublishedWork()).filter((item) => item.slug !== slug);
+  const others = (await getPublishedCases()).filter((item) => item.slug !== slug);
 
   return (
     <PageTransition>
@@ -60,15 +62,13 @@ export default async function WorkPage({
               className="bg-canvas px-6 pb-section text-ink md:px-gutter"
             >
               <div className="mx-auto flex max-w-page flex-col gap-8">
-                <SectionHeading id="other-work-title">Інші розбори</SectionHeading>
+                <SectionHeading id="other-work-title">Інші кейси</SectionHeading>
                 <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0">
                   {others.map((item) => (
                     <li key={item.slug} data-reveal="">
                       <WorkCard
                         title={item.title}
                         description={item.summary}
-                        price={item.price}
-                        format={item.format}
                         year={item.year}
                         tags={[...item.tags]}
                         cover={item.cover}

@@ -125,8 +125,8 @@
   !important потрібен, бо next/image (fill) задає висоту й позицію в style.
   md (768–1023): кадр 3/2 без запасу по ширині, позиція не потрібна.
   Від lg фото фоном, текст поверх: фото зсунуте вправо рівно настільки, щоб ноутбук
-  починався одразу після слова «свою» (кінець першого рядка заголовка + 24 px).
-  Розрахунок: правий край заголовка = ліве поле сторінки + 7,94 ширини шрифта display;
+  починався одразу після найдовшого рядка заголовка «більше, ніж цифри» (+ 24 px).
+  Розрахунок: правий край заголовка = ліве поле сторінки + 8,66 ширини шрифта display;
   ліва межа ноутбука у фото = 0,361 ширини фото (dw) зі зсувом object-position 75%.
   Лівий край зсунутого фото згасає маскою в canvas.
 */
@@ -151,7 +151,7 @@
     --hero-dw: max(100vw, 150vh);
     transform: translateX(
       calc(
-        max(80px, (100vw - 1280px) / 2) + 7.94 * var(--text-display) + 24px -
+        max(80px, (100vw - 1280px) / 2) + 8.66 * var(--text-display) + 24px -
           (0.361 * var(--hero-dw) - 0.75 * (var(--hero-dw) - 100vw))
       )
     );
@@ -178,6 +178,32 @@
 @media (prefers-reduced-motion: reduce) {
   .star-spin {
     animation: none;
+  }
+}
+
+/* Новорічна куля в шапці (`NewYearBall`): гойдається на нитці, зі «зменшити рух» висить нерухомо. */
+.new-year-ball {
+  width: 44px;
+  height: 63px;
+  transform-origin: top center;
+}
+@media (min-width: 768px) {
+  .new-year-ball {
+    width: 56px;
+    height: 80px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .new-year-ball {
+    animation: ball-swing 3.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes ball-swing {
+  from {
+    rotate: 7deg;
+  }
+  to {
+    rotate: -7deg;
   }
 }
 

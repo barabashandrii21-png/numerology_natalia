@@ -1,11 +1,11 @@
-import { getPublishedWork } from "@/lib/work";
+import { getPublishedServices } from "@/lib/work";
 import { Button } from "../Button";
 import { WorkCard } from "../WorkCard";
 import { SectionHeading } from "./SectionHeading";
 import { StackList } from "./StackList";
 
 /**
- * Секція «Консультації»: картки з адмінки Keystatic (колекція Work, лише опубліковані,
+ * Секція «Консультації»: картки з адмінки Keystatic (колекція Work, тип «Послуга», лише опубліковані,
  * за полем «Порядок»). Додати чи сховати картку можна в адмінці (галочка Draft).
  * Картка веде до форми заявки. Картки лягають стопкою при прокрутці. Якір `#consultations`.
  */
@@ -15,7 +15,7 @@ function twoLines(format: string) {
 }
 
 export async function Consultations() {
-  const visible = await getPublishedWork();
+  const visible = await getPublishedServices();
   return (
     <section
       id="consultations"

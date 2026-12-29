@@ -12,10 +12,17 @@ const config: Config = {
       ...Markdoc.nodes.list,
       render: "WorkList",
     },
+    // Без `...Markdoc.nodes.heading`: його transform віддає голий h2 і обходить наш компонент.
     heading: {
-      ...Markdoc.nodes.heading,
       render: "WorkHeading",
+      children: ["inline"],
+      attributes: { level: { type: Number, required: true, render: true } },
     },
+    fence: { ...Markdoc.nodes.fence, render: "WorkCode" },
+    blockquote: { ...Markdoc.nodes.blockquote, render: "WorkQuote" },
+    table: { ...Markdoc.nodes.table, render: "WorkTable" },
+    th: { ...Markdoc.nodes.th, render: "WorkTh" },
+    td: { ...Markdoc.nodes.td, render: "WorkTd" },
   },
 };
 
@@ -65,6 +72,36 @@ function WorkList({ ordered, children }: { ordered?: boolean; children?: ReactNo
   );
 }
 
+/** Промпт чи код: рядки переносяться, щоб на 375 px нічого не виходило за край. */
+function WorkCode({ children }: { children?: ReactNode }) {
+  return (
+    <pre className="m-0 whitespace-pre-wrap wrap-break-word bg-surface p-4 font-body text-body text-ink">
+      {children}
+    </pre>
+  );
+}
+
+function WorkQuote({ children }: { children?: ReactNode }) {
+  return <blockquote className="m-0 flex flex-col gap-3 border-l border-line pl-4">{children}</blockquote>;
+}
+
+/** Широка таблиця гортається всередині себе, а не розтягує сторінку. */
+function WorkTable({ children }: { children?: ReactNode }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-left text-caption">{children}</table>
+    </div>
+  );
+}
+
+function WorkTh({ children }: { children?: ReactNode }) {
+  return <th className="border border-line bg-surface p-2 align-top">{children}</th>;
+}
+
+function WorkTd({ children }: { children?: ReactNode }) {
+  return <td className="border border-line p-2 align-top">{children}</td>;
+}
+
 /** Текст розбору з адмінки (Markdoc) у вигляді React: порядок абзаців і картинок як в адмінці. */
 /** `content` це дерево тексту з Keystatic, збережене як рядок JSON (так його можна кешувати). */
 export function WorkBody({
@@ -82,7 +119,7 @@ export function WorkBody({
     <div data-reveal-children="" className="flex flex-col gap-4 text-body text-ink lg:text-lead">
       {Markdoc.renderers.react(tree, React, { components: { WorkImage: (props: { src: string; alt?: string }) => (
           <WorkImage {...props} sizes={sizes} imageBase={imageBase} />
-        ), WorkHeading, WorkList } })}
+        ), WorkHeading, WorkList, WorkCode, WorkQuote, WorkTable, WorkTh, WorkTd } })}
     </div>
   );
 }

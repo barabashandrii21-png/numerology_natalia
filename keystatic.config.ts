@@ -20,7 +20,7 @@ export default config({
       // іконка превʼю біля Save: відкриває розбір (і чернетку) на сайті з плашкою режиму превʼю
       previewUrl: "/preview/work/{slug}",
       format: { contentField: "content" },
-      columns: ["order", "draft"],
+      columns: ["kind", "order", "draft"],
       schema: {
         title: fields.slug({
           name: {
@@ -44,15 +44,28 @@ export default config({
             },
           },
         }),
+        kind: fields.select({
+          label: "Type",
+          description:
+            "«Послуга» це картка в «Консультаціях» на головній. «Кейс» це розповідь про роботу на сторінці /work.",
+          options: [
+            { label: "Послуга", value: "service" },
+            { label: "Кейс", value: "case" },
+          ],
+          defaultValue: "service",
+        }),
+        role: fields.text({
+          label: "Роль",
+          description:
+            "Лише для кейсу, один рядок: що робив саме ти. Наприклад: «Усе: від плану до перевірки».",
+        }),
         format: fields.text({
           label: "Format",
-          description: "Що саме отримує клієнт, наприклад «Аудіоповідомлення, 40+ хвилин».",
-          validation: { isRequired: true },
+          description: "Лише для послуги: що саме отримує клієнт, наприклад «Аудіоповідомлення, 40+ хвилин».",
         }),
         price: fields.text({
           label: "Price",
-          description: "Вартість готовим текстом, наприклад «1 800 грн».",
-          validation: { isRequired: true },
+          description: "Лише для послуги: вартість готовим текстом, наприклад «1 800 грн».",
         }),
         year: fields.integer({
           label: "Year",
@@ -62,7 +75,7 @@ export default config({
         order: fields.integer({
           label: "Order on the site",
           description:
-            "Місце в списку: 1 іде першим, 2 другим. Номери не повторюй.",
+            "Місце в списку свого типу: 1 іде першим, 2 другим. Номери не повторюй.",
           validation: { isRequired: true, min: 1 },
         }),
         tags: fields.array(fields.text({ label: "Tag" }), {

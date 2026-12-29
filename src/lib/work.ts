@@ -10,6 +10,8 @@ const reader = createReader(process.cwd(), keystaticConfig);
 export interface WorkSummary {
   slug: string;
   title: string;
+  kind: "service" | "case";
+  role: string;
   format: string;
   price: string;
   year: number;
@@ -21,8 +23,8 @@ export interface WorkSummary {
   ogImage: string | null;
 }
 
-/** Лише опубліковані розбори (без чернеток), за полем «Порядок». */
-export async function getPublishedWork(): Promise<WorkSummary[]> {
+/** Усі опубліковані записи (без чернеток), за полем «Порядок». */
+async function getPublished(): Promise<WorkSummary[]> {
   "use cache";
   cacheLife("max");
   const all = await reader.collections.work.all();
@@ -31,6 +33,8 @@ export async function getPublishedWork(): Promise<WorkSummary[]> {
     .map(({ slug, entry }) => ({
       slug,
       title: entry.title,
+      kind: entry.kind,
+      role: entry.role,
       format: entry.format,
       price: entry.price,
       year: entry.year ?? 0,
@@ -44,12 +48,22 @@ export async function getPublishedWork(): Promise<WorkSummary[]> {
     .sort((a, b) => a.order - b.order);
 }
 
-/** Один опублікований розбір разом з текстом; чернетка й невідомий slug дають null. */
+/** Послуги для секції «Консультації» на головній. */
+export async function getPublishedServices() {
+  return (await getPublished()).filter((item) => item.kind === "service");
+}
+
+/** Кейси для сторінки `/work` і блоку «Інші кейси». */
+export async function getPublishedCases() {
+  return (await getPublished()).filter((item) => item.kind === "case");
+}
+
+/** Один опублікований кейс разом з текстом; чернетка, послуга й невідомий slug дають null. */
 export async function getWork(slug: string) {
   "use cache";
   cacheLife("max");
   const entry = await reader.collections.work.read(slug);
-  if (!entry || entry.draft) return null;
+  if (!entry || entry.draft || entry.kind !== "case") return null;
   const { node } = await entry.content();
   // Кеш приймає лише прості дані, тож дерево тексту передаємо рядком JSON.
   const { content: _content, ...fields } = entry;
