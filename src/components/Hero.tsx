@@ -51,6 +51,8 @@ export function Hero() {
 
       <div className="relative flex w-full flex-1 flex-col px-6 md:px-gutter">
         <div className="mx-auto flex w-full max-w-page flex-1 flex-col">
+          {/* Від lg шапка лежить поверх hero: місце під неї, щоб на невисокому екрані текст не наїжджав */}
+          <div aria-hidden="true" className="hidden h-8 shrink-0 box-content py-8 lg:block" />
           <div className="flex flex-1 flex-col justify-center py-8">
             <p data-reveal="" className="text-label uppercase text-ink-muted">
               Нумеролог • Матриця Долі
