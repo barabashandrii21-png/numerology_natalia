@@ -14,14 +14,16 @@ import { FormField } from "../FormField";
 const FIELD_IDS: Record<keyof ContactValues, string> = {
   name: "contact-name",
   email: "contact-email",
+  service: "contact-service",
   message: "contact-message",
 };
 
 /**
  * Форма заявки. Помилки показуються після натискання кнопки: зведення над формою
  * і текст біля кожного поля. Введене не стирається. Пастка для ботів прихована.
+ * Адреса `?service=<slug>` (з картки послуги) вписує її назву в поле «Послуга».
  */
-export function ContactForm() {
+export function ContactForm({ services }: { services: Record<string, string> }) {
   const [state, formAction, pending] = useActionState(
     submitContact,
     emptyContactState,
@@ -33,6 +35,19 @@ export function ContactForm() {
   useEffect(() => {
     if (hasErrors) summaryRef.current?.focus();
   }, [state, hasErrors]);
+
+  // Читаємо адресу в браузері, щоб сторінка лишалась статичною. Ефект спрацьовує й при
+  // поверненні на сторінку: без параметра прибираємо лише те, що самі вписали.
+  const prefilled = useRef("");
+  useEffect(() => {
+    const input = document.getElementById(FIELD_IDS.service) as HTMLInputElement | null;
+    if (!input) return;
+    const slug = new URLSearchParams(window.location.search).get("service") ?? "";
+    const title = Object.hasOwn(services, slug) ? services[slug] : "";
+    if (title) input.value = title;
+    else if (input.value === prefilled.current) input.value = "";
+    prefilled.current = title;
+  }, [services]);
 
   const focusField =
     (key: keyof ContactValues) => (event: React.MouseEvent) => {
@@ -107,6 +122,17 @@ export function ContactForm() {
           </div>
           <div data-reveal="">
             <FormField
+              id={FIELD_IDS.service}
+              name="service"
+              label={formTexts.labels.service}
+              autoComplete="off"
+              maxLength={100}
+              hint={formTexts.serviceHint}
+              defaultValue={state.values.service}
+            />
+          </div>
+          <div data-reveal="">
+            <FormField
               id={FIELD_IDS.message}
               name="message"
               multiline
@@ -147,6 +173,9 @@ export function ContactForm() {
             </Button>
             <div className="text-caption text-ink-muted">
               {formTexts.submitNote}
+            </div>
+            <div className="text-caption text-ink-muted">
+              {formTexts.paymentNote}
             </div>
           </div>
         </form>

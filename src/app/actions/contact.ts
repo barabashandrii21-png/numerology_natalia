@@ -31,6 +31,7 @@ export async function submitContact(
   const values: ContactValues = {
     name: read(formData, "name"),
     email: read(formData, "email"),
+    service: read(formData, "service").slice(0, 100),
     message: read(formData, "message"),
   };
 
@@ -49,7 +50,7 @@ export async function submitContact(
       to: CONTACT_EMAIL,
       replyTo: values.email,
       subject: `Заявка з сайту від ${values.name}`,
-      text: `Ім'я: ${values.name}\nПошта: ${values.email}\n\nПовідомлення:\n${values.message}`,
+      text: `Ім'я: ${values.name}\nПошта: ${values.email}\nПослуга: ${values.service || "не вказана"}\n\nПовідомлення:\n${values.message}`,
     });
     if (error) throw new Error(`${error.name}: ${error.message}`);
   } catch (err) {

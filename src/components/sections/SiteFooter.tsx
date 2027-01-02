@@ -39,7 +39,7 @@ export function SiteFooter() {
         </div>
         {/* Нижній рядок: рік і службове. Заглушки, поки сторінок умов і конфіденційності немає (тексти в docs/legal). */}
         <div className="flex flex-col gap-3 border-t border-line pt-4 text-body text-ink-muted md:flex-row md:items-center md:justify-between">
-          <span>© 2026</span>
+          <span>© 2027</span>
           <div className="flex flex-col gap-2 md:flex-row md:gap-x-6">
             <span aria-disabled="true" className="cursor-not-allowed">
               Умови

@@ -7,7 +7,7 @@ import { StackList } from "./StackList";
 /**
  * Секція «Консультації»: картки з адмінки Keystatic (колекція Work, тип «Послуга», лише опубліковані,
  * за полем «Порядок»). Додати чи сховати картку можна в адмінці (галочка Draft).
- * Картка веде до форми заявки. Картки лягають стопкою при прокрутці. Якір `#consultations`.
+ * Картка веде до форми заявки з уже вписаною послугою. Картки лягають стопкою при прокрутці. Якір `#consultations`.
  */
 /** Формат з адмінки в один рядок → два рядки в смузі картки: «Аудіоповідомлення» / «40+ хвилин». */
 function twoLines(format: string) {
@@ -62,9 +62,9 @@ export async function Consultations() {
                   price={item.price}
                   format={twoLines(item.format)}
                   cover={item.cover}
-                  year={item.year}
                   tags={[...item.tags]}
-                  href="/contacts"
+                  href={`/contacts?service=${item.slug}`}
+                  action="Замовити цей розбір"
                 />
               </div>
             </li>

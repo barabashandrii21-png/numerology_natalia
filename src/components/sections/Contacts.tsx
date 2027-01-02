@@ -4,7 +4,7 @@ import { ContactForm } from "./ContactForm";
 import { SocialLinks } from "./SocialLinks";
 
 /** Сторінка «Контакти»: заголовок сторінки, способи зв'язку й форма заявки. */
-export function Contacts() {
+export function Contacts({ services }: { services: Record<string, string> }) {
   return (
     <section
       id="contacts"
@@ -34,7 +34,7 @@ export function Contacts() {
           <h2 data-reveal="title" className="font-display text-heading text-ink">
             <Words>{formTexts.title}</Words>
           </h2>
-          <ContactForm />
+          <ContactForm services={services} />
         </div>
       </div>
     </section>

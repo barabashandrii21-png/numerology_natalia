@@ -9,10 +9,13 @@ export const HONEYPOT_NAME = "ref_code";
 
 export const formTexts = {
   title: "Запис на консультацію",
-  labels: { name: "Ім'я", email: "Ваша пошта", message: "Повідомлення" },
+  labels: { name: "Ім'я", email: "Ваша пошта", service: "Послуга", message: "Повідомлення" },
+  serviceHint: "Наприклад: прогноз на рік, дитячий розбір або інше",
   messageHint: `до ${MESSAGE_LIMIT} символів`,
   submit: "Надіслати заявку",
   submitNote: "Відповідаю протягом доби",
+  paymentNote:
+    "Заявка безкоштовна. Оплата після підтвердження запису: за реквізитами, повна передоплата.",
   pending: "Надсилаю…",
   summaryTitle: "Перевірте форму",
   errors: {
@@ -27,7 +30,13 @@ export const formTexts = {
   honeypotLabel: "Не заповнюйте це поле",
 } as const;
 
-export type ContactValues = { name: string; email: string; message: string };
+export type ContactValues = {
+  name: string;
+  email: string;
+  /** Послуга, яка цікавить. Необов’язкова; з картки послуги вже вписана. */
+  service: string;
+  message: string;
+};
 export type ContactErrors = Partial<Record<keyof ContactValues, string>>;
 
 export type ContactState = {
@@ -39,7 +48,7 @@ export type ContactState = {
 export const emptyContactState: ContactState = {
   status: "idle",
   errors: {},
-  values: { name: "", email: "", message: "" },
+  values: { name: "", email: "", service: "", message: "" },
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

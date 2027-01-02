@@ -22,6 +22,11 @@ export interface WorkCardProps {
   tags?: string[];
   /** Адреса сторінки консультації. */
   href: string;
+  /**
+   * Напис-заклик у смузі внизу, вигляду кнопки, наприклад «Замовити цей розбір».
+   * Це не окрема кнопка: посиланням лишається вся картка.
+   */
+  action?: string;
   /** Опис обкладинки. Порожній, бо назва вже є в посиланні. */
   coverAlt?: string;
 }
@@ -30,8 +35,8 @@ export interface WorkCardProps {
  * Картка консультації: клікабельна, з обкладинкою, описом, вартістю й форматом.
  * Текстова частина завжди в темній темі (`data-theme="dark"`), на hover трохи світліша (`surface`).
  * Нижче lg вертикальна (фото зверху), від lg горизонтальна (текст ліворуч, фото праворуч).
- * Внизу на всю ширину смуга `line` з вартістю й форматом: нижче md в стовпчик
- * (горизонтальна лінія між ними), від md в рядок (вертикальна лінія).
+ * Внизу на всю ширину смуга `line`: вартість і формат в один рядок з вертикальною лінією
+ * (нижче md формат дрібніший, `caption`).
  */
 export function WorkCard({
   title,
@@ -42,6 +47,7 @@ export function WorkCard({
   year,
   tags = [],
   href,
+  action,
   coverAlt = "",
 }: WorkCardProps) {
   const meta = [year, ...tags].filter(Boolean).join(" · ");
@@ -71,27 +77,34 @@ export function WorkCard({
           <div className="text-body text-ink-muted lg:text-lead">{description}</div>
         </div>
       </div>
-      {price || format ? (
-        <dl className="m-0 flex flex-col gap-3 bg-line px-6 py-4 text-ink md:flex-row md:items-center md:gap-6 lg:px-8">
-          {price ? (
-            <div>
-              <dt className="sr-only">Вартість</dt>
-              <dd className="m-0 font-display text-heading">{price}</dd>
-            </div>
+      {price || format || action ? (
+        <div className="flex flex-col gap-4 bg-line px-4 py-4 text-ink md:px-6 md:flex-row md:items-center md:justify-between md:gap-6 lg:px-8">
+          <dl className="m-0 flex items-center gap-3 md:gap-6">
+            {price ? (
+              <div>
+                <dt className="sr-only">Вартість</dt>
+                <dd className="m-0 whitespace-nowrap font-display text-heading">{price}</dd>
+              </div>
+            ) : null}
+            {price && format ? (
+              <div
+                aria-hidden="true"
+                className="w-px self-stretch bg-ink-muted"
+              />
+            ) : null}
+            {format ? (
+              <div>
+                <dt className="sr-only">Формат</dt>
+                <dd className="m-0 whitespace-pre-line text-caption uppercase md:text-label">{format}</dd>
+              </div>
+            ) : null}
+          </dl>
+          {action ? (
+            <span className="border border-ink bg-ink px-6 py-3 text-center font-body text-button uppercase text-canvas rounded-control transition-colors duration-200 ease-out group-hover:bg-canvas group-hover:text-ink">
+              {action}
+            </span>
           ) : null}
-          {price && format ? (
-            <div
-              aria-hidden="true"
-              className="h-px w-full bg-ink-muted md:h-auto md:w-px md:self-stretch"
-            />
-          ) : null}
-          {format ? (
-            <div>
-              <dt className="sr-only">Формат</dt>
-              <dd className="m-0 whitespace-pre-line text-label uppercase">{format}</dd>
-            </div>
-          ) : null}
-        </dl>
+        </div>
       ) : null}
     </Link>
   );
